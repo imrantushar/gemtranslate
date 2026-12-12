@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import Card from '../../components/Card';
 import Button from '../../components/Button';
@@ -53,7 +53,7 @@ export default function MetaTab({ postId, targetLang }) {
 				<form onSubmit={submit} className="gtrans-flex gtrans-flex-col gtrans-gap-3">
 					{data.data.map((f) => (
 						<div key={f.key} className="gtrans-grid gtrans-grid-cols-1 lg:gtrans-grid-cols-2 gtrans-gap-3">
-							<Field label={`${f.label} (source)`} hint={<code>{f.key}</code>}>
+							<Field label={sprintf(/* translators: %s: field name. */ __('%s (source)', 'gemtranslate'), f.label)} hint={<code>{f.key}</code>}>
 								{f.source.length > 120 ? (
 									<TextArea rows={3} value={f.source} readOnly />
 								) : (

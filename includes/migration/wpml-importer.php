@@ -33,7 +33,7 @@ class WpmlImporter {
 		$result = new MigrationResult( 'wpml' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = 'WPML tables not found.';
+			$result->errors[] = __( 'WPML tables not found.', 'gemtranslate' );
 			return $result;
 		}
 
@@ -81,7 +81,8 @@ class WpmlImporter {
 			}
 			$group_id = TranslationLoader::ensure_group_for_post( $source_post_id, $g['language_code'] );
 			if ( ! $group_id ) {
-				$result->errors[] = "Could not create group for post {$source_post_id}";
+				/* translators: %d: post ID. */
+				$result->errors[] = sprintf( __( 'Could not create group for post %d', 'gemtranslate' ), $source_post_id );
 				continue;
 			}
 

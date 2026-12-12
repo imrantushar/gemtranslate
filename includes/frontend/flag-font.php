@@ -18,21 +18,22 @@ class FlagFont {
 
 	const FAMILY = 'GemTranslate Flags';
 
-	private static $printed = false;
+	const HANDLE = 'gemtranslate-flags';
 
 	/**
-	 * @return string `<style>` block, or '' if it was already printed.
+	 * Enqueue the font rules. Safe to call from a shortcode: WordPress prints
+	 * styles enqueued after wp_head in the footer.
 	 */
-	public static function style_tag() {
-		if ( self::$printed ) {
-			return '';
+	public static function enqueue() {
+		if ( ! wp_style_is( self::HANDLE, 'registered' ) ) {
+			wp_register_style( self::HANDLE, false, [], GTRANS_VERSION );
+			wp_add_inline_style( self::HANDLE, self::css() );
 		}
-		self::$printed = true;
-		return '<style id="gtrans-flag-font">' . self::css() . '</style>';
+		wp_enqueue_style( self::HANDLE );
 	}
 
 	public static function css() {
-		$url = esc_url( GTRANS_ASSETS_URI . 'fonts/TwemojiCountryFlags.woff2?ver=' . GTRANS_VERSION );
+		$url = esc_url_raw( GTRANS_ASSETS_URI . 'fonts/TwemojiCountryFlags.woff2?ver=' . GTRANS_VERSION );
 		return '@font-face{font-family:"' . self::FAMILY . '";'
 			. 'unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E0063,U+E0065,U+E0067,U+E006C,U+E006E,U+E0073-E0074,U+E0077,U+E007F;'
 			. 'src:url("' . $url . '") format("woff2");font-display:swap}'

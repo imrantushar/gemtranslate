@@ -145,13 +145,39 @@ class Settings extends Controller {
 		$merged  = $this->merged();
 		foreach ( self::ALLOWED_KEYS as $key ) {
 			if ( array_key_exists( $key, $body ) ) {
-				$merged[ $key ] = $body[ $key ];
+				$merged[ $key ] = $this->sanitize_setting( $key, $body[ $key ], $merged[ $key ] );
 			}
 		}
 		update_option( GTRANS_SETTINGS_NAME, wp_json_encode( $merged ) );
 		// Refresh global settings cache for the rest of this request.
 		$GLOBALS['gtrans_settings'] = (object) $merged;
 		return $this->ok( $merged );
+	}
+
+	/**
+	 * Sanitize one setting according to what it holds. `$current` (the stored
+	 * or default value) decides between boolean, integer and keyword settings.
+	 */
+	private function sanitize_setting( $key, $value, $current ) {
+		if ( 'geo_sources' === $key ) {
+			$value = is_array( $value ) ? $value : explode( ',', (string) $value );
+			return array_values( array_filter( array_map( 'sanitize_key', $value ) ) );
+		}
+		if ( 'geo_trusted_proxies' === $key ) {
+			return is_array( $value )
+				? array_values( array_filter( array_map( 'sanitize_text_field', $value ) ) )
+				: sanitize_textarea_field( (string) $value );
+		}
+		if ( 'geo_maxmind_db_path' === $key ) {
+			return sanitize_text_field( (string) $value );
+		}
+		if ( 'geo_cookie_ttl_days' === $key ) {
+			return absint( $value );
+		}
+		if ( is_bool( $current ) ) {
+			return rest_sanitize_boolean( $value );
+		}
+		return sanitize_key( (string) $value );
 	}
 
 	private function merged() {

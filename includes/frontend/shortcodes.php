@@ -145,7 +145,9 @@ class Shortcodes {
 		}
 
 		$query = [];
-		parse_str( (string) ( $_SERVER['QUERY_STRING'] ?? '' ), $query );
+		// esc_url_raw() keeps percent-encoded search terms (non-Latin scripts) intact.
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		parse_str( (string) wp_parse_url( $uri, PHP_URL_QUERY ), $query );
 		unset( $query['lang'] );
 
 		$home = untrailingslashit( set_url_scheme( get_option( 'home' ) ) );

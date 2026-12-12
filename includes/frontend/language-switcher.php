@@ -66,7 +66,6 @@ class LanguageSwitcher {
 				'aria-current'  => true,
 				'data-lang'     => true,
 			],
-			'style'   => [],
 		];
 	}
 
@@ -199,12 +198,14 @@ class LanguageSwitcher {
 
 		$class = 'gtrans-switcher gtrans-switcher--' . sanitize_html_class( $atts['display'] );
 
-		$flag_css = '1' === (string) $atts['show_flag'] ? FlagFont::style_tag() : '';
+		if ( '1' === (string) $atts['show_flag'] ) {
+			FlagFont::enqueue();
+		}
 
 		if ( 'dropdown' === $atts['display'] ) {
-			return $flag_css . $this->render_dropdown( $items, $class );
+			return $this->render_dropdown( $items, $class );
 		}
-		return $flag_css . '<ul class="' . esc_attr( $class ) . '">' . implode( '', $items ) . '</ul>';
+		return '<ul class="' . esc_attr( $class ) . '">' . implode( '', $items ) . '</ul>';
 	}
 
 	/**

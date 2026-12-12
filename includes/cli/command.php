@@ -75,7 +75,7 @@ class Command {
 			case 'add':
 				$code = strtolower( (string) ( $args[1] ?? '' ) );
 				if ( '' === $code ) {
-					\WP_CLI::error( 'Missing language code.' );
+					\WP_CLI::error( __( 'Missing language code.', 'gemtranslate' ) );
 				}
 				$result = $registry->insert( [
 					'code'        => $code,
@@ -86,36 +86,42 @@ class Command {
 					'active'      => 1,
 				] );
 				if ( ! $result ) {
-					\WP_CLI::error( "Could not add language '$code'." );
+					/* translators: %s: language code. */
+					\WP_CLI::error( sprintf( __( 'Could not add language \'%s\'.', 'gemtranslate' ), $code ) );
 				}
-				\WP_CLI::success( "Language '$code' added." );
+				/* translators: %s: language code. */
+				\WP_CLI::success( sprintf( __( 'Language \'%s\' added.', 'gemtranslate' ), $code ) );
 				return;
 
 			case 'remove':
 				$code = strtolower( (string) ( $args[1] ?? '' ) );
 				if ( '' === $code ) {
-					\WP_CLI::error( 'Missing language code.' );
+					\WP_CLI::error( __( 'Missing language code.', 'gemtranslate' ) );
 				}
 				if ( ! $registry->delete( $code ) ) {
-					\WP_CLI::error( "Could not remove '$code' (default language cannot be removed)." );
+					/* translators: %s: language code. */
+					\WP_CLI::error( sprintf( __( 'Could not remove \'%s\' (default language cannot be removed).', 'gemtranslate' ), $code ) );
 				}
-				\WP_CLI::success( "Language '$code' removed." );
+				/* translators: %s: language code. */
+				\WP_CLI::success( sprintf( __( 'Language \'%s\' removed.', 'gemtranslate' ), $code ) );
 				return;
 
 			case 'default':
 				$code = strtolower( (string) ( $args[1] ?? '' ) );
 				if ( '' === $code ) {
-					\WP_CLI::error( 'Missing language code.' );
+					\WP_CLI::error( __( 'Missing language code.', 'gemtranslate' ) );
 				}
 				if ( ! $registry->get( $code ) ) {
-					\WP_CLI::error( "Language '$code' not found." );
+					/* translators: %s: language code. */
+					\WP_CLI::error( sprintf( __( 'Language \'%s\' not found.', 'gemtranslate' ), $code ) );
 				}
 				$registry->set_default( $code );
-				\WP_CLI::success( "Default language set to '$code'." );
+				/* translators: %s: language code. */
+				\WP_CLI::success( sprintf( __( 'Default language set to \'%s\'.', 'gemtranslate' ), $code ) );
 				return;
 
 			default:
-				\WP_CLI::error( "Unknown subcommand '$sub'." );
+				\WP_CLI::error( sprintf( /* translators: %s: subcommand name. */ __( 'Unknown subcommand \'%s\'.', 'gemtranslate' ), $sub ) );
 		}
 	}
 
@@ -150,27 +156,30 @@ class Command {
 
 		$locale = (string) ( $args[1] ?? '' );
 		if ( '' === $locale ) {
-			\WP_CLI::error( 'Missing <locale>.' );
+			\WP_CLI::error( __( 'Missing <locale>.', 'gemtranslate' ) );
 		}
 
 		if ( 'generate' === $sub ) {
 			$target = $assoc['target-lang'] ?? strtolower( explode( '_', $locale )[0] );
-			\WP_CLI::log( "Generating $locale from existing translations…" );
+			/* translators: %s: locale. */
+			\WP_CLI::log( sprintf( __( 'Generating %s from existing translations…', 'gemtranslate' ), $locale ) );
 			$result = PackGenerator::generate( $target, $locale );
 			if ( is_wp_error( $result ) ) {
 				\WP_CLI::error( $result->get_error_message() );
 			}
-			\WP_CLI::success( sprintf( '%d/%d strings translated into %s.', $result['written'], $result['total'], $result['locale'] ) );
+			/* translators: 1: translated count, 2: total count, 3: locale. */
+			\WP_CLI::success( sprintf( __( '%1$d/%2$d strings translated into %3$s.', 'gemtranslate' ), $result['written'], $result['total'], $result['locale'] ) );
 			return;
 		}
 
 		if ( 'delete' === $sub ) {
 			$removed = PackGenerator::delete( $locale );
-			\WP_CLI::success( "Removed $removed file(s) for $locale." );
+			/* translators: 1: number of files, 2: locale. */
+			\WP_CLI::success( sprintf( __( 'Removed %1$d file(s) for %2$s.', 'gemtranslate' ), $removed, $locale ) );
 			return;
 		}
 
-		\WP_CLI::error( "Unknown subcommand '$sub'." );
+		\WP_CLI::error( sprintf( /* translators: %s: subcommand name. */ __( 'Unknown subcommand \'%s\'.', 'gemtranslate' ), $sub ) );
 	}
 
 	/**
@@ -184,7 +193,7 @@ class Command {
 	public function strings( $args ) {
 		$sub = $args[0] ?? '';
 		if ( 'scan' !== $sub ) {
-			\WP_CLI::error( "Usage: wp gtrans strings scan <target>" );
+			\WP_CLI::error( __( 'Usage: wp gtrans strings scan <target>', 'gemtranslate' ) );
 		}
 		$target = $args[1] ?? '';
 		switch ( $target ) {
@@ -197,11 +206,13 @@ class Command {
 			default:
 				$dir = $target;
 				if ( ! is_dir( $dir ) ) {
-					\WP_CLI::error( "Target '$target' is not a directory." );
+					/* translators: %s: path. */
+					\WP_CLI::error( sprintf( __( 'Target \'%s\' is not a directory.', 'gemtranslate' ), $target ) );
 				}
 		}
 		$result = FileWalker::scan_directory( $dir );
-		\WP_CLI::success( sprintf( "Scanned %d files; %d strings registered.", $result['files'], $result['strings'] ) );
+		/* translators: 1: number of files, 2: number of strings. */
+		\WP_CLI::success( sprintf( __( 'Scanned %1$d files; %2$d strings registered.', 'gemtranslate' ), $result['files'], $result['strings'] ) );
 	}
 
 	/**
@@ -225,12 +236,13 @@ class Command {
 				$result = TranslatePressImporter::run();
 				break;
 			default:
-				\WP_CLI::error( "Unknown source '$source'." );
+				/* translators: %s: source plugin key. */
+				\WP_CLI::error( sprintf( __( 'Unknown source \'%s\'.', 'gemtranslate' ), $source ) );
 		}
 		if ( ! $result->detected ) {
-			\WP_CLI::error( implode( ' ', $result->errors ) ?: "$source not detected on this site." );
+			\WP_CLI::error( implode( ' ', $result->errors ) ?: sprintf( /* translators: %s: source plugin key. */ __( '%s not detected on this site.', 'gemtranslate' ), $source ) );
 		}
 		\WP_CLI\Utils\format_items( 'table', [ $result->to_array() ], [ 'source', 'languages', 'posts', 'terms', 'strings', 'skipped' ] );
-		\WP_CLI::success( "Import complete." );
+		\WP_CLI::success( __( 'Import complete.', 'gemtranslate' ) );
 	}
 }

@@ -29,7 +29,7 @@ class PolylangImporter {
 		$result = new MigrationResult( 'polylang' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = 'Polylang taxonomies not found.';
+			$result->errors[] = __( 'Polylang taxonomies not found.', 'gemtranslate' );
 			return $result;
 		}
 

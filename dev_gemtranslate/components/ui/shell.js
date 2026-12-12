@@ -2,6 +2,7 @@ import React from 'react';
 import { cx } from './cx';
 import { Button } from './Button';
 import { __ } from '@wordpress/i18n';
+import { statusLabel } from '../../lib/statusLabel';
 
 /**
  * Page-level helpers, mirroring GemCRM's ui/shell.js: cards, section
@@ -44,7 +45,7 @@ export const StatusBadge = ({ status }) => {
 	const tone = TONES[status] || TONES.none;
 	return (
 		<span className={cx('gtrans-inline-flex gtrans-items-center gtrans-px-2 gtrans-py-0.5 gtrans-rounded gtrans-text-11 gtrans-font-medium gtrans-font-sans gtrans-uppercase gtrans-tracking-wide', tone)}>
-			{status}
+			{statusLabel(status)}
 		</span>
 	);
 };

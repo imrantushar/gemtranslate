@@ -54,7 +54,7 @@ class Assets {
 				'gemtranslate-editor',
 				GTRANS_ASSETS_URI . 'build/editor.css',
 				[],
-				filemtime( $build_dir . $css_handle ) ?: $ver
+				filemtime( $bundle_css ) ?: $ver
 			);
 		}
 	}
@@ -139,6 +139,14 @@ class Assets {
 	}
 
 	public function render_build_notice() {
-		echo '<div class="notice notice-warning"><p><strong>GemTranslate:</strong> Admin bundle missing. Run <code>npm install &amp;&amp; npm run build</code> in <code>wp-content/plugins/gemtranslate/</code> to build the React UI.</p></div>';
+		printf(
+			'<div class="notice notice-warning"><p><strong>GemTranslate:</strong> %s</p></div>',
+			sprintf(
+				/* translators: 1: shell command, 2: folder path. */
+				esc_html__( 'Admin bundle missing. Run %1$s in %2$s to build the React UI.', 'gemtranslate' ),
+				'<code>npm install &amp;&amp; npm run build</code>',
+				'<code>wp-content/plugins/gemtranslate/</code>'
+			)
+		);
 	}
 }

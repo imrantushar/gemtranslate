@@ -12,19 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'init', 'gtrans_load_textdomain' );
 add_action( 'init', 'gtrans_maybe_upgrade_schema' );
 add_action( 'init', 'gtrans_maybe_grant_caps', 11 );
-
-if ( ! function_exists( 'gtrans_load_textdomain' ) ) {
-	function gtrans_load_textdomain() {
-		load_plugin_textdomain(
-			'gemtranslate',
-			false,
-			dirname( GTRANS_PLUGIN_BASENAME ) . '/languages/'
-		);
-	}
-}
 
 if ( ! function_exists( 'gtrans_maybe_upgrade_schema' ) ) {
 	function gtrans_maybe_upgrade_schema() {

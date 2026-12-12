@@ -79,7 +79,7 @@ class BrowserRedirect {
 		}
 		// Cookie set? Respect it and redirect if mismatched.
 		if ( isset( $_COOKIE[ self::COOKIE ] ) ) {
-			$pref = sanitize_key( $_COOKIE[ self::COOKIE ] );
+			$pref = sanitize_key( wp_unslash( $_COOKIE[ self::COOKIE ] ) );
 			if ( $pref && Context::is_active( $pref ) && $pref !== Context::default_code() ) {
 				self::redirect_to( $pref );
 			}
@@ -99,7 +99,7 @@ class BrowserRedirect {
 	}
 
 	private static function redirect_to( $lang ) {
-		$path     = $_SERVER['REQUEST_URI'] ?? '/';
+		$path     = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
 		$home_path = (string) ( wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?: '/' );
 		$relative = preg_replace( '#^' . preg_quote( $home_path, '#' ) . '#', '/', (string) $path );
 		// Ensure single leading slash.
@@ -131,7 +131,7 @@ class BrowserRedirect {
 	}
 
 	private static function best_match_from_accept_language() {
-		$header = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
+		$header = isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ) : '';
 		if ( '' === $header ) {
 			return '';
 		}
@@ -170,7 +170,7 @@ class BrowserRedirect {
 	}
 
 	private static function is_bot() {
-		$ua = strtolower( (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) );
+		$ua = strtolower( isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '' );
 		if ( '' === $ua ) {
 			return false;
 		}

@@ -8,6 +8,7 @@ import StatusPill from '../../components/StatusPill';
 import { FormSkeleton, TableSkeleton } from '../../components/Skeleton';
 import { useRevision, useRevisions, useRevertRevision } from '../../hooks/useRevisions';
 import { formatErrorMessage, truncate } from '../../lib/format';
+import { statusLabel } from '../../lib/statusLabel';
 
 export default function HistoryTab({ postId, targetLang }) {
 	const list = useRevisions(postId, targetLang);
@@ -54,7 +55,7 @@ export default function HistoryTab({ postId, targetLang }) {
 							>
 								<div className="gtrans-flex gtrans-items-center gtrans-justify-between">
 									<strong className="gtrans-text-ink">#{rev.revision_id}</strong>
-									<StatusPill tone={rev.status === 'publish' ? 'translated' : 'pending'}>{rev.status}</StatusPill>
+									<StatusPill tone={rev.status === 'publish' ? 'translated' : 'pending'}>{statusLabel(rev.status)}</StatusPill>
 								</div>
 								<div className="gtrans-mt-1 gtrans-text-xs gtrans-text-muted">
 									{rev.created_at}

@@ -81,8 +81,8 @@ class Geo extends Controller {
 	 */
 	public function diagnose( $request ) {
 		$settings = CountryContext::settings();
-		$peer     = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
-		$cf       = strtoupper( trim( (string) ( $_SERVER['HTTP_CF_IPCOUNTRY'] ?? '' ) ) );
+		$peer     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$cf       = strtoupper( isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) : '' );
 		$db_path  = (string) ( $settings['geo_maxmind_db_path'] ?? '' );
 
 		$detectors = [];
@@ -103,22 +103,26 @@ class Geo extends Controller {
 
 		$hints = [];
 		if ( ! CountryContext::enabled() ) {
-			$hints[] = 'Country detection is disabled (geo_enabled).';
+			$hints[] = __( 'Country detection is disabled (geo_enabled).', 'gemtranslate' );
 		}
 		if ( '' === $cf ) {
-			$hints[] = 'No CF-IPCountry header reached PHP. Not behind Cloudflare, or IP Geolocation is off in Cloudflare → Network.';
+			$hints[] = __( 'No CF-IPCountry header reached PHP. Not behind Cloudflare, or IP Geolocation is off in Cloudflare → Network.', 'gemtranslate' );
 		} elseif ( ! \GemTranslate\Geo\TrustedProxy::is_trusted_peer() ) {
-			$hints[] = 'CF-IPCountry is present but REMOTE_ADDR (' . $peer . ') is not a trusted proxy, so it is ignored. If the server rewrites REMOTE_ADDR to the visitor IP, enable "Trust proxy headers"; otherwise add the proxy to geo_trusted_proxies.';
+			$hints[] = sprintf(
+				/* translators: %s: IP address of the connecting server. */
+				__( 'CF-IPCountry is present but REMOTE_ADDR (%s) is not a trusted proxy, so it is ignored. If the server rewrites REMOTE_ADDR to the visitor IP, enable "Trust proxy headers"; otherwise add the proxy to geo_trusted_proxies.', 'gemtranslate' ),
+				$peer
+			);
 		}
 		if ( '' === $db_path ) {
-			$hints[] = 'MaxMind database path is not set.';
+			$hints[] = __( 'MaxMind database path is not set.', 'gemtranslate' );
 		} elseif ( ! is_readable( $db_path ) ) {
-			$hints[] = 'MaxMind database file is not readable at the configured path.';
+			$hints[] = __( 'MaxMind database file is not readable at the configured path.', 'gemtranslate' );
 		} elseif ( ! class_exists( '\\GeoIp2\\Database\\Reader' ) && ! class_exists( '\\MaxMind\\Db\\Reader' ) ) {
-			$hints[] = 'MaxMind reader library (geoip2/geoip2 or maxmind-db/reader) is not installed.';
+			$hints[] = __( 'MaxMind reader library (geoip2/geoip2 or maxmind-db/reader) is not installed.', 'gemtranslate' );
 		}
 		if ( ! array_filter( $languages ) ) {
-			$hints[] = 'No language has country codes, so the country → language redirect can never match.';
+			$hints[] = __( 'No language has country codes, so the country → language redirect can never match.', 'gemtranslate' );
 		}
 
 		return $this->ok(
@@ -131,7 +135,7 @@ class Geo extends Controller {
 				'peer_trusted'     => \GemTranslate\Geo\TrustedProxy::is_trusted_peer(),
 				'trust_headers'    => ! empty( $settings['geo_trust_proxy_headers'] ),
 				'cf_ipcountry'     => $cf,
-				'cf_connecting_ip' => (string) ( $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '' ),
+				'cf_connecting_ip' => isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '',
 				'client_ip'        => \GemTranslate\Geo\TrustedProxy::client_ip(),
 				'maxmind_path_set' => '' !== $db_path,
 				'languages'        => $languages,

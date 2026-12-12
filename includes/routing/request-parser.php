@@ -74,7 +74,7 @@ class RequestParser {
 
 		// --- Frontend language detection from REQUEST_URI ---
 
-		$uri  = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = (string) ( wp_parse_url( $uri, PHP_URL_PATH ) ?: '' );
 
 		if ( '' === $path ) {
@@ -111,7 +111,7 @@ class RequestParser {
 			// WordPress reads it at WP::parse_request() line 174.
 			$new_path = $home_path_trimmed . $stripped_relative;
 			$query    = wp_parse_url( $uri, PHP_URL_QUERY );
-			$_SERVER['REQUEST_URI'] = $new_path . ( $query ? '?' . $query : '' );
+			$_SERVER['REQUEST_URI'] = wp_slash( $new_path . ( $query ? '?' . $query : '' ) );
 
 			return $do_parse;
 		}

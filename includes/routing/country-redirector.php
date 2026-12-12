@@ -47,7 +47,7 @@ class CountryRedirector {
 		}
 		// Don't clobber an existing cookie with the same value.
 		if ( isset( $_COOKIE[ CountryContext::COOKIE ] )
-			&& strtoupper( (string) $_COOKIE[ CountryContext::COOKIE ] ) === $iso
+			&& strtoupper( sanitize_text_field( wp_unslash( $_COOKIE[ CountryContext::COOKIE ] ) ) ) === $iso
 		) {
 			return;
 		}
@@ -147,7 +147,7 @@ class CountryRedirector {
 	}
 
 	private static function redirect_to( $lang ) {
-		$path      = $_SERVER['REQUEST_URI'] ?? '/';
+		$path      = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
 		$home_path = (string) ( wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?: '/' );
 		$relative  = preg_replace( '#^' . preg_quote( $home_path, '#' ) . '#', '/', (string) $path );
 		$relative  = '/' . ltrim( $relative, '/' );
@@ -176,7 +176,7 @@ class CountryRedirector {
 	}
 
 	private static function is_bot() {
-		$ua = strtolower( (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) );
+		$ua = strtolower( isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '' );
 		if ( '' === $ua ) {
 			return false;
 		}

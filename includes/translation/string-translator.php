@@ -213,6 +213,14 @@ class StringTranslator {
 		return (int) $wpdb->insert_id;
 	}
 
+	/** Is there a registered string with this ID? */
+	public static function exists( $string_id ) {
+		global $wpdb;
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare( 'SELECT 1 FROM %i WHERE string_id = %d', Helper::table( 'strings' ), (int) $string_id )
+		);
+	}
+
 	public static function save_translation( $string_id, $language_code, $value, $status = 'translated' ) {
 		global $wpdb;
 		$table = Helper::table( 'string_translations' );

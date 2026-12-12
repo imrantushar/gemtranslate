@@ -20,7 +20,7 @@ class AdminMenu {
 		// too late on some submenus whose hook_suffix depends on the parent
 		// menu title, so we match on the `page` query value instead.
 		add_action( 'admin_init', [ $self, 'maybe_redirect_to_pro' ] );
-		add_action( 'admin_head', [ $self, 'print_get_pro_css' ] );
+		add_action( 'admin_enqueue_scripts', [ $self, 'enqueue_get_pro_css' ] );
 	}
 
 	public function register_menu() {
@@ -104,14 +104,18 @@ class AdminMenu {
 		);
 	}
 
-	public function print_get_pro_css() {
+	/** The sidebar entry is on every admin screen, so its CSS is too. */
+	public function enqueue_get_pro_css() {
 		if ( defined( 'GTRANS_PRO_VERSION' ) ) {
 			return;
 		}
-		echo '<style>'
-			. 'a[href*="page=gemtranslate-get-pro"]{background:#FFA500!important;color:#000!important;font-weight:600;box-shadow:none!important;}'
+		wp_register_style( 'gemtranslate-get-pro', false, [], GTRANS_VERSION );
+		wp_enqueue_style( 'gemtranslate-get-pro' );
+		wp_add_inline_style(
+			'gemtranslate-get-pro',
+			'a[href*="page=gemtranslate-get-pro"]{background:#FFA500!important;color:#000!important;font-weight:600;box-shadow:none!important;}'
 			. 'a[href*="page=gemtranslate-get-pro"] .dashicons{color:#000!important;}'
-			. '</style>';
+		);
 	}
 
 	public function maybe_redirect_to_pro() {

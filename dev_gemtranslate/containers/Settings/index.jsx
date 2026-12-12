@@ -220,7 +220,8 @@ const SHORTCODES = () => [
 			'Registers a fixed piece of text so it can be translated under Strings (Advanced flat view). The string appears there once a page showing it has been visited. Also available as [gemtranslate-string].',
 			'gemtranslate'
 		),
-		attrs: 'context (the string domain), name (the string name)',
+		/* translators: "context" and "name" are shortcode attributes, keep them in English. */
+		attrs: __('context (the string domain), name (the string name)', 'gemtranslate'),
 	},
 	{
 		tag: 'gemtranslate_language_switcher',
@@ -229,7 +230,8 @@ const SHORTCODES = () => [
 			'The customisable switcher. Use type to pick which settings it follows.',
 			'gemtranslate'
 		),
-		attrs: 'type (custom | footer | widget | post_translations, default custom), flags, link_current, native, translated, template (inline | dropdown)',
+		/* translators: keep the attribute names and their values in English. */
+		attrs: __('type (custom | footer | widget | post_translations, default custom), flags, link_current, native, translated, template (inline | dropdown)', 'gemtranslate'),
 	},
 ];
 

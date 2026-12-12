@@ -62,6 +62,10 @@ class ProfileField {
 		if ( ! current_user_can( 'edit_user', $user_id ) ) {
 			return;
 		}
+		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'update-user_' . (int) $user_id ) ) {
+			return;
+		}
 		$value = isset( $_POST['gtrans_preferred_language'] ) ? sanitize_key( wp_unslash( $_POST['gtrans_preferred_language'] ) ) : '';
 		if ( '' === $value ) {
 			delete_user_meta( $user_id, self::META_KEY );

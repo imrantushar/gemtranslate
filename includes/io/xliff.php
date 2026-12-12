@@ -75,17 +75,15 @@ class Xliff {
 			return [];
 		}
 		$prev_errors = libxml_use_internal_errors( true );
-		// PHP < 8.0 resolves external entities unless told otherwise.
-		$prev_loader = \PHP_VERSION_ID < 80000 && function_exists( 'libxml_disable_entity_loader' )
-			? libxml_disable_entity_loader( true ) // phpcs:ignore PHPCompatibility.FunctionUse.RemovedFunctions
-			: null;
+		// Without LIBXML_NOENT or LIBXML_DTDLOAD, libxml (2.9+) does not load
+		// external entities, and LIBXML_NONET blocks network access.
 		$doc = new \DOMDocument();
 		$ok  = $doc->loadXML( $xml_string, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
-		if ( null !== $prev_loader ) {
-			libxml_disable_entity_loader( $prev_loader ); // phpcs:ignore PHPCompatibility.FunctionUse.RemovedFunctions
-		}
+		libxml_clear_errors();
 		libxml_use_internal_errors( $prev_errors );
-		if ( ! $ok ) {
+		// The byte check above cannot see a DTD in a UTF-16 document; the
+		// parsed tree can.
+		if ( ! $ok || null !== $doc->doctype ) {
 			return [];
 		}
 		$out = [];

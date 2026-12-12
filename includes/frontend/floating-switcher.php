@@ -20,7 +20,20 @@ class FloatingSwitcher {
 
 	public static function init() {
 		$self = new self();
+		add_action( 'wp_enqueue_scripts', [ $self, 'enqueue_assets' ] );
 		add_action( 'wp_footer', [ $self, 'render' ] );
+	}
+
+	/** Load the assets only on requests where render() has something to show. */
+	public function enqueue_assets() {
+		$enabled = ! empty( $GLOBALS['gtrans_settings']->float_switcher_enabled )
+			&& count( Context::active_languages() ) > 1;
+		if ( ! $enabled && ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		FlagFont::enqueue();
+		wp_enqueue_style( 'gemtranslate-float', GTRANS_ASSETS_URI . 'css/floating-switcher.css', [], GTRANS_VERSION );
+		wp_enqueue_script( 'gemtranslate-float', GTRANS_ASSETS_URI . 'js/floating-switcher.js', [], GTRANS_VERSION, true );
 	}
 
 	public function render() {
@@ -98,8 +111,6 @@ class FloatingSwitcher {
 
 		$pos_class = 'gtrans-float gtrans-float--' . esc_attr( $position );
 
-		echo FlagFont::style_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo $this->styles(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>
 		<div id="gtrans-float" class="<?php echo esc_attr( $pos_class ); ?>" dir="auto">
 			<button
@@ -114,7 +125,6 @@ class FloatingSwitcher {
 			</ul>
 		</div>
 		<?php
-		echo $this->script(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	private function build_label( $row, $show_flag, $show_name, $show_native ) {
@@ -156,56 +166,5 @@ class FloatingSwitcher {
 			ENT_NOQUOTES,
 			'UTF-8'
 		);
-	}
-
-	private function styles() {
-		return <<<'CSS'
-<style id="gtrans-float-css">
-#gtrans-float{position:fixed;z-index:99999;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4}
-#gtrans-float.gtrans-float--bottom-right{bottom:20px;right:20px}
-#gtrans-float.gtrans-float--bottom-left{bottom:20px;left:20px}
-#gtrans-float.gtrans-float--top-right{top:20px;right:20px}
-#gtrans-float.gtrans-float--top-left{top:20px;left:20px}
-.gtrans-float__trigger{display:flex;align-items:center;gap:6px;padding:9px 16px;background:#1d2327;color:#fff;border:none;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-size:14px;font-family:inherit;white-space:nowrap;transition:background .15s}
-.gtrans-float__trigger:hover,.gtrans-float__trigger:focus-visible{background:#2c3338;outline:none}
-.gtrans-float__trigger:focus-visible{box-shadow:0 0 0 3px rgba(30,115,190,.6)}
-.gtrans-float__menu{list-style:none;margin:0;padding:4px 0;background:#fff;border:1px solid #dcdcde;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);min-width:150px;position:absolute;display:none}
-.gtrans-float__menu.is-open{display:block}
-.gtrans-float--bottom-right .gtrans-float__menu,.gtrans-float--bottom-left .gtrans-float__menu{bottom:calc(100% + 8px)}
-.gtrans-float--top-right .gtrans-float__menu,.gtrans-float--top-left .gtrans-float__menu{top:calc(100% + 8px)}
-.gtrans-float--bottom-right .gtrans-float__menu,.gtrans-float--top-right .gtrans-float__menu{right:0}
-.gtrans-float--bottom-left .gtrans-float__menu,.gtrans-float--top-left .gtrans-float__menu{left:0}
-.gtrans-float__item a{display:flex;align-items:center;gap:8px;padding:8px 14px;color:#1d2327;text-decoration:none;white-space:nowrap}
-.gtrans-float__item a:hover{background:#f0f0f1}
-.gtrans-float__item.is-current a{font-weight:700;color:#135e96}
-.gtrans-float__divider{height:1px;background:#dcdcde;margin:4px 0}
-.gtrans-float__item--admin a{color:#135e96;font-size:13px}
-.gtrans-float__item--admin a:hover{background:#f0f0f1}
-</style>
-CSS;
-	}
-
-	private function script() {
-		return <<<'JS'
-<script id="gtrans-float-js">
-(function(){
-var btn=document.getElementById('gtrans-float')&&document.querySelector('#gtrans-float .gtrans-float__trigger');
-var menu=document.getElementById('gtrans-float')&&document.querySelector('#gtrans-float .gtrans-float__menu');
-if(!btn||!menu)return;
-btn.addEventListener('click',function(e){
-  e.stopPropagation();
-  var open=menu.classList.toggle('is-open');
-  btn.setAttribute('aria-expanded',open?'true':'false');
-});
-document.addEventListener('click',function(){
-  menu.classList.remove('is-open');
-  btn.setAttribute('aria-expanded','false');
-});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){menu.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}
-});
-})();
-</script>
-JS;
 	}
 }

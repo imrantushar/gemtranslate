@@ -20,7 +20,7 @@ class CookieDetector implements Detector {
 
 	public function detect() {
 		$raw = isset( $_COOKIE[ $this->cookie_name ] )
-			? strtoupper( (string) $_COOKIE[ $this->cookie_name ] )
+			? strtoupper( sanitize_text_field( wp_unslash( $_COOKIE[ $this->cookie_name ] ) ) )
 			: '';
 		return preg_match( '/^[A-Z]{2}$/', $raw ) ? $raw : '';
 	}

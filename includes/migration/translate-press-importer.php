@@ -29,7 +29,7 @@ class TranslatePressImporter {
 		$result = new MigrationResult( 'translatepress' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = 'TranslatePress tables not found.';
+			$result->errors[] = __( 'TranslatePress tables not found.', 'gemtranslate' );
 			return $result;
 		}
 

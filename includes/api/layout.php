@@ -93,7 +93,7 @@ class Layout extends Controller {
 	}
 
 	public function variants( $request ) {
-		$part = (string) $request->get_param( 'part' );
+		$part = sanitize_text_field( (string) $request->get_param( 'part' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
 			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have country layouts.', 'gemtranslate' ), 422 );
 		}
@@ -112,7 +112,7 @@ class Layout extends Controller {
 
 	public function save_variants( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
 			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have country layouts.', 'gemtranslate' ), 422 );
 		}
@@ -124,15 +124,15 @@ class Layout extends Controller {
 	/** Give one language (and optional country) its own copy of a template part. */
 	public function create_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
 			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
 		}
 		$id   = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$rule = LayoutVariants::create_custom(
 			$id,
-			(string) ( $body['lang'] ?? '' ),
-			(string) ( $body['country'] ?? '' ),
+			sanitize_key( $body['lang'] ?? '' ),
+			sanitize_text_field( (string) ( $body['country'] ?? '' ) ),
 			'blank' === ( $body['start'] ?? '' ) ? 'blank' : 'copy'
 		);
 		if ( is_wp_error( $rule ) ) {
@@ -145,12 +145,12 @@ class Layout extends Controller {
 	/** Back to the shared layout. The copy stays in the Site Editor. */
 	public function remove_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
 			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
 		}
 		$id = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
-		return $this->ok( LayoutVariants::remove_custom( $id, (string) ( $body['lang'] ?? '' ), (string) ( $body['country'] ?? '' ) ) );
+		return $this->ok( LayoutVariants::remove_custom( $id, sanitize_key( $body['lang'] ?? '' ), sanitize_text_field( (string) ( $body['country'] ?? '' ) ) ) );
 	}
 
 	public function items() {
@@ -180,7 +180,7 @@ class Layout extends Controller {
 			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
 		}
 		$units = LayoutItems::units(
-			(string) $request->get_param( 'id' ),
+			sanitize_text_field( (string) $request->get_param( 'id' ) ),
 			$lang,
 			CountryContext::normalize( $request->get_param( 'country' ) )
 		);

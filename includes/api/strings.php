@@ -78,7 +78,7 @@ class Strings extends Controller {
 			[
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => [ $this, 'scan' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_check' ],
 				'args'                => [
 					'target' => [ 'type' => 'string', 'default' => 'active_theme' ],
 					'path'   => [ 'type' => 'string' ],
@@ -93,7 +93,7 @@ class Strings extends Controller {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'list_packages' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_check' ],
 				'args'                => [
 					'page'     => [ 'type' => 'integer', 'default' => 1 ],
 					'per_page' => [ 'type' => 'integer', 'default' => 20 ],
@@ -110,7 +110,7 @@ class Strings extends Controller {
 			[
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => [ $this, 'scan_package' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_check' ],
 			]
 		);
 
@@ -147,7 +147,7 @@ class Strings extends Controller {
 			[
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => [ $this, 'export_package' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_check' ],
 			]
 		);
 	}
@@ -160,10 +160,10 @@ class Strings extends Controller {
 		$result = StringTranslator::list_strings( [
 			'page'     => (int) $request->get_param( 'page' ),
 			'per_page' => (int) $request->get_param( 'per_page' ),
-			'search'   => (string) $request->get_param( 'search' ),
-			'domain'   => (string) $request->get_param( 'domain' ),
-			'lang'     => (string) $request->get_param( 'lang' ),
-			'status'   => (string) $request->get_param( 'status' ),
+			'search'   => sanitize_text_field( (string) $request->get_param( 'search' ) ),
+			'domain'   => sanitize_text_field( (string) $request->get_param( 'domain' ) ),
+			'lang'     => sanitize_key( $request->get_param( 'lang' ) ),
+			'status'   => sanitize_key( $request->get_param( 'status' ) ),
 		] );
 		return $this->ok( $result['rows'], [
 			'total'    => $result['total'],
@@ -184,7 +184,10 @@ class Strings extends Controller {
 		}
 		$body   = $request->get_json_params() ?: $request->get_params();
 		$value  = (string) ( $body['value'] ?? '' );
-		$status = (string) ( $body['status'] ?? 'translated' );
+		$status = sanitize_key( $body['status'] ?? 'translated' );
+		if ( ! StringTranslator::exists( $id ) ) {
+			return $this->fail( 'gtrans_not_found', __( 'String not found.', 'gemtranslate' ), 404 );
+		}
 		$ok     = StringTranslator::save_translation( $id, $lang, $value, $status );
 		if ( ! $ok ) {
 			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
@@ -199,7 +202,7 @@ class Strings extends Controller {
 		foreach ( $rows as $row ) {
 			$lang = strtolower( (string) ( $row['language_code'] ?? '' ) );
 			$id   = (int) ( $row['string_id'] ?? 0 );
-			if ( ! $id || ! Context::is_active( $lang ) ) {
+			if ( ! $id || ! Context::is_active( $lang ) || ! StringTranslator::exists( $id ) ) {
 				continue;
 			}
 			// The route has no `:lang` segment, so permissions_translate() could
@@ -207,7 +210,7 @@ class Strings extends Controller {
 			if ( ! \GemTranslate\Admin\LanguageScope::can_translate( $lang ) ) {
 				continue;
 			}
-			if ( StringTranslator::save_translation( $id, $lang, (string) ( $row['value'] ?? '' ), (string) ( $row['status'] ?? 'translated' ) ) ) {
+			if ( StringTranslator::save_translation( $id, $lang, (string) ( $row['value'] ?? '' ), sanitize_key( $row['status'] ?? 'translated' ) ) ) {
 				$saved++;
 			}
 		}
@@ -215,8 +218,8 @@ class Strings extends Controller {
 	}
 
 	public function scan( $request ) {
-		$target = (string) $request->get_param( 'target' );
-		$path   = (string) $request->get_param( 'path' );
+		$target = sanitize_key( $request->get_param( 'target' ) );
+		$path   = sanitize_text_field( (string) $request->get_param( 'path' ) );
 
 		switch ( $target ) {
 			case 'active_theme':
@@ -282,9 +285,9 @@ class Strings extends Controller {
 			$counts[ $pkg['type'] ] = ( $counts[ $pkg['type'] ] ?? 0 ) + 1;
 		}
 
-		$type     = (string) $request->get_param( 'type' );
-		$search   = strtolower( trim( (string) $request->get_param( 'search' ) ) );
-		$slug     = (string) $request->get_param( 'slug' );
+		$type     = sanitize_key( $request->get_param( 'type' ) );
+		$search   = strtolower( sanitize_text_field( (string) $request->get_param( 'search' ) ) );
+		$slug     = sanitize_text_field( (string) $request->get_param( 'slug' ) );
 		$packages = array_values( array_filter( $packages, function ( $pkg ) use ( $type, $search, $slug ) {
 			if ( '' !== $slug && $pkg['slug'] !== $slug ) {
 				return false;
@@ -533,7 +536,7 @@ class Strings extends Controller {
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();
-		$exclude = (string) ( $body['exclude_status'] ?? '' );
+		$exclude = sanitize_key( $body['exclude_status'] ?? '' );
 
 		$result = PackGenerator::generate( $lang, $locale, [
 			'domain'         => $pkg['text_domain'],

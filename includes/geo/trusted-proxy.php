@@ -49,7 +49,7 @@ class TrustedProxy {
 		if ( ! empty( CountryContext::settings()['geo_trust_proxy_headers'] ) ) {
 			return true;
 		}
-		$peer = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
+		$peer = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		if ( '' === $peer || ! filter_var( $peer, FILTER_VALIDATE_IP ) ) {
 			return false;
 		}
@@ -66,16 +66,16 @@ class TrustedProxy {
 	 * is trusted; otherwise this is simply REMOTE_ADDR.
 	 */
 	public static function client_ip() {
-		$peer = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
+		$peer = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		if ( self::is_trusted_peer() ) {
 			$candidates = [
-				$_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
-				$_SERVER['HTTP_X_FORWARDED_FOR'] ?? '',
-				$_SERVER['HTTP_X_REAL_IP'] ?? '',
+				isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '',
+				isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) : '',
+				isset( $_SERVER['HTTP_X_REAL_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_REAL_IP'] ) ) : '',
 			];
 			foreach ( $candidates as $value ) {
 				// XFF may be a chain; the first entry is the original client.
-				$first = trim( explode( ',', (string) $value )[0] );
+				$first = trim( explode( ',', $value )[0] );
 				if ( '' !== $first && filter_var( $first, FILTER_VALIDATE_IP ) ) {
 					return $first;
 				}

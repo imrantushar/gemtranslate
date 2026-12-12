@@ -216,5 +216,5 @@ export async function copyText(text) {
 	ta.select();
 	const ok = document.execCommand('copy');
 	ta.remove();
-	if (!ok) throw new Error('copy failed');
+	if (!ok) throw new Error(__('Copy failed.', 'gemtranslate'));
 }

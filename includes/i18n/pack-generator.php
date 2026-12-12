@@ -13,16 +13,16 @@ use GemTranslate\Translation\StringTranslator;
  *
  * Two modes:
  *   - Legacy mode (`$opts['domain']` unset) — reads `languages/gemtranslate.pot`,
- *     writes `gemtranslate-{locale}.po/mo/json` next to the .pot. Kept for the
- *     WP-CLI / programmatic path that used to back the "Plugin translations"
- *     admin page.
+ *     writes `gemtranslate-{locale}.po/mo/json` to
+ *     `wp-content/languages/plugins/`. Used by the WP-CLI `pack` command.
  *
  *   - Per-domain mode (`$opts['domain']` set) — pulls entries from our
  *     `wp_gtrans_strings` table for the given text-domain, uses any existing
  *     translations from `wp_gtrans_string_translations`, and writes the
  *     resulting files into `wp-content/languages/plugins/{domain}-{locale}.po/mo`
- *     — the canonical location WordPress auto-loads via
- *     `load_plugin_textdomain()`.
+ *     — the location WordPress loads plugin translations from.
+ *
+ * Nothing is ever written inside a plugin directory.
  *
  * `$opts['exclude_status']` skips rows with the given status when emitting the
  * PO. Used by the "Export PO for WordPress.org" variant to drop `wp_org` rows
@@ -32,6 +32,7 @@ class PackGenerator {
 
 	const BATCH_SIZE = 25;
 
+	/** Read-only: the .pot shipped with the plugin. */
 	public static function languages_dir() {
 		return trailingslashit( GTRANS_ROOT_DIR_PATH . 'languages' );
 	}
@@ -48,11 +49,20 @@ class PackGenerator {
 		return trailingslashit( WP_LANG_DIR ) . 'plugins/';
 	}
 
+	/** Reject anything that could leave the target directory (or act as a glob). */
+	private static function is_safe_locale( $locale ) {
+		return (bool) preg_match( '/^[a-z]{2,3}(_[A-Za-z0-9]+)*$/', (string) $locale );
+	}
+
+	private static function is_safe_domain( $domain ) {
+		return (bool) preg_match( '/^[A-Za-z0-9_\-]+$/', (string) $domain );
+	}
+
 	/**
 	 * Return the existing packs, indexed by locale.
 	 */
 	public static function status() {
-		$dir   = self::languages_dir();
+		$dir   = self::plugins_languages_dir();
 		$out   = [];
 		if ( ! is_dir( $dir ) ) {
 			return $out;
@@ -60,6 +70,9 @@ class PackGenerator {
 		foreach ( glob( $dir . 'gemtranslate-*.po' ) as $po ) {
 			$base   = basename( $po, '.po' );
 			$locale = substr( $base, strlen( 'gemtranslate-' ) );
+			if ( ! self::is_safe_locale( $locale ) ) {
+				continue; // Another plugin sharing the prefix, e.g. gemtranslate-pro.
+			}
 			$mo     = $dir . 'gemtranslate-' . $locale . '.mo';
 			$jsons  = glob( $dir . 'gemtranslate-' . $locale . '-*.json' );
 			$out[ $locale ] = [
@@ -90,6 +103,13 @@ class PackGenerator {
 		$domain         = (string) ( $opts['domain'] ?? '' );
 		$exclude_status = (string) ( $opts['exclude_status'] ?? '' );
 
+		if ( ! self::is_safe_locale( $locale ) ) {
+			return new \WP_Error( 'gtrans_bad_locale', __( 'Invalid locale.', 'gemtranslate' ) );
+		}
+		if ( '' !== $domain && ! self::is_safe_domain( $domain ) ) {
+			return new \WP_Error( 'gtrans_bad_domain', __( 'Invalid text domain.', 'gemtranslate' ) );
+		}
+
 		if ( '' === $domain ) {
 			return self::generate_legacy_gemtranslate_pack( $target_lang, $locale );
 		}
@@ -97,9 +117,8 @@ class PackGenerator {
 	}
 
 	/**
-	 * Legacy path: read gemtranslate.pot, write packs into the plugin's own
-	 * `languages/` folder. One existing caller — the WP-CLI commands. The
-	 * "Plugin translations" admin page is being removed in v1.4.
+	 * Legacy path: read gemtranslate.pot, write packs into
+	 * `wp-content/languages/plugins/`. One existing caller — the WP-CLI commands.
 	 */
 	private static function generate_legacy_gemtranslate_pack( $target_lang, $locale ) {
 		$pot = self::pot_path();
@@ -124,13 +143,17 @@ class PackGenerator {
 			];
 		}
 
-		$dir     = self::languages_dir();
+		$dir = self::plugins_languages_dir();
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return self::write_error();
+		}
 		$po_path = $dir . 'gemtranslate-' . $locale . '.po';
 		$mo_path = $dir . 'gemtranslate-' . $locale . '.mo';
 
-		self::write_po( $out_entries, $po_path, $locale );
-		MoWriter::write( $out_entries, $mo_path );
 		$json_paths = self::write_json( $out_entries, $dir, $locale );
+		if ( ! $json_paths || ! self::write_po( $out_entries, $po_path, $locale ) || ! MoWriter::write( $out_entries, $mo_path ) ) {
+			return self::write_error();
+		}
 
 		$written = count( array_filter( $translations, fn( $v ) => '' !== $v ) );
 		return [
@@ -144,7 +167,7 @@ class PackGenerator {
 	/**
 	 * Per-domain path: pull entries from `wp_gtrans_strings` + their
 	 * translations, write to `wp-content/languages/plugins/{domain}-{locale}.po/mo`.
-	 * WordPress auto-loads these via `load_plugin_textdomain()`.
+	 * WordPress loads these automatically.
 	 */
 	private static function generate_for_domain( $target_lang, $locale, $domain, $exclude_status ) {
 		$listing = StringTranslator::list_strings( [
@@ -196,8 +219,9 @@ class PackGenerator {
 		$po_path = $dir . $domain . '-' . $locale . '.po';
 		$mo_path = $dir . $domain . '-' . $locale . '.mo';
 
-		self::write_po( $out_entries, $po_path, $locale );
-		MoWriter::write( $out_entries, $mo_path );
+		if ( ! self::write_po( $out_entries, $po_path, $locale ) || ! MoWriter::write( $out_entries, $mo_path ) ) {
+			return self::write_error();
+		}
 
 		$written = 0;
 		foreach ( $out_entries as $e ) {
@@ -215,11 +239,18 @@ class PackGenerator {
 		];
 	}
 
+	private static function write_error() {
+		return new \WP_Error( 'gtrans_write_failed', __( 'Could not write to wp-content/languages/plugins/. Check the folder permissions.', 'gemtranslate' ) );
+	}
+
 	public static function delete( $locale ) {
-		$dir = self::languages_dir();
-		$pattern = 'gemtranslate-' . $locale;
+		if ( ! self::is_safe_locale( $locale ) ) {
+			return 0;
+		}
+		$base    = self::plugins_languages_dir() . 'gemtranslate-' . $locale;
+		$paths   = array_merge( array_filter( [ $base . '.po', $base . '.mo' ], 'file_exists' ), glob( $base . '-*.json' ) ?: [] );
 		$removed = 0;
-		foreach ( glob( $dir . $pattern . '*' ) as $path ) {
+		foreach ( $paths as $path ) {
 			wp_delete_file( $path );
 			if ( ! file_exists( $path ) ) {
 				$removed++;
@@ -248,7 +279,7 @@ class PackGenerator {
 			$lines[] = 'msgstr "' . PotParser::escape( $e['msgstr'] ) . '"';
 			$lines[] = '';
 		}
-		file_put_contents( $path, implode( "\n", $lines ) );
+		return wp_is_writable( dirname( $path ) ) && false !== file_put_contents( $path, implode( "\n", $lines ) );
 	}
 
 	private static function write_json( array $entries, $dir, $locale ) {
@@ -279,7 +310,9 @@ class PackGenerator {
 			'comment'                    => [ 'reference' => $handle ],
 		];
 		$path = $dir . $file_name;
-		file_put_contents( $path, wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ) );
+		if ( ! wp_is_writable( $dir ) || false === file_put_contents( $path, wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ) ) ) {
+			return [];
+		}
 		return [ $path ];
 	}
 }

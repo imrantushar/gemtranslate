@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use GemTranslate\Admin\LanguageScope;
 use GemTranslate\Language\Context;
 use GemTranslate\Translation\TermTranslator;
 
@@ -40,7 +41,7 @@ class TermTranslations extends Controller {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_translations' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_translate_term' ],
 			]
 		);
 
@@ -51,25 +52,29 @@ class TermTranslations extends Controller {
 				[
 					'methods'             => 'PUT',
 					'callback'            => [ $this, 'save' ],
-					'permission_callback' => [ $this, 'permissions_translate' ],
+					'permission_callback' => [ $this, 'permissions_translate_term' ],
 				],
 				[
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => [ $this, 'delete' ],
-					'permission_callback' => [ $this, 'permissions_translate' ],
+					'permission_callback' => [ $this, 'permissions_translate_term' ],
 				],
 			]
 		);
 	}
 
 	public function index( $request ) {
-		$taxonomy = $request->get_param( 'taxonomy' ) ?: 'category';
-		$args     = [
+		$taxonomy        = sanitize_key( $request->get_param( 'taxonomy' ) ?: 'category' );
+		$taxonomy_object = get_taxonomy( $taxonomy );
+		if ( ! $taxonomy_object || ( ! $taxonomy_object->public && ! current_user_can( $taxonomy_object->cap->manage_terms ) ) ) {
+			return $this->fail( 'gtrans_bad_taxonomy', __( 'Unknown or non-translatable taxonomy.', 'gemtranslate' ), 422 );
+		}
+		$args = [
 			'taxonomy'   => $taxonomy,
 			'number'     => max( 1, min( 200, (int) $request->get_param( 'per_page' ) ) ),
 			'offset'     => ( max( 1, (int) $request->get_param( 'page' ) ) - 1 ) * (int) $request->get_param( 'per_page' ),
 			'hide_empty' => false,
-			'search'     => (string) $request->get_param( 'search' ),
+			'search'     => sanitize_text_field( (string) $request->get_param( 'search' ) ),
 		];
 		$terms = get_terms( $args );
 		if ( is_wp_error( $terms ) ) {
@@ -81,7 +86,9 @@ class TermTranslations extends Controller {
 			$translations = TermTranslator::all_for_term( $term->term_id );
 			$status_by_lang = [];
 			foreach ( $translations as $t ) {
-				$status_by_lang[ $t['language_code'] ] = 'translated';
+				if ( LanguageScope::can_translate( $t['language_code'] ) ) {
+					$status_by_lang[ $t['language_code'] ] = 'translated';
+				}
 			}
 			$rows[] = [
 				'id'                  => (int) $term->term_id,
@@ -120,7 +127,7 @@ class TermTranslations extends Controller {
 			'translations' => [],
 		];
 		foreach ( Context::active_languages() as $code => $lang ) {
-			if ( $code === $default ) {
+			if ( $code === $default || ! LanguageScope::can_translate( $code ) ) {
 				continue;
 			}
 			$out['translations'][] = [

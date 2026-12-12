@@ -157,7 +157,7 @@ class UrlRewriter {
 		if ( empty( $_SERVER['REQUEST_URI'] ) ) {
 			return '/';
 		}
-		$path = wp_parse_url( (string) $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+		$path = wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
 		if ( ! $path ) {
 			return '/';
 		}

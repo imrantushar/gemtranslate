@@ -129,7 +129,7 @@ export default function ImportExportPage() {
 						{exportKind === 'posts' && (
 							<Field label={__('Post type', 'gemtranslate')}>
 								<Select value={exportPostType} onChange={(e) => setExportPostType(e.target.value)}>
-									{(types.length === 0 ? [{ name: 'post', label: 'Posts' }, { name: 'page', label: 'Pages' }] : types).map((t) => (
+									{(types.length === 0 ? [{ name: 'post', label: __('Posts', 'gemtranslate') }, { name: 'page', label: __('Pages', 'gemtranslate') }] : types).map((t) => (
 										<option key={t.name} value={t.name}>{t.label}</option>
 									))}
 								</Select>

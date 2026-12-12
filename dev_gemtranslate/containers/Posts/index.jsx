@@ -14,6 +14,7 @@ import Pagination from '../../components/Pagination';
 import { usePosts } from '../../hooks/usePosts';
 import { useLanguages } from '../../hooks/useLanguages';
 import { truncate } from '../../lib/format';
+import { statusLabel } from '../../lib/statusLabel';
 
 const STATUS_TONE = {
 	publish: 'publish',
@@ -104,7 +105,7 @@ export default function PostsPage() {
 											<div className="gtrans-text-xs gtrans-text-muted">/{row.slug}</div>
 										</Table.Cell>
 										<Table.Cell>
-											<StatusPill tone={STATUS_TONE[row.status] || 'none'}>{row.status}</StatusPill>
+											<StatusPill tone={STATUS_TONE[row.status] || 'none'}>{statusLabel(row.status)}</StatusPill>
 										</Table.Cell>
 										{nonDefault.map((l) => {
 											const status = row.translations_status?.[l.code];

@@ -147,6 +147,11 @@ class LanguageRegistry {
 		if ( isset( $out['code'] ) ) {
 			$out['code'] = strtolower( sanitize_key( $out['code'] ) );
 		}
+		foreach ( [ 'locale', 'name', 'native_name', 'flag' ] as $text_key ) {
+			if ( isset( $out[ $text_key ] ) ) {
+				$out[ $text_key ] = sanitize_text_field( $out[ $text_key ] );
+			}
+		}
 		if ( array_key_exists( 'country_codes', $out ) ) {
 			$out['country_codes'] = self::normalize_country_codes( $out['country_codes'] );
 		}

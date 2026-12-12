@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use GemTranslate\Admin\LanguageScope;
 use GemTranslate\Language\Context;
 use GemTranslate\Translation\MenuTranslator;
 
@@ -85,7 +86,9 @@ class Menus extends Controller {
 			$translations = MenuTranslator::all_for_item( $item->ID );
 			$by_lang      = [];
 			foreach ( $translations as $row ) {
-				$by_lang[ $row['language_code'] ] = $row;
+				if ( LanguageScope::can_translate( $row['language_code'] ) ) {
+					$by_lang[ $row['language_code'] ] = $row;
+				}
 			}
 			$rows[] = [
 				'id'           => (int) $item->ID,
@@ -112,6 +115,9 @@ class Menus extends Controller {
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
 			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+		}
+		if ( 'nav_menu_item' !== get_post_type( $item_id ) ) {
+			return $this->fail( 'gtrans_not_found', __( 'Menu item not found.', 'gemtranslate' ), 404 );
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$ok   = MenuTranslator::save( $item_id, $lang, $body );

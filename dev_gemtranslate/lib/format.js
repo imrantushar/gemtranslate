@@ -1,11 +1,13 @@
+import { __ } from '@wordpress/i18n';
+
 export function formatErrorMessage(error) {
-	if (!error) return 'Unknown error.';
+	if (!error) return __('Unknown error.', 'gemtranslate');
 	const response = error.response?.data;
 	if (response) {
 		if (response.message) return response.message;
 		if (response.errors && response.errors[0]?.message) return response.errors[0].message;
 	}
-	return error.message || 'Unknown error.';
+	return error.message || __('Unknown error.', 'gemtranslate');
 }
 
 export function pluralize(count, singular, plural) {
