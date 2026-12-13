@@ -10,6 +10,7 @@ class API {
 		API\Languages::init();
 		API\PostTranslations::init();
 		API\TermTranslations::init();
+		API\ArchiveTranslations::init();
 		API\Menus::init();
 		API\Strings::init();
 		API\Layout::init();

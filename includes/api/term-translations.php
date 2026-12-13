@@ -20,6 +20,16 @@ class TermTranslations extends Controller {
 	public function register_routes() {
 		register_rest_route(
 			$this->namespace,
+			'/taxonomies',
+			[
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'list_taxonomies' ],
+				'permission_callback' => [ $this, 'permissions_translate' ],
+			]
+		);
+
+		register_rest_route(
+			$this->namespace,
 			'/' . $this->rest_base,
 			[
 				'methods'             => \WP_REST_Server::READABLE,
@@ -60,6 +70,29 @@ class TermTranslations extends Controller {
 				],
 			]
 		);
+	}
+
+	/**
+	 * Public taxonomies with an admin UI, custom ones included. Used to
+	 * populate the taxonomy menu in the React Terms page.
+	 */
+	public function list_taxonomies() {
+		$out = [];
+		foreach ( get_taxonomies( [ 'public' => true, 'show_ui' => true ], 'objects' ) as $taxonomy ) {
+			$types = [];
+			foreach ( (array) $taxonomy->object_type as $name ) {
+				$type = get_post_type_object( $name );
+				if ( $type ) {
+					$types[] = $type->labels->name;
+				}
+			}
+			$out[] = [
+				'name'       => $taxonomy->name,
+				'label'      => $taxonomy->labels->name ?? $taxonomy->label,
+				'post_types' => $types,
+			];
+		}
+		return $this->ok( $out );
 	}
 
 	public function index( $request ) {

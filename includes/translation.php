@@ -9,6 +9,7 @@ class Translation {
 	public static function init() {
 		Translation\PostTranslator::init();
 		Translation\TermTranslator::init();
+		Translation\ArchiveTranslator::init();
 		Translation\MenuTranslator::init();
 		Translation\StringTranslator::init();
 		Translation\LayoutTranslator::init();

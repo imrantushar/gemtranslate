@@ -1,6 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, getMeta, unwrap } from '../lib/api';
 
+export function useTaxonomies() {
+	return useQuery({
+		queryKey: ['taxonomies'],
+		queryFn: async () => unwrap(await api.get('taxonomies')) || [],
+		staleTime: 5 * 60 * 1000,
+	});
+}
+
 export function useTerms(params = {}) {
 	return useQuery({
 		queryKey: ['terms', params],

@@ -11,13 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * navigation menus. The admin lists them and shows the translatable text of
  * the selected one.
  *
- * Item ids: `template_part:{theme//slug}`, `pattern:{post id}`, `navigation:{post id}`.
+ * Item ids: `template_part:{theme//slug}`, `pattern:{post id}`, `navigation:{post id}`, `template:{theme//slug}`.
  */
 class LayoutItems {
 
 	const TYPE_TEMPLATE_PART = 'template_part';
 	const TYPE_PATTERN       = 'pattern';
 	const TYPE_NAVIGATION    = 'navigation';
+	const TYPE_TEMPLATE      = 'template';
 
 	/** Block themes only: classic themes have no template parts. */
 	public static function is_supported() {
@@ -43,6 +44,16 @@ class LayoutItems {
 				'type'   => self::TYPE_TEMPLATE_PART,
 				'title'  => '' !== (string) $tpl->title ? (string) $tpl->title : (string) $tpl->slug,
 				'detail' => (string) ( $tpl->area ?? '' ),
+			];
+		}
+
+		// Page templates (archive, search, 404, index, …): text written straight into them.
+		foreach ( (array) get_block_templates( [], 'wp_template' ) as $tpl ) {
+			$items[] = [
+				'id'     => self::TYPE_TEMPLATE . ':' . $tpl->id,
+				'type'   => self::TYPE_TEMPLATE,
+				'title'  => '' !== (string) $tpl->title ? (string) $tpl->title : (string) $tpl->slug,
+				'detail' => (string) $tpl->slug,
 			];
 		}
 
@@ -117,6 +128,11 @@ class LayoutItems {
 
 		if ( self::TYPE_TEMPLATE_PART === $type ) {
 			$tpl = self::is_supported() ? get_block_template( $ref, 'wp_template_part' ) : null;
+			return $tpl ? (string) $tpl->content : null;
+		}
+
+		if ( self::TYPE_TEMPLATE === $type ) {
+			$tpl = self::is_supported() ? get_block_template( $ref, 'wp_template' ) : null;
 			return $tpl ? (string) $tpl->content : null;
 		}
 

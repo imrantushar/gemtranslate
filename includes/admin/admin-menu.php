@@ -66,6 +66,7 @@ class AdminMenu {
 			[ '/strings',      __( 'Strings', 'gemtranslate' ) ],
 			[ '/menus',        __( 'Menus', 'gemtranslate' ) ],
 			[ '/patterns',     __( 'Patterns', 'gemtranslate' ) ],
+			[ '/archives',     __( 'Archives', 'gemtranslate' ) ],
 			[ '/translators',  __( 'Translators', 'gemtranslate' ) ],
 			[ '/tools',        __( 'Tools', 'gemtranslate' ) ],
 			[ '/settings',     __( 'Settings', 'gemtranslate' ) ],
