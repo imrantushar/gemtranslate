@@ -48,12 +48,16 @@ class LayoutItems {
 		}
 
 		// Page templates (archive, search, 404, index, …): text written straight into them.
-		foreach ( (array) get_block_templates( [], 'wp_template' ) as $tpl ) {
+		$templates = (array) get_block_templates( [], 'wp_template' );
+		$slugs     = wp_list_pluck( $templates, 'slug' );
+		foreach ( $templates as $tpl ) {
 			$items[] = [
-				'id'     => self::TYPE_TEMPLATE . ':' . $tpl->id,
-				'type'   => self::TYPE_TEMPLATE,
-				'title'  => '' !== (string) $tpl->title ? (string) $tpl->title : (string) $tpl->slug,
-				'detail' => (string) $tpl->slug,
+				'id'       => self::TYPE_TEMPLATE . ':' . $tpl->id,
+				'type'     => self::TYPE_TEMPLATE,
+				'title'    => '' !== (string) $tpl->title ? (string) $tpl->title : (string) $tpl->slug,
+				'detail'   => (string) $tpl->slug,
+				// Archive headings translated along with this template.
+				'archives' => ArchiveTranslator::for_template( (string) $tpl->slug, $slugs ),
 			];
 		}
 
@@ -96,13 +100,15 @@ class LayoutItems {
 		$out = [];
 		foreach ( self::all() as $item ) {
 			$sources = self::sources( $item['id'] );
-			if ( ! $sources ) {
+			$archives = ArchiveTranslator::progress( $item['archives'] ?? [], $languages );
+			if ( ! $sources && ! $archives['total'] ) {
 				continue;
 			}
-			$item['total']    = count( $sources );
+			$sources          = (array) $sources;
+			$item['total']    = count( $sources ) + $archives['total'];
 			$item['progress'] = [];
 			foreach ( $maps as $code => $map ) {
-				$item['progress'][ $code ] = count(
+				$item['progress'][ $code ] = $archives['done'][ $code ] + count(
 					array_filter(
 						$sources,
 						static function ( $u ) use ( $map ) {

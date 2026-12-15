@@ -13,7 +13,6 @@ import PackageList from './containers/Strings/PackageList';
 import PackageEditor from './containers/Strings/PackageEditor';
 import StringsLegacy from './containers/Strings/StringsLegacy';
 import Terms from './containers/Terms';
-import Archives from './containers/Archives';
 import Menus from './containers/Menus';
 import PatternsPage from './containers/Patterns';
 import PatternEditor from './containers/Patterns/PatternEditor';
@@ -83,7 +82,6 @@ function ManagerApp() {
 				<Route path="/posts" element={<Posts />} />
 				<Route path="/posts/:id" element={<TranslationEditor />} />
 				<Route path="/terms" element={<Terms />} />
-				<Route path="/archives" element={<Archives />} />
 				<Route path="/strings" element={<PackageList />} />
 				<Route path="/strings/legacy" element={<StringsLegacy />} />
 				<Route path="/strings/:slug/:lang" element={<PackageEditor />} />

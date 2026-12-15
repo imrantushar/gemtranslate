@@ -13,6 +13,10 @@ export function useSaveArchiveTranslation() {
 	return useMutation({
 		mutationFn: async ({ postType, lang, payload }) =>
 			unwrap(await api.put(`archives/${postType}/translations/${lang}`, payload)),
-		onSuccess: (rows) => qc.setQueryData(['archives'], rows),
+		onSuccess: (rows) => {
+			qc.setQueryData(['archives'], rows);
+			// Template progress counts the archive fields.
+			qc.invalidateQueries({ queryKey: ['patterns', 'items'] });
+		},
 	});
 }

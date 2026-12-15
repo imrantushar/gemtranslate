@@ -17,7 +17,6 @@ const MANAGER_NAV = [
 	{ to: '/strings', label: () => __('Strings', 'gemtranslate'), icon: 'type' },
 	{ to: '/menus', label: () => __('Menus', 'gemtranslate'), icon: 'menu' },
 	{ to: '/patterns', label: () => __('Patterns', 'gemtranslate'), icon: 'panel', children: 'patterns' },
-	{ to: '/archives', label: () => __('Archives', 'gemtranslate'), icon: 'book' },
 	{
 		to: '/translators',
 		label: () => __('Translators', 'gemtranslate'),

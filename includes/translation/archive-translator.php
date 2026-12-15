@@ -57,6 +57,61 @@ class ArchiveTranslator {
 		);
 	}
 
+	/**
+	 * Post type archives a block template renders: `archive-{post_type}` serves
+	 * that type, `archive` every type without a template of its own.
+	 *
+	 * @param string   $slug  Template slug.
+	 * @param string[] $slugs Slugs of all the site's templates.
+	 * @return string[]
+	 */
+	public static function for_template( $slug, array $slugs ) {
+		$types = array_keys( self::post_types() );
+		if ( 'archive' === $slug ) {
+			return array_values(
+				array_filter(
+					$types,
+					static function ( $type ) use ( $slugs ) {
+						return ! in_array( 'archive-' . $type, $slugs, true );
+					}
+				)
+			);
+		}
+		return array_values(
+			array_filter(
+				$types,
+				static function ( $type ) use ( $slug ) {
+					return 'archive-' . $type === $slug;
+				}
+			)
+		);
+	}
+
+	/**
+	 * How many heading fields these archives have, and how many are translated
+	 * per language. A description only counts when the post type has one.
+	 *
+	 * @param string[] $post_types
+	 * @param string[] $languages
+	 * @return array{total:int,done:array<string,int>}
+	 */
+	public static function progress( array $post_types, array $languages ) {
+		$all   = self::all();
+		$known = self::post_types();
+		$total = 0;
+		$done  = array_fill_keys( $languages, 0 );
+		foreach ( $post_types as $name ) {
+			$fields = '' !== (string) ( $known[ $name ]->description ?? '' ) ? [ 'title', 'description' ] : [ 'title' ];
+			$total += count( $fields );
+			foreach ( $languages as $code ) {
+				foreach ( $fields as $field ) {
+					$done[ $code ] += '' !== (string) ( $all[ $name ][ $code ][ $field ] ?? '' ) ? 1 : 0;
+				}
+			}
+		}
+		return [ 'total' => $total, 'done' => $done ];
+	}
+
 	public static function all() {
 		$all = get_option( self::OPTION, [] );
 		return is_array( $all ) ? $all : [];

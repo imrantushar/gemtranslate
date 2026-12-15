@@ -24,6 +24,7 @@ import { formatErrorMessage } from '../../lib/format';
 import { canManage } from '../../lib/currentUser';
 import ModeSwitcher from '../Posts/ModeSwitcher';
 import CountryLayouts from './CountryLayouts';
+import ArchiveFields from './ArchiveFields';
 
 const START_OPTIONS = [
 	{
@@ -34,14 +35,14 @@ const START_OPTIONS = [
 	{
 		value: 'blank',
 		label: __('Blank', 'gemtranslate'),
-		hint: __('Start with an empty template part and build it from scratch.', 'gemtranslate'),
+		hint: __('Start empty and build it from scratch.', 'gemtranslate'),
 	},
 ];
 
 /**
  * Strings only / Custom layout for one language (and country). A custom layout
- * is its own template part, shown instead of the original to that audience and
- * built in the Site Editor.
+ * is its own template or template part, shown instead of the original to that
+ * audience and built in the Site Editor.
  */
 function CustomLayoutSwitch({ item, lang, country, languageName, onNotify }) {
 	const variants = usePatternVariants(item.id);
@@ -51,8 +52,9 @@ function CustomLayoutSwitch({ item, lang, country, languageName, onNotify }) {
 	if (!canManage || !variants.data) return null;
 
 	const rule = (variants.data.rules || []).find((r) => r.lang === lang && r.country === country);
+	const postType = item.type === 'template' ? 'wp_template' : 'wp_template_part';
 	const editUrl = rule
-		? `${window.gtrans?.adminUrl || '/wp-admin/'}site-editor.php?postType=wp_template_part&postId=${encodeURIComponent(rule.use)}&canvas=edit`
+		? `${window.gtrans?.adminUrl || '/wp-admin/'}site-editor.php?postType=${postType}&postId=${encodeURIComponent(rule.use)}&canvas=edit`
 		: '';
 
 	const run = async (promise, message) => {
@@ -71,9 +73,9 @@ function CustomLayoutSwitch({ item, lang, country, languageName, onNotify }) {
 			country={country}
 			variantRow={{ shadow_edit_url: editUrl }}
 			startOptions={START_OPTIONS}
-			customHint={__('Build a separate template part for this language in the Site Editor. Visitors in this language see it instead of the original.', 'gemtranslate')}
-			chooserText={__('Where should the new template part start from? It opens in the Site Editor.', 'gemtranslate')}
-			demoteConfirm={__('Show the original template part again? The custom copy stays in the Site Editor.', 'gemtranslate')}
+			customHint={__('Build a separate design for this language in the Site Editor. Visitors in this language see it instead of the original.', 'gemtranslate')}
+			chooserText={__('Where should the new design start from? It opens in the Site Editor.', 'gemtranslate')}
+			demoteConfirm={__('Show the original design again? The custom copy stays in the Site Editor.', 'gemtranslate')}
 			isPromoting={create.isPending}
 			isDemoting={remove.isPending}
 			onPromote={(start) =>
@@ -231,7 +233,7 @@ export default function PatternEditor() {
 							>
 								{__('+ Add', 'gemtranslate')}
 							</button>
-							{item.type === 'template_part' && (
+							{(item.type === 'template_part' || item.type === 'template') && (
 								<CustomLayoutSwitch
 									item={item}
 									lang={lang}
@@ -268,14 +270,20 @@ export default function PatternEditor() {
 				{tab === 'layouts' ? (
 					<CountryLayouts part={item.id} title={item.title} languages={targetLangs} onNotify={setToast} />
 				) : (
-					<ContentEditor
-						key={`${item.id}:${lang}:${country}`}
-						item={item}
-						lang={lang}
-						country={country}
-						sourceLang={sourceLang}
-						onNotify={setToast}
-					/>
+					<div className="gtrans-flex gtrans-flex-col gtrans-gap-4">
+						{/* Archive headings are per language, not per country. */}
+						{!country && item.archives?.length > 0 && (
+							<ArchiveFields postTypes={item.archives} lang={lang} onNotify={setToast} />
+						)}
+						<ContentEditor
+							key={`${item.id}:${lang}:${country}`}
+							item={item}
+							lang={lang}
+							country={country}
+							sourceLang={sourceLang}
+							onNotify={setToast}
+						/>
+					</div>
 				)}
 			</div>
 
@@ -346,6 +354,8 @@ function ContentEditor({ item, lang, country, sourceLang, onNotify }) {
 	});
 
 	if (data.isLoading) return <FormSkeleton />;
+	// A template made of dynamic blocks only still has its archive headings above.
+	if (!country && units.length === 0 && item.archives?.length) return null;
 
 	return (
 		<Card
