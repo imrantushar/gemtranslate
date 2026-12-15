@@ -20,7 +20,11 @@ class TermTranslator {
 		$self = new self();
 		add_filter( 'get_term', [ $self, 'filter_term' ], 10, 2 );
 		add_filter( 'get_terms', [ $self, 'filter_terms' ], 10, 4 );
+		// Core fires a different filter per taxonomy: categories and tags have
+		// their own, every other taxonomy uses single_term_title.
 		add_filter( 'single_term_title', [ $self, 'filter_single_term_title' ] );
+		add_filter( 'single_cat_title', [ $self, 'filter_single_term_title' ] );
+		add_filter( 'single_tag_title', [ $self, 'filter_single_term_title' ] );
 	}
 
 	public function filter_term( $term, $taxonomy = null ) {
@@ -72,9 +76,9 @@ class TermTranslator {
 		if ( '' !== (string) $row['description'] ) {
 			$term->description = $row['description'];
 		}
-		if ( '' !== (string) $row['slug'] ) {
-			$term->slug = $row['slug'];
-		}
+		// The slug is deliberately left alone: get_term_link() builds the URL from
+		// it and nothing maps a translated slug back to the real term on request,
+		// so swapping it would produce links that 404.
 	}
 
 	public static function get_for_term( $term_id ) {
@@ -150,7 +154,7 @@ class TermTranslator {
 			'taxonomy'      => $term->taxonomy,
 			'name'          => Helper::sanitize_markup( $fields['name'] ?? '' ),
 			'description'   => Helper::sanitize_markup( $fields['description'] ?? '' ),
-			'slug'          => sanitize_title( $fields['slug'] ?? '' ),
+			'slug'          => '', // Translated slugs are not supported (see apply()).
 			'updated_at'    => Helper::get_time(),
 		];
 

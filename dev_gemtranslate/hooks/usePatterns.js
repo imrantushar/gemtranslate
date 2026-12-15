@@ -30,7 +30,7 @@ export function useSavePatternTranslations() {
 	});
 }
 
-/** Country → alternate template part rules for one template part (`template_part:theme//slug`). */
+/** Language/country → alternate design rules for one template or template part. */
 export function usePatternVariants(part) {
 	return useQuery({
 		queryKey: ['patterns', 'variants', part],
@@ -38,7 +38,7 @@ export function usePatternVariants(part) {
 			const res = await api.get('layout/variants', { params: { part } });
 			return { rules: unwrap(res) || [], choices: getMeta(res)?.choices || [] };
 		},
-		enabled: !!part && part.startsWith('template_part:'),
+		enabled: !!part && /^(template|template_part):/.test(part),
 	});
 }
 

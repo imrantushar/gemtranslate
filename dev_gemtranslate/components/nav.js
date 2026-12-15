@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
 import { usePostTypes } from '../hooks/usePostTypes';
+import { useTaxonomies } from '../hooks/useTerms';
 import { canManage } from '../lib/currentUser';
 
 /**
@@ -57,11 +58,11 @@ const TAXONOMY_HINTS = () => ({
 	product_tag: __('Label your products', 'gemtranslate'),
 });
 
-// Submenu entries for the expandable items. Post types come from the API;
-// taxonomies are fixed, with the WooCommerce ones shown only when "product"
-// is a registered type.
+// Submenu entries for the expandable items. Post types and taxonomies come from
+// the API; categories and tags stand in while the taxonomy list loads.
 export function useSubmenus() {
 	const postTypes = usePostTypes();
+	const taxonomyList = useTaxonomies();
 	const types = postTypes.data || [];
 
 	const posts = (
@@ -73,16 +74,20 @@ export function useSubmenus() {
 				]
 	).map((c) => ({ ...c, to: `/posts?type=${c.key}`, param: 'type', isDefault: c.key === 'post', icon: 'file', hint: POST_TYPE_HINTS()[c.key] || __('Translate content', 'gemtranslate') }));
 
-	const taxonomies = [
-		{ key: 'category', label: __('Categories', 'gemtranslate') },
-		{ key: 'post_tag', label: __('Tags', 'gemtranslate') },
-		...(types.some((t) => t.name === 'product')
-			? [
-					{ key: 'product_cat', label: __('Product categories', 'gemtranslate') },
-					{ key: 'product_tag', label: __('Product tags', 'gemtranslate') },
-				]
-			: []),
-	].map((c) => ({ ...c, to: `/terms?tax=${c.key}`, param: 'tax', isDefault: c.key === 'category', icon: 'tag', hint: TAXONOMY_HINTS()[c.key] || __('Translate terms', 'gemtranslate') }));
+	const found = taxonomyList.data?.length
+		? taxonomyList.data
+		: [
+				{ name: 'category', label: __('Categories', 'gemtranslate') },
+				{ name: 'post_tag', label: __('Tags', 'gemtranslate') },
+			];
+	const taxonomies = found
+		.map((t) => {
+			// Custom taxonomies often share a label ("Categories"); name the post type then.
+			const shared = found.filter((o) => o.label === t.label).length > 1;
+			const owner = (t.post_types || []).join(', ');
+			return { key: t.name, label: shared && owner ? `${t.label} (${owner})` : t.label };
+		})
+		.map((c) => ({ ...c, to: `/terms?tax=${c.key}`, param: 'tax', isDefault: c.key === 'category', icon: 'tag', hint: TAXONOMY_HINTS()[c.key] || __('Translate terms', 'gemtranslate') }));
 
 	// Block themes translate template parts; classic themes keep their header /
 	// footer text in widgets and the Customizer instead.
@@ -94,6 +99,7 @@ export function useSubmenus() {
 				]
 			: [
 					{ key: 'template_part', label: __('Header & footer', 'gemtranslate'), hint: __('Template parts', 'gemtranslate'), icon: 'panel' },
+					{ key: 'template', label: __('Page templates', 'gemtranslate'), hint: __('Archive, search, 404…', 'gemtranslate'), icon: 'file' },
 					{ key: 'pattern', label: __('Patterns', 'gemtranslate'), hint: __('Synced patterns', 'gemtranslate'), icon: 'file' },
 					{ key: 'navigation', label: __('Navigation', 'gemtranslate'), hint: __('Menus built with blocks', 'gemtranslate'), icon: 'menu' },
 				]

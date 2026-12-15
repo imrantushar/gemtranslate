@@ -92,12 +92,23 @@ class Layout extends Controller {
 		);
 	}
 
+	/**
+	 * Layout item id → the key its variant rules are stored under, or null when
+	 * the item cannot have its own design.
+	 */
+	private function variant_key( $item ) {
+		if ( 0 === strpos( $item, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
+			return substr( $item, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
+		}
+		return 0 === strpos( $item, LayoutItems::TYPE_TEMPLATE . ':' ) ? $item : null;
+	}
+
 	public function variants( $request ) {
 		$part = (string) $request->get_param( 'part' );
-		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have country layouts.', 'gemtranslate' ), 422 );
+		$id   = $this->variant_key( $part );
+		if ( null === $id ) {
+			return $this->fail( 'gtrans_bad_request', __( 'Only templates and template parts can have a custom layout.', 'gemtranslate' ), 422 );
 		}
-		$id      = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$choices = [];
 		foreach ( LayoutItems::all() as $item ) {
 			if ( LayoutItems::TYPE_TEMPLATE_PART === $item['type'] && $item['id'] !== $part ) {
@@ -125,10 +136,10 @@ class Layout extends Controller {
 	public function create_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
 		$part = (string) ( $body['part'] ?? '' );
-		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
+		$id   = $this->variant_key( $part );
+		if ( null === $id ) {
+			return $this->fail( 'gtrans_bad_request', __( 'Only templates and template parts can have a custom layout.', 'gemtranslate' ), 422 );
 		}
-		$id   = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$rule = LayoutVariants::create_custom(
 			$id,
 			(string) ( $body['lang'] ?? '' ),
@@ -146,10 +157,10 @@ class Layout extends Controller {
 	public function remove_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
 		$part = (string) ( $body['part'] ?? '' );
-		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
+		$id = $this->variant_key( $part );
+		if ( null === $id ) {
+			return $this->fail( 'gtrans_bad_request', __( 'Only templates and template parts can have a custom layout.', 'gemtranslate' ), 422 );
 		}
-		$id = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		return $this->ok( LayoutVariants::remove_custom( $id, (string) ( $body['lang'] ?? '' ), (string) ( $body['country'] ?? '' ) ) );
 	}
 

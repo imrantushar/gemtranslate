@@ -14,6 +14,9 @@ use GemTranslate\Language\CountryContext;
  * `footer`. The alternate part is a normal template part built in the Site
  * Editor, so it keeps its own blocks and can be translated like any other.
  *
+ * Page templates (archive, search, …) can be swapped the same way, so a language
+ * gets its own design; their rules are keyed `template:theme//slug`.
+ *
  * Rules are stored per template part id (`theme//slug`):
  *   [ 'theme//footer' => [ [ 'country' => 'CA', 'lang' => '', 'use' => 'theme//footer-ca' ], … ] ]
  */
@@ -21,12 +24,41 @@ class LayoutVariants {
 
 	const OPTION = 'gtrans_layout_variants';
 
+	/** Prefix of the rule keys that belong to page templates, not parts. */
+	const TEMPLATE_KEY = 'template:';
+
 	/** @var array<string,bool> Replacement template parts that exist, per request. */
 	private static $exists = [];
 
 	public static function init() {
 		// Before LayoutTranslator (10), so the swapped part is what gets translated.
-		add_filter( 'render_block_data', [ new self(), 'swap' ], 5, 1 );
+		$self = new self();
+		add_filter( 'render_block_data', [ $self, 'swap' ], 5, 1 );
+		// Late: by now core and other plugins have settled which template renders.
+		add_filter( 'template_include', [ $self, 'swap_template' ], 1000 );
+	}
+
+	/**
+	 * Show a language's own design instead of the page template core resolved.
+	 * Core hands the resolved block template to its canvas through two globals.
+	 */
+	public function swap_template( $template ) {
+		global $_wp_current_template_id, $_wp_current_template_content;
+		if ( empty( $_wp_current_template_id ) ) {
+			return $template;
+		}
+		$use = self::resolve( self::TEMPLATE_KEY . $_wp_current_template_id, CountryContext::current(), Context::current() );
+		$tpl = null !== $use ? get_block_template( $use, 'wp_template' ) : null;
+		if ( $tpl ) {
+			$_wp_current_template_id      = $tpl->id;
+			$_wp_current_template_content = $tpl->content;
+		}
+		return $template;
+	}
+
+	/** Block template post type a rule key refers to. */
+	private static function type_of( $part ) {
+		return 0 === strpos( (string) $part, self::TEMPLATE_KEY ) ? 'wp_template' : 'wp_template_part';
 	}
 
 	public function swap( $parsed_block ) {
@@ -83,21 +115,27 @@ class LayoutVariants {
 		if ( '' === $lang || ! Context::is_active( $lang ) || Context::default_code() === $lang ) {
 			return new \WP_Error( 'gtrans_invalid_lang', __( 'Pick an active, non-default language.', 'gemtranslate' ), [ 'status' => 422 ] );
 		}
-		$tpl = function_exists( 'get_block_template' ) ? get_block_template( $part, 'wp_template_part' ) : null;
+		$type    = self::type_of( $part );
+		$is_page = 'wp_template' === $type;
+		$source  = $is_page ? substr( $part, strlen( self::TEMPLATE_KEY ) ) : $part;
+		$tpl     = function_exists( 'get_block_template' ) ? get_block_template( $source, $type ) : null;
 		if ( ! $tpl ) {
-			return new \WP_Error( 'gtrans_not_found', __( 'Template part not found.', 'gemtranslate' ), [ 'status' => 404 ] );
+			return new \WP_Error( 'gtrans_not_found', __( 'Template not found.', 'gemtranslate' ), [ 'status' => 404 ] );
 		}
 
-		$theme    = substr( $part, 0, strpos( $part, '//' ) );
-		$slug     = sanitize_title( $tpl->slug . '-' . $lang . ( '' !== $country ? '-' . strtolower( $country ) : '' ) );
+		$suffix = $lang . ( '' !== $country ? '-' . strtolower( $country ) : '' );
+		// A copied page template must belong to the active theme to be found, and
+		// its slug must not look like one core would pick by itself.
+		$theme    = $is_page ? get_stylesheet() : substr( $part, 0, strpos( $part, '//' ) );
+		$slug     = sanitize_title( $is_page ? 'gtrans-' . $suffix . '-' . $tpl->slug : $tpl->slug . '-' . $suffix );
 		$new_id   = $theme . '//' . $slug;
-		$existing = self::part_exists( $new_id );
+		$existing = self::part_exists( $new_id, $type );
 
 		if ( ! $existing ) {
 			$label   = strtoupper( $lang ) . ( '' !== $country ? ' · ' . $country : '' );
 			$post_id = wp_insert_post(
 				[
-					'post_type'    => 'wp_template_part',
+					'post_type'    => $type,
 					'post_status'  => 'publish',
 					'post_name'    => $slug,
 					'post_title'   => sprintf( '%s (%s)', '' !== (string) $tpl->title ? $tpl->title : $tpl->slug, $label ),
@@ -170,7 +208,7 @@ class LayoutVariants {
 			$country = CountryContext::normalize( $rule['country'] ?? '' );
 			$lang    = strtolower( (string) ( $rule['lang'] ?? '' ) );
 			$use     = (string) ( $rule['use'] ?? '' );
-			if ( $use === $part || ! self::part_exists( $use ) ) {
+			if ( $use === $part || ! self::part_exists( $use, self::type_of( $part ) ) ) {
 				continue;
 			}
 			// A rule needs a country, a language, or both.
@@ -200,13 +238,14 @@ class LayoutVariants {
 		return $clean;
 	}
 
-	public static function part_exists( $id ) {
-		$id = (string) $id;
-		if ( ! isset( self::$exists[ $id ] ) ) {
-			self::$exists[ $id ] = false !== strpos( $id, '//' )
+	public static function part_exists( $id, $type = 'wp_template_part' ) {
+		$id  = (string) $id;
+		$key = $type . '|' . $id;
+		if ( ! isset( self::$exists[ $key ] ) ) {
+			self::$exists[ $key ] = false !== strpos( $id, '//' )
 				&& function_exists( 'get_block_template' )
-				&& null !== get_block_template( $id, 'wp_template_part' );
+				&& null !== get_block_template( $id, $type );
 		}
-		return self::$exists[ $id ];
+		return self::$exists[ $key ];
 	}
 }

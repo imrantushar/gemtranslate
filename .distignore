@@ -23,6 +23,12 @@ composer.lock
 
 # React source — compiled assets ship via build/
 dev_gemtranslate/
+build-tools/
+build.config.json
+package.json
+webpack.config.js
+tailwind.config.js
+postcss.config.js
 
 
 # Linters / formatters

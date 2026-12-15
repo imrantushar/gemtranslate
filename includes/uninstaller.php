@@ -34,6 +34,7 @@ class Uninstaller {
 	const OPTIONS = [
 		'gtrans_settings', 'gtrans_version', 'gtrans_db_version', 'gtrans_first_install_time',
 		'gtrans_required_rewrite_flush', 'gtrans_caps_granted', 'gtrans_audit_summaries',
+		'gtrans_archive_translations',
 		'pro_db_version', // GemTranslate Pro schema version.
 	];
 

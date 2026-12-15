@@ -34,7 +34,7 @@ export default function TermsPage() {
 	const [filters, setFilters] = useState({ search: '', per_page: 100 });
 	const [selectedTerm, setSelectedTerm] = useState(null);
 	const [selectedLang, setSelectedLang] = useState('');
-	const [form, setForm] = useState({ name: '', description: '', slug: '' });
+	const [form, setForm] = useState({ name: '', description: '' });
 	const [toast, setToast] = useState(null);
 
 	const terms = useTerms({ ...filters, taxonomy });
@@ -56,7 +56,6 @@ export default function TermsPage() {
 		setForm({
 			name: row?.translation?.name ?? '',
 			description: row?.translation?.description ?? '',
-			slug: row?.translation?.slug ?? '',
 		});
 	}, [detail.data, selectedLang]);
 
@@ -202,9 +201,6 @@ export default function TermsPage() {
 								</div>
 								<Field label={__('Name', 'gemtranslate')}>
 									<TextInput value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
-								</Field>
-								<Field label={__('Slug', 'gemtranslate')}>
-									<TextInput value={form.slug} onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))} />
 								</Field>
 								<Field label={__('Description', 'gemtranslate')}>
 									<TextArea rows={5} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />

@@ -24,8 +24,10 @@ use GemTranslate\Language\CountryContext;
  * `fr_ca`). Visitors from that country get the country's text where it exists
  * and the language's text everywhere else.
  *
- * Blocks inside `core/post-content` are skipped: the post's own translation
- * (the_content filter) already handles them.
+ * Blocks of the page template itself (archive, search, 404, index, …) are
+ * translated the same way, so text written directly into an archive template
+ * is covered too. Blocks inside `core/post-content` and blocks rendered by the
+ * `the_content` filter are skipped: the post's own translation already handles them.
  */
 class LayoutTranslator {
 
@@ -50,6 +52,22 @@ class LayoutTranslator {
 		add_filter( 'pre_render_block', [ $self, 'enter' ], PHP_INT_MAX, 2 );
 		add_filter( 'render_block', [ $self, 'leave' ], -PHP_INT_MAX, 2 );
 		add_filter( 'render_block_data', [ $self, 'translate_block' ], 10, 1 );
+		// Blocks rendered by the_content (a post's own blocks) are translated by
+		// PostTranslator, not here: bracket that filter so they count as post content.
+		add_filter( 'the_content', [ $self, 'enter_content' ], 1 );
+		add_filter( 'the_content', [ $self, 'leave_content' ], PHP_INT_MAX );
+	}
+
+	public function enter_content( $content ) {
+		self::$post_content++;
+		return $content;
+	}
+
+	public function leave_content( $content ) {
+		if ( self::$post_content > 0 ) {
+			self::$post_content--;
+		}
+		return $content;
 	}
 
 	public function enter( $pre, $parsed_block ) {
@@ -76,7 +94,10 @@ class LayoutTranslator {
 	}
 
 	public function translate_block( $parsed_block ) {
-		if ( empty( self::$stack ) || self::$post_content > 0 || ! is_array( $parsed_block ) ) {
+		// Any block outside post content is template text (header, footer, the
+		// archive/index/search templates themselves), not only blocks inside a
+		// template part, synced pattern or menu.
+		if ( self::$post_content > 0 || ! is_array( $parsed_block ) ) {
 			return $parsed_block;
 		}
 		if ( empty( $parsed_block['blockName'] ) || Context::is_default() || EditorContext::is_render_target() ) {
