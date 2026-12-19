@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
 
 class Stats extends Controller {
 

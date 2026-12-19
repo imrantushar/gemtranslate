@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Geo;
+namespace GemMultilingual\Geo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

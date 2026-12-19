@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -8,15 +8,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Helper {
 
 	public static function table( $name ) {
-		return gtrans_table( $name );
+		return gemml_table( $name );
 	}
 
 	public static function get_settings( $key, $default = null ) {
-		return gtrans_get_setting( $key, $default );
+		return gemml_get_setting( $key, $default );
 	}
 
 	public static function flush_rewrite_rules() {
-		gtrans_flush_rewrite_rules();
+		gemml_flush_rewrite_rules();
 	}
 
 	public static function get_time() {
@@ -37,7 +37,7 @@ class Helper {
 	 */
 	public static function sanitize_markup( $value ) {
 		$value = (string) $value;
-		$trust_cli = (bool) apply_filters( 'gtrans_trust_cli_markup', defined( 'WP_CLI' ) && WP_CLI );
+		$trust_cli = (bool) apply_filters( 'gemml_trust_cli_markup', defined( 'WP_CLI' ) && WP_CLI );
 		if ( $trust_cli || current_user_can( 'unfiltered_html' ) ) {
 			return $value;
 		}

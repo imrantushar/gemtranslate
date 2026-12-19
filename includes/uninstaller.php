@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Removes everything GemTranslate stored for one site.
+ * Removes everything GemMultilingual stored for one site.
  *
  * Used by uninstall.php (when "Remove all data on uninstall" is on) and by the
  * multisite site-deleted hook. It has no dependency on the rest of the plugin,
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Deliberately left alone: generated language packs in wp-content/languages
  * (user-visible translation files other plugins may read) and the `locale` user
- * meta of people who never used GemTranslate's language picker.
+ * meta of people who never used GemMultilingual's language picker.
  */
 class Uninstaller {
 
@@ -25,25 +25,25 @@ class Uninstaller {
 	const TABLES = [
 		'languages', 'translation_groups', 'post_translations', 'term_translations',
 		'menu_translations', 'strings', 'string_translations', 'slugs',
-		// GemTranslate Pro.
+		// GemMultilingual Pro.
 		'seo_meta', 'post_meta_translations', 'post_translation_revisions', 'assignments',
 		// Retired.
 		'jobs', 'translation_memory', 'glossary',
 	];
 
 	const OPTIONS = [
-		'gtrans_settings', 'gtrans_version', 'gtrans_db_version', 'gtrans_first_install_time',
-		'gtrans_required_rewrite_flush', 'gtrans_caps_granted', 'gtrans_audit_summaries',
-		'pro_db_version', // GemTranslate Pro schema version.
+		'gemml_settings', 'gemml_version', 'gemml_db_version', 'gemml_first_install_time',
+		'gemml_required_rewrite_flush', 'gemml_caps_granted', 'gemml_audit_summaries',
+		'pro_db_version', // GemMultilingual Pro schema version.
 	];
 
 	const POST_META = [
-		'_gtrans_source_hash', '_gtrans_group_id', '_gtrans_source_lang',
-		'_gtrans_translation_of', '_gtrans_lang', '_gtrans_country',
+		'_gemml_source_hash', '_gemml_group_id', '_gemml_source_lang',
+		'_gemml_translation_of', '_gemml_lang', '_gemml_country',
 	];
 
-	const TRANSLATOR_ROLE = 'gtrans_translator';
-	const TRANSLATE_CAP   = 'gtrans_translate_content';
+	const TRANSLATOR_ROLE = 'gemml_translator';
+	const TRANSLATE_CAP   = 'gemml_translate_content';
 
 	/**
 	 * Remove all data for the current site (call inside switch_to_blog() on
@@ -60,7 +60,7 @@ class Uninstaller {
 	public static function drop_tables() {
 		global $wpdb;
 		foreach ( self::TABLES as $name ) {
-			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}gtrans_{$name}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}gemml_{$name}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		}
 	}
 
@@ -76,7 +76,7 @@ class Uninstaller {
 			$ids = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s LIMIT 200",
-					'_gtrans_translation_of'
+					'_gemml_translation_of'
 				)
 			);
 			foreach ( $ids as $id ) {
@@ -84,7 +84,7 @@ class Uninstaller {
 			}
 			// A row whose post is already gone would repeat forever; clear it.
 			foreach ( $ids as $id ) {
-				delete_post_meta( (int) $id, '_gtrans_translation_of' );
+				delete_post_meta( (int) $id, '_gemml_translation_of' );
 			}
 		} while ( ! empty( $ids ) );
 	}
@@ -95,17 +95,17 @@ class Uninstaller {
 			delete_post_meta_by_key( $key );
 		}
 		// Per-segment confirmation flags carry a dynamic suffix.
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_gtrans_seg_confirmed_' ) . '%' ) );
-		delete_metadata( 'term', 0, '_gtrans_group_id', '', true );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_gemml_seg_confirmed_' ) . '%' ) );
+		delete_metadata( 'term', 0, '_gemml_group_id', '', true );
 
 		// The picker mirrors its choice into WP's own `locale` user meta; undo
 		// that for the people who used it, then drop our keys.
-		$users = get_users( [ 'meta_key' => 'gtrans_preferred_language', 'fields' => 'ID', 'number' => -1 ] ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		$users = get_users( [ 'meta_key' => 'gemml_preferred_language', 'fields' => 'ID', 'number' => -1 ] ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		foreach ( $users as $user_id ) {
 			delete_user_meta( (int) $user_id, 'locale' );
 		}
-		delete_metadata( 'user', 0, 'gtrans_preferred_language', '', true );
-		delete_metadata( 'user', 0, 'gtrans_assigned_languages', '', true );
+		delete_metadata( 'user', 0, 'gemml_preferred_language', '', true );
+		delete_metadata( 'user', 0, 'gemml_assigned_languages', '', true );
 	}
 
 	private static function remove_roles_and_caps() {
@@ -134,7 +134,7 @@ class Uninstaller {
 			delete_option( $option );
 		}
 		// Per-package audit results and cached wp.org lookups use dynamic names.
-		foreach ( [ 'gtrans\_audit\_%', '\_transient\_gtrans\_%', '\_transient\_timeout\_gtrans\_%' ] as $like ) {
+		foreach ( [ 'gemml\_audit\_%', '\_transient\_gemml\_%', '\_transient\_timeout\_gemml\_%' ] as $like ) {
 			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) );
 		}
 	}

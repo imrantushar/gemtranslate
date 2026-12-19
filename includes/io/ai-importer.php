@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\Io;
+namespace GemMultilingual\Io;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
+use GemMultilingual\Helper;
 
 /**
  * Validates a CSV that came back from an external AI model before it is

@@ -1,13 +1,13 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Translates site-wide layout: template parts (header, footer, …), synced
@@ -29,7 +29,7 @@ use GemTranslate\Language\CountryContext;
  */
 class LayoutTranslator {
 
-	const DOMAIN  = 'gtrans:layout';
+	const DOMAIN  = 'gemml:layout';
 	const CONTEXT = 'layout';
 
 	/** Blocks whose inner blocks come from a shared layout item. */
@@ -133,7 +133,7 @@ class LayoutTranslator {
 		);
 		if ( $ok && $purge ) {
 			// A layout string appears on every page: purge the whole page cache.
-			do_action( 'gtrans_translation_saved', 0 );
+			do_action( 'gemml_translation_saved', 0 );
 		}
 		return $ok;
 	}

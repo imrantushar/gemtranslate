@@ -1,7 +1,7 @@
 ( function () {
-	var root = document.getElementById( 'gtrans-float' );
-	var btn = root && root.querySelector( '.gtrans-float__trigger' );
-	var menu = root && root.querySelector( '.gtrans-float__menu' );
+	var root = document.getElementById( 'gemml-float' );
+	var btn = root && root.querySelector( '.gemml-float__trigger' );
+	var menu = root && root.querySelector( '.gemml-float__menu' );
 	if ( ! btn || ! menu ) {
 		return;
 	}

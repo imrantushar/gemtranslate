@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Io;
+namespace GemMultilingual\Io;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

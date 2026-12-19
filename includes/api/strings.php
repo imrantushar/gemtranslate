@@ -1,17 +1,17 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Io\AiImporter;
-use GemTranslate\I18n\PackGenerator;
-use GemTranslate\I18n\WporgImporter;
-use GemTranslate\Language\Context;
-use GemTranslate\StringScanner\Auditor;
-use GemTranslate\StringScanner\FileWalker;
-use GemTranslate\Translation\StringTranslator;
+use GemMultilingual\Io\AiImporter;
+use GemMultilingual\I18n\PackGenerator;
+use GemMultilingual\I18n\WporgImporter;
+use GemMultilingual\Language\Context;
+use GemMultilingual\StringScanner\Auditor;
+use GemMultilingual\StringScanner\FileWalker;
+use GemMultilingual\Translation\StringTranslator;
 
 class Strings extends Controller {
 
@@ -180,17 +180,17 @@ class Strings extends Controller {
 		$id   = (int) $request['id'];
 		$lang = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
 		$body   = $request->get_json_params() ?: $request->get_params();
 		$value  = (string) ( $body['value'] ?? '' );
 		$status = sanitize_key( $body['status'] ?? 'translated' );
 		if ( ! StringTranslator::exists( $id ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'String not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'String not found.', 'gem-multilingual' ), 404 );
 		}
 		$ok     = StringTranslator::save_translation( $id, $lang, $value, $status );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 		}
 		return $this->ok( [ 'saved' => true, 'string_id' => $id, 'language_code' => $lang ] );
 	}
@@ -207,7 +207,7 @@ class Strings extends Controller {
 			}
 			// The route has no `:lang` segment, so permissions_translate() could
 			// not scope-check it. Check every row against the user's assignment.
-			if ( ! \GemTranslate\Admin\LanguageScope::can_translate( $lang ) ) {
+			if ( ! \GemMultilingual\Admin\LanguageScope::can_translate( $lang ) ) {
 				continue;
 			}
 			if ( StringTranslator::save_translation( $id, $lang, (string) ( $row['value'] ?? '' ), sanitize_key( $row['status'] ?? 'translated' ) ) ) {
@@ -231,17 +231,17 @@ class Strings extends Controller {
 			case 'custom':
 				// An arbitrary server path is an admin-only, wp-content-only tool.
 				if ( ! current_user_can( 'manage_options' ) ) {
-					return $this->fail( 'gtrans_forbidden', __( 'You do not have permission to scan custom paths.', 'gemtranslate' ), 403 );
+					return $this->fail( 'gemml_forbidden', __( 'You do not have permission to scan custom paths.', 'gem-multilingual' ), 403 );
 				}
 				$real = $path ? realpath( $path ) : false;
 				$root = realpath( WP_CONTENT_DIR );
 				if ( ! $real || ! $root || ! is_dir( $real ) || 0 !== strpos( wp_normalize_path( $real ) . '/', wp_normalize_path( $root ) . '/' ) ) {
-					return $this->fail( 'gtrans_bad_path', __( 'Directory does not exist or is outside wp-content.', 'gemtranslate' ), 422 );
+					return $this->fail( 'gemml_bad_path', __( 'Directory does not exist or is outside wp-content.', 'gem-multilingual' ), 422 );
 				}
 				$dir = wp_normalize_path( $real );
 				break;
 			default:
-				return $this->fail( 'gtrans_bad_target', __( 'Unknown scan target.', 'gemtranslate' ), 422 );
+				return $this->fail( 'gemml_bad_target', __( 'Unknown scan target.', 'gem-multilingual' ), 422 );
 		}
 
 		$result = FileWalker::scan_directory( $dir );
@@ -412,7 +412,7 @@ class Strings extends Controller {
 		}
 		$lang = strtolower( (string) $request['lang'] );
 		if ( ! Context::is_active( $lang ) || $lang === Context::default_code() ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Pick an active, non-default language.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Pick an active, non-default language.', 'gem-multilingual' ), 422 );
 		}
 
 		$body      = $request->get_json_params() ?: $request->get_params();
@@ -421,7 +421,7 @@ class Strings extends Controller {
 		$commit    = ! empty( $body['commit'] );
 
 		if ( ! $rows ) {
-			return $this->fail( 'gtrans_empty_csv', __( 'No CSV rows found. Paste the full CSV, including the header line (id,source,context,target).', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_empty_csv', __( 'No CSV rows found. Paste the full CSV, including the header line (id,source,context,target).', 'gem-multilingual' ), 422 );
 		}
 
 		$result = AiImporter::analyze( $rows, $pkg['text_domain'], $lang, $overwrite );
@@ -447,11 +447,11 @@ class Strings extends Controller {
 	// Translation-readiness audit (missing/wrong text domain, hardcoded text)
 	// =====================================================================
 
-	const AUDIT_SUMMARIES_OPTION = 'gtrans_audit_summaries';
+	const AUDIT_SUMMARIES_OPTION = 'gemml_audit_summaries';
 	const AUDIT_MAX_FINDINGS     = 3000;
 
 	private function audit_option( $slug ) {
-		return 'gtrans_audit_' . sanitize_key( $slug );
+		return 'gemml_audit_' . sanitize_key( $slug );
 	}
 
 	/** Stored findings + summary for one package (null when never audited). */
@@ -528,11 +528,11 @@ class Strings extends Controller {
 		}
 		$lang = strtolower( (string) $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
 		$locale = $this->locale_for( $lang );
 		if ( '' === $locale ) {
-			return $this->fail( 'gtrans_no_locale', __( 'Language has no locale configured.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_no_locale', __( 'Language has no locale configured.', 'gem-multilingual' ), 422 );
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();
@@ -555,7 +555,7 @@ class Strings extends Controller {
 	private function resolve_package( $slug ) {
 		$slug = sanitize_key( $slug );
 		if ( '' === $slug ) {
-			return $this->fail( 'gtrans_bad_slug', __( 'Invalid package slug.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_slug', __( 'Invalid package slug.', 'gem-multilingual' ), 422 );
 		}
 		// Try plugin first.
 		foreach ( $this->collect_plugins() as $pkg ) {
@@ -568,7 +568,7 @@ class Strings extends Controller {
 				return $pkg;
 			}
 		}
-		return $this->fail( 'gtrans_not_found', __( 'Package not found.', 'gemtranslate' ), 404 );
+		return $this->fail( 'gemml_not_found', __( 'Package not found.', 'gem-multilingual' ), 404 );
 	}
 
 	private function locale_for( $lang ) {

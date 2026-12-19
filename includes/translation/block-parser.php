@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -122,13 +122,13 @@ class BlockParser {
 
 	/**
 	 * Attribute fields translated for a block. Filterable so third-party and
-	 * custom blocks can opt in via `gemtranslate_block_attr_fields`.
+	 * custom blocks can opt in via `gem_multilingual_block_attr_fields`.
 	 *
 	 * @return string[]
 	 */
 	public static function attr_fields( $block_name ) {
 		$fields = self::ATTR_FIELDS[ $block_name ] ?? [];
-		return (array) apply_filters( 'gemtranslate_block_attr_fields', $fields, $block_name );
+		return (array) apply_filters( 'gem_multilingual_block_attr_fields', $fields, $block_name );
 	}
 
 	/**

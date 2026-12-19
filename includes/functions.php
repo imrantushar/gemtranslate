@@ -1,28 +1,28 @@
 <?php
 /**
- * Global helper functions for GemTranslate.
+ * Global helper functions for GemMultilingual.
  *
- * @package GemTranslate
+ * @package GemMultilingual
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'gtrans_table' ) ) {
+if ( ! function_exists( 'gemml_table' ) ) {
 	/**
-	 * Get a fully-qualified GemTranslate table name (with site db prefix).
+	 * Get a fully-qualified GemMultilingual table name (with site db prefix).
 	 *
 	 * @param string $name Short table name (e.g. 'languages').
 	 * @return string
 	 */
-	function gtrans_table( $name ) {
+	function gemml_table( $name ) {
 		global $wpdb;
-		return $wpdb->prefix . GTRANS_DB_PREFIX . ltrim( $name, '_' );
+		return $wpdb->prefix . GEMML_DB_PREFIX . ltrim( $name, '_' );
 	}
 }
 
-if ( ! function_exists( 'gtrans_get_setting' ) ) {
+if ( ! function_exists( 'gemml_get_setting' ) ) {
 	/**
 	 * Read a setting from the cached global settings blob.
 	 *
@@ -30,24 +30,24 @@ if ( ! function_exists( 'gtrans_get_setting' ) ) {
 	 * @param mixed  $default Default value.
 	 * @return mixed
 	 */
-	function gtrans_get_setting( $key, $default = null ) {
-		if ( isset( $GLOBALS['gtrans_settings']->$key ) ) {
-			return $GLOBALS['gtrans_settings']->$key;
+	function gemml_get_setting( $key, $default = null ) {
+		if ( isset( $GLOBALS['gemml_settings']->$key ) ) {
+			return $GLOBALS['gemml_settings']->$key;
 		}
 		return $default;
 	}
 }
 
-if ( ! function_exists( 'gtrans_feature_flags' ) ) {
+if ( ! function_exists( 'gemml_feature_flags' ) ) {
 	/**
 	 * The full map of Pro feature flags. Free ships them all `false`;
-	 * gemtranslate-pro flips them `true` via the `gtrans_feature_flags` filter
-	 * (gated on `gtrans_pro_license_valid`). React reads this via
-	 * `window.gtrans.features`; PHP reads individual flags via `gtrans_feature()`.
+	 * gem-multilingual-pro flips them `true` via the `gemml_feature_flags` filter
+	 * (gated on `gemml_pro_license_valid`). React reads this via
+	 * `window.gemml.features`; PHP reads individual flags via `gemml_feature()`.
 	 *
 	 * @return array<string,bool>
 	 */
-	function gtrans_feature_flags() {
+	function gemml_feature_flags() {
 		$defaults = [
 			'woocommerce'         => false,
 			'seo_advanced'        => false, // Yoast/RankMath bridges + per-translation meta.
@@ -58,33 +58,33 @@ if ( ! function_exists( 'gtrans_feature_flags' ) ) {
 			'import_export'       => false, // XLIFF / CSV.
 			'email_locale'        => false, // Transactional email locale switch.
 		];
-		return (array) apply_filters( 'gtrans_feature_flags', $defaults );
+		return (array) apply_filters( 'gemml_feature_flags', $defaults );
 	}
 }
 
-if ( ! function_exists( 'gtrans_feature' ) ) {
+if ( ! function_exists( 'gemml_feature' ) ) {
 	/**
 	 * Is a Pro feature available (Pro active + licensed)?
 	 *
-	 * @param string $key Flag key from {@see gtrans_feature_flags()}.
+	 * @param string $key Flag key from {@see gemml_feature_flags()}.
 	 * @return bool
 	 */
-	function gtrans_feature( $key ) {
-		$flags = gtrans_feature_flags();
+	function gemml_feature( $key ) {
+		$flags = gemml_feature_flags();
 		return ! empty( $flags[ $key ] );
 	}
 }
 
-if ( ! function_exists( 'gtrans_flush_rewrite_rules' ) ) {
+if ( ! function_exists( 'gemml_flush_rewrite_rules' ) ) {
 	/**
 	 * Schedule a rewrite-rules flush at the next `init`.
 	 */
-	function gtrans_flush_rewrite_rules() {
+	function gemml_flush_rewrite_rules() {
 		// Keep this flag off the autoload cache — it's only read at `init`.
-		if ( false === get_option( 'gtrans_required_rewrite_flush', false ) ) {
-			add_option( 'gtrans_required_rewrite_flush', 'yes', '', false );
+		if ( false === get_option( 'gemml_required_rewrite_flush', false ) ) {
+			add_option( 'gemml_required_rewrite_flush', 'yes', '', false );
 			return;
 		}
-		update_option( 'gtrans_required_rewrite_flush', 'yes' );
+		update_option( 'gemml_required_rewrite_flush', 'yes' );
 	}
 }

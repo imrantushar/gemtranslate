@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\SEO;
+namespace GemMultilingual\SEO;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Routing\UrlRewriter;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Routing\UrlRewriter;
 
 /**
  * Emits <link rel="alternate" hreflang> tags + x-default in wp_head.

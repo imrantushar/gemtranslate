@@ -1,4 +1,4 @@
-=== GemTranslate ===
+=== GemMultilingual ===
 Contributors: kodezen, tusharimran
 Tags: multilingual, translation, language switcher, i18n, woocommerce
 Requires at least: 6.2
@@ -12,7 +12,7 @@ Fast, modern multilingual plugin for WordPress with a React admin, subdirectory 
 
 == Description ==
 
-GemTranslate is a performance-minded multilingual plugin for WordPress with a fully React-based admin and a REST-driven architecture.
+GemMultilingual is a performance-minded multilingual plugin for WordPress with a fully React-based admin and a REST-driven architecture.
 
 = Built to stay fast =
 
@@ -48,15 +48,15 @@ GemTranslate is a performance-minded multilingual plugin for WordPress with a fu
 * WP-CLI commands.
 * A documented REST API and hook set.
 
-= GemTranslate Pro =
+= GemMultilingual Pro =
 
-GemTranslate Pro is a separate add-on that adds automation, WooCommerce support, advanced SEO and team features.
+GemMultilingual Pro is a separate add-on that adds automation, WooCommerce support, advanced SEO and team features.
 
 == Installation ==
 
-1. Upload the `gemtranslate` folder to `/wp-content/plugins/`, or install it from the Plugins screen.
+1. Upload the `gem-multilingual` folder to `/wp-content/plugins/`, or install it from the Plugins screen.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Open GemTranslate in the admin sidebar and add your languages.
+3. Open GemMultilingual in the admin sidebar and add your languages.
 
 == Frequently Asked Questions ==
 
@@ -88,10 +88,10 @@ Initial release.
 
 == External services ==
 
-When you use the "Import community translations" tool in GemTranslate, the plugin sends the slug of the plugin or theme you chose to the WordPress.org API (`api.wordpress.org`) to check whether it is hosted there, and links to translate.wordpress.org for its translation packs. No data is sent unless an administrator starts that tool. See the WordPress.org privacy policy: https://wordpress.org/about/privacy/
+When you use the "Import community translations" tool in GemMultilingual, the plugin sends the slug of the plugin or theme you chose to the WordPress.org API (`api.wordpress.org`) to check whether it is hosted there, and links to translate.wordpress.org for its translation packs. No data is sent unless an administrator starts that tool. See the WordPress.org privacy policy: https://wordpress.org/about/privacy/
 
 == Source code ==
 
-The full, human-readable source code of GemTranslate is publicly available on GitHub: https://github.com/imrantushar/gemtranslate
+The full, human-readable source code of GemMultilingual is publicly available on GitHub: https://github.com/imrantushar/gemtranslate
 
-The compiled admin app in `assets/build/` is built from the source in the `dev_gemtranslate/` folder of that repository. To build it, run `npm install` followed by `npm run build` (uses @wordpress/scripts, Tailwind and webpack; see `package.json`).
+The compiled admin app in `assets/build/` is built from the source in the `dev_gem_multilingual/` folder of that repository. To build it, run `npm install` followed by `npm run build` (uses @wordpress/scripts, Tailwind and webpack; see `package.json`).

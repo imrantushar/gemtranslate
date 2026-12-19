@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,12 +14,12 @@ class Assets {
 	}
 
 	/**
-	 * Load the GemTranslate Gutenberg sidebar plugin on the post editor.
+	 * Load the GemMultilingual Gutenberg sidebar plugin on the post editor.
 	 */
 	public function enqueue_block_editor() {
-		$build_dir  = GTRANS_ASSETS_DIR_PATH . 'build/';
-		$asset_file = $build_dir . 'editor.' . GTRANS_VERSION . '.asset.php';
-		$bundle_js  = $build_dir . 'editor.' . GTRANS_VERSION . '.js';
+		$build_dir  = GEMML_ASSETS_DIR_PATH . 'build/';
+		$asset_file = $build_dir . 'editor.' . GEMML_VERSION . '.asset.php';
+		$bundle_js  = $build_dir . 'editor.' . GEMML_VERSION . '.js';
 		$bundle_css = $build_dir . 'editor.css';
 
 		if ( ! file_exists( $bundle_js ) ) {
@@ -27,32 +27,32 @@ class Assets {
 		}
 		$asset = file_exists( $asset_file ) ? include $asset_file : [];
 		$deps  = $asset['dependencies'] ?? [ 'wp-plugins', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-i18n' ];
-		$ver   = $asset['version'] ?? GTRANS_VERSION;
+		$ver   = $asset['version'] ?? GEMML_VERSION;
 
 		wp_enqueue_script(
-			'gemtranslate-editor',
-			GTRANS_ASSETS_URI . 'build/editor.' . GTRANS_VERSION . '.js',
+			'gem-multilingual-editor',
+			GEMML_ASSETS_URI . 'build/editor.' . GEMML_VERSION . '.js',
 			$deps,
 			$ver,
 			true
 		);
 		wp_localize_script(
-			'gemtranslate-editor',
-			'gtrans',
+			'gem-multilingual-editor',
+			'gemml',
 			[
-				'root'      => esc_url_raw( rest_url( GTRANS_REST_NAMESPACE . '/' ) ),
+				'root'      => esc_url_raw( rest_url( GEMML_REST_NAMESPACE . '/' ) ),
 				'nonce'     => wp_create_nonce( 'wp_rest' ),
 				'adminUrl'  => admin_url(),
-				'version'   => GTRANS_VERSION,
-				'features'  => gtrans_feature_flags(),
+				'version'   => GEMML_VERSION,
+				'features'  => gemml_feature_flags(),
 			]
 		);
-		wp_set_script_translations( 'gemtranslate-editor', 'gemtranslate', GTRANS_ROOT_DIR_PATH . 'languages' );
+		wp_set_script_translations( 'gem-multilingual-editor', 'gem-multilingual', GEMML_ROOT_DIR_PATH . 'languages' );
 
 		if ( file_exists( $bundle_css ) ) {
 			wp_enqueue_style(
-				'gemtranslate-editor',
-				GTRANS_ASSETS_URI . 'build/editor.css',
+				'gem-multilingual-editor',
+				GEMML_ASSETS_URI . 'build/editor.css',
 				[],
 				filemtime( $bundle_css ) ?: $ver
 			);
@@ -60,10 +60,10 @@ class Assets {
 	}
 
 	/**
-	 * Enqueue the React admin bundle on GemTranslate admin pages only.
+	 * Enqueue the React admin bundle on GemMultilingual admin pages only.
 	 */
 	public function enqueue_admin( $hook ) {
-		if ( strpos( (string) $hook, 'gemtranslate' ) === false ) {
+		if ( strpos( (string) $hook, 'gem-multilingual' ) === false ) {
 			return;
 		}
 
@@ -78,9 +78,9 @@ class Assets {
 		remove_all_actions( 'user_admin_notices' );
 		remove_all_actions( 'network_admin_notices' );
 
-		$build_dir  = GTRANS_ASSETS_DIR_PATH . 'build/';
-		$asset_file = $build_dir . 'backend.' . GTRANS_VERSION . '.asset.php';
-		$bundle_js  = $build_dir . 'backend.' . GTRANS_VERSION . '.js';
+		$build_dir  = GEMML_ASSETS_DIR_PATH . 'build/';
+		$asset_file = $build_dir . 'backend.' . GEMML_VERSION . '.asset.php';
+		$bundle_js  = $build_dir . 'backend.' . GEMML_VERSION . '.js';
 		$bundle_css = $build_dir . 'backend.css';
 
 		if ( ! file_exists( $bundle_js ) ) {
@@ -90,48 +90,48 @@ class Assets {
 
 		$asset = file_exists( $asset_file ) ? include $asset_file : [];
 		$deps  = $asset['dependencies'] ?? [ 'wp-element' ];
-		$ver   = $asset['version'] ?? GTRANS_VERSION;
+		$ver   = $asset['version'] ?? GEMML_VERSION;
 
 		wp_enqueue_script(
-			'gemtranslate-backend',
-			GTRANS_ASSETS_URI . 'build/backend.' . GTRANS_VERSION . '.js',
+			'gem-multilingual-backend',
+			GEMML_ASSETS_URI . 'build/backend.' . GEMML_VERSION . '.js',
 			$deps,
 			$ver,
 			true
 		);
 
 		wp_localize_script(
-			'gemtranslate-backend',
-			'gtrans',
+			'gem-multilingual-backend',
+			'gemml',
 			[
-				'root'         => esc_url_raw( rest_url( GTRANS_REST_NAMESPACE . '/' ) ),
+				'root'         => esc_url_raw( rest_url( GEMML_REST_NAMESPACE . '/' ) ),
 				'nonce'        => wp_create_nonce( 'wp_rest' ),
 				'adminUrl'     => admin_url(),
-				'pluginUrl'    => GTRANS_PLUGIN_ROOT_URI,
-				'version'      => GTRANS_VERSION,
-				'isClassic'    => \GemTranslate\Translation\ClassicLayout::is_classic(),
+				'pluginUrl'    => GEMML_PLUGIN_ROOT_URI,
+				'version'      => GEMML_VERSION,
+				'isClassic'    => \GemMultilingual\Translation\ClassicLayout::is_classic(),
 				'currentUser'  => [
 					'id'         => get_current_user_id(),
-					'language'   => (string) get_user_meta( get_current_user_id(), 'gtrans_preferred_language', true ),
+					'language'   => (string) get_user_meta( get_current_user_id(), 'gemml_preferred_language', true ),
 					'canManage'  => current_user_can( 'manage_options' ),
 				],
-				'features'     => gtrans_feature_flags(),
+				'features'     => gemml_feature_flags(),
 			]
 		);
 
 		// Load translations for the React UI from /languages/. Generates the
 		// `-{locale}-{handle}.json` lookup automatically.
 		wp_set_script_translations(
-			'gemtranslate-backend',
-			'gemtranslate',
-			GTRANS_ROOT_DIR_PATH . 'languages'
+			'gem-multilingual-backend',
+			'gem-multilingual',
+			GEMML_ROOT_DIR_PATH . 'languages'
 		);
 
 		if ( file_exists( $bundle_css ) ) {
 			$css_handle = is_rtl() && file_exists( $build_dir . 'backend-rtl.css' ) ? 'backend-rtl.css' : 'backend.css';
 			wp_enqueue_style(
-				'gemtranslate-backend',
-				GTRANS_ASSETS_URI . 'build/' . $css_handle,
+				'gem-multilingual-backend',
+				GEMML_ASSETS_URI . 'build/' . $css_handle,
 				[],
 				$ver
 			);
@@ -140,12 +140,12 @@ class Assets {
 
 	public function render_build_notice() {
 		printf(
-			'<div class="notice notice-warning"><p><strong>GemTranslate:</strong> %s</p></div>',
+			'<div class="notice notice-warning"><p><strong>GemMultilingual:</strong> %s</p></div>',
 			sprintf(
 				/* translators: 1: shell command, 2: folder path. */
-				esc_html__( 'Admin bundle missing. Run %1$s in %2$s to build the React UI.', 'gemtranslate' ),
+				esc_html__( 'Admin bundle missing. Run %1$s in %2$s to build the React UI.', 'gem-multilingual' ),
 				'<code>npm install &amp;&amp; npm run build</code>',
-				'<code>wp-content/plugins/gemtranslate/</code>'
+				'<code>wp-content/plugins/gem-multilingual/</code>'
 			)
 		);
 	}

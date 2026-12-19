@@ -22,7 +22,7 @@ composer.lock
 .nvmrc
 
 # React source — compiled assets ship via build/
-dev_gemtranslate/
+dev_gem_multilingual/
 
 
 # Linters / formatters

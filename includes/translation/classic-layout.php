@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Header / footer text of classic themes, which have no template parts:
@@ -87,7 +87,7 @@ class ClassicLayout {
 		$items[] = [
 			'id'     => self::CUSTOMIZER_ID,
 			'type'   => self::TYPE_CUSTOMIZER,
-			'title'  => __( 'Site identity & theme options', 'gemtranslate' ),
+			'title'  => __( 'Site identity & theme options', 'gem-multilingual' ),
 			'detail' => '',
 		];
 		return $items;
@@ -159,9 +159,9 @@ class ClassicLayout {
 		list( $base, $data ) = $instance;
 
 		$labels = [
-			'title'   => __( 'Title', 'gemtranslate' ),
-			'text'    => __( 'Text', 'gemtranslate' ),
-			'content' => __( 'Content', 'gemtranslate' ),
+			'title'   => __( 'Title', 'gem-multilingual' ),
+			'text'    => __( 'Text', 'gem-multilingual' ),
+			'content' => __( 'Content', 'gem-multilingual' ),
 		];
 		$out = [];
 		foreach ( self::WIDGET_FIELDS as $key ) {
@@ -180,7 +180,7 @@ class ClassicLayout {
 
 	private static function customizer_fields() {
 		$out = [];
-		foreach ( [ 'blogname' => __( 'Site title', 'gemtranslate' ), 'blogdescription' => __( 'Tagline', 'gemtranslate' ) ] as $key => $label ) {
+		foreach ( [ 'blogname' => __( 'Site title', 'gem-multilingual' ), 'blogdescription' => __( 'Tagline', 'gem-multilingual' ) ] as $key => $label ) {
 			$value = (string) get_option( $key, '' );
 			if ( '' !== trim( $value ) ) {
 				$out[] = [ 'label' => $label, 'value' => $value, 'kind' => 'text' ];

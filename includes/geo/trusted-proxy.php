@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\Geo;
+namespace GemMultilingual\Geo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Decides whether proxy-supplied headers (`CF-Connecting-IP`, `CF-IPCountry`,
@@ -17,7 +17,7 @@ use GemTranslate\Language\CountryContext;
  *
  * Trusted peers: Cloudflare's published ranges by default, plus anything in
  * the `geo_trusted_proxies` setting (array or comma/newline-separated CIDRs)
- * and the `gtrans_trusted_proxies` filter. Sites behind another reverse proxy
+ * and the `gemml_trusted_proxies` filter. Sites behind another reverse proxy
  * or load balancer add that proxy's address or CIDR there.
  *
  * When the server rewrites REMOTE_ADDR to the visitor's IP (real-IP module),
@@ -96,7 +96,7 @@ class TrustedProxy {
 		if ( is_array( $extra ) ) {
 			$ranges = array_merge( $ranges, array_map( 'strval', $extra ) );
 		}
-		$ranges = apply_filters( 'gtrans_trusted_proxies', $ranges );
+		$ranges = apply_filters( 'gemml_trusted_proxies', $ranges );
 		return is_array( $ranges ) ? $ranges : self::CLOUDFLARE;
 	}
 

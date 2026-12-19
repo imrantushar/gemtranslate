@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
  * Elementor support for block-wise translation.
@@ -67,7 +67,7 @@ class ElementorTranslator {
 		 *
 		 * @param array<string,string[]> $map widgetType => setting paths.
 		 */
-		return (array) apply_filters( 'gtrans_elementor_translatable_settings', $map );
+		return (array) apply_filters( 'gemml_elementor_translatable_settings', $map );
 	}
 
 	/**

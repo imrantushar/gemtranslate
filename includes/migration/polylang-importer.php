@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Migration;
+namespace GemMultilingual\Migration;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\LanguageRegistry;
-use GemTranslate\Translation\TranslationLoader;
+use GemMultilingual\Language\LanguageRegistry;
+use GemMultilingual\Translation\TranslationLoader;
 
 /**
  * Polylang importer.
@@ -29,7 +29,7 @@ class PolylangImporter {
 		$result = new MigrationResult( 'polylang' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = __( 'Polylang taxonomies not found.', 'gemtranslate' );
+			$result->errors[] = __( 'Polylang taxonomies not found.', 'gem-multilingual' );
 			return $result;
 		}
 

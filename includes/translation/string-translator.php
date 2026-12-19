@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
 
 /**
  * Runtime gettext override. Translates __() / _e() / esc_html__() etc.
@@ -82,7 +82,7 @@ class StringTranslator {
 
 		return wp_json_encode( [
 			'translation-revision-date' => gmdate( 'Y-m-d H:i:sO' ),
-			'generator'                 => 'gemtranslate',
+			'generator'                 => 'gem-multilingual',
 			'domain'                    => 'messages',
 			'locale_data'               => [ 'messages' => $data ],
 		] );

@@ -1,13 +1,13 @@
 <?php
-namespace GemTranslate\Migration;
+namespace GemMultilingual\Migration;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\LanguageRegistry;
-use GemTranslate\Translation\StringTranslator;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\LanguageRegistry;
+use GemMultilingual\Translation\StringTranslator;
 
 /**
  * TranslatePress importer.
@@ -29,7 +29,7 @@ class TranslatePressImporter {
 		$result = new MigrationResult( 'translatepress' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = __( 'TranslatePress tables not found.', 'gemtranslate' );
+			$result->errors[] = __( 'TranslatePress tables not found.', 'gem-multilingual' );
 			return $result;
 		}
 

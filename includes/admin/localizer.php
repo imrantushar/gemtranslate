@@ -1,14 +1,14 @@
 <?php
-namespace GemTranslate\Admin;
+namespace GemMultilingual\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
- * Bridges GemTranslate's per-user language preference to WordPress's locale
+ * Bridges GemMultilingual's per-user language preference to WordPress's locale
  * system inside the admin. With the locale filter in place:
  *
  * - WP core admin strings load from their `.mo` file for the chosen locale
@@ -16,7 +16,7 @@ use GemTranslate\Language\Context;
  * - Plugin/theme strings using gettext flow through StringTranslator as
  *   usual; the locale filter aligns the underlying domain loading.
  * - `wp_set_script_translations` picks up the user's locale for the
- *   GemTranslate React admin, loading the matching `-{locale}-{handle}.json`.
+ *   GemMultilingual React admin, loading the matching `-{locale}-{handle}.json`.
  */
 class Localizer {
 
@@ -36,7 +36,7 @@ class Localizer {
 	}
 
 	/**
-	 * Switch the admin locale to the current user's preferred GemTranslate
+	 * Switch the admin locale to the current user's preferred GemMultilingual
 	 * language. Front-end requests are untouched.
 	 */
 	public static function filter_admin_locale( $locale ) {

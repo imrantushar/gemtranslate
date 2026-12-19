@@ -1,13 +1,13 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Looks up translations by post ID, language, and visitor country. Lookups are
@@ -71,7 +71,7 @@ class TranslationLoader {
 		// cache would store one country's variant and serve it to everyone, so
 		// such responses are marked uncacheable.
 		if ( $auto_country && CountryContext::enabled() && self::has_country_variant( $group_id ) ) {
-			\GemTranslate\Cache\NoCache::send();
+			\GemMultilingual\Cache\NoCache::send();
 		}
 
 		$row = self::fetch_row( $group_id, $lang, $country );
@@ -222,14 +222,14 @@ class TranslationLoader {
 		);
 		$new_group = (int) $wpdb->insert_id;
 		if ( $new_group ) {
-			update_post_meta( $post_id, '_gtrans_group_id', $new_group );
-			update_post_meta( $post_id, '_gtrans_source_lang', $source );
+			update_post_meta( $post_id, '_gemml_group_id', $new_group );
+			update_post_meta( $post_id, '_gemml_source_lang', $source );
 		}
 		return $new_group;
 	}
 
 	public static function group_id_for_post( $post_id ) {
-		$group = (int) get_post_meta( (int) $post_id, '_gtrans_group_id', true );
+		$group = (int) get_post_meta( (int) $post_id, '_gemml_group_id', true );
 		return $group > 0 ? $group : 0;
 	}
 
@@ -289,7 +289,7 @@ class TranslationLoader {
 	}
 
 	/**
-	 * Hash of the source content. Stored as `_gtrans_source_hash` post meta on
+	 * Hash of the source content. Stored as `_gemml_source_hash` post meta on
 	 * the source post; translations record the hash they were derived from in
 	 * the `source_hash` column. Translation is "stale" when those differ.
 	 */
@@ -304,7 +304,7 @@ class TranslationLoader {
 	}
 
 	public static function get_source_hash( $post_id ) {
-		return (string) get_post_meta( (int) $post_id, '_gtrans_source_hash', true );
+		return (string) get_post_meta( (int) $post_id, '_gemml_source_hash', true );
 	}
 
 	/**
@@ -317,7 +317,7 @@ class TranslationLoader {
 		if ( $fresh === $current ) {
 			return false;
 		}
-		update_post_meta( (int) $post_id, '_gtrans_source_hash', $fresh );
+		update_post_meta( (int) $post_id, '_gemml_source_hash', $fresh );
 		return true;
 	}
 
@@ -489,7 +489,7 @@ class TranslationLoader {
 		}
 
 		$context   = self::string_context_for_group( $group_id );
-		$string_id = StringTranslator::register_string( $source, 'gtrans:post', $context );
+		$string_id = StringTranslator::register_string( $source, 'gemml:post', $context );
 		if ( ! $string_id ) {
 			return false;
 		}
@@ -531,7 +531,7 @@ class TranslationLoader {
 				   AND t.value <> ''",
 				Helper::table( 'strings' ),
 				Helper::table( 'string_translations' ),
-				'gtrans:post',
+				'gemml:post',
 				self::string_context_for_group( $group_id ),
 				strtolower( $language_code )
 			),

@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Routing;
+namespace GemMultilingual\Routing;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * First-visit redirect based on detected country.
@@ -19,7 +19,7 @@ use GemTranslate\Language\CountryContext;
  * Runs BEFORE BrowserRedirect (template_redirect priority 0 vs 1) so that
  * country-based decisions take precedence when both signals are available.
  *
- * Always persists the detected country to `gtrans_user_country` cookie,
+ * Always persists the detected country to `gemml_user_country` cookie,
  * regardless of whether a language redirect actually fires — this is how the
  * cookie detector picks up the value on subsequent requests.
  */
@@ -92,7 +92,7 @@ class CountryRedirector {
 			// language, e.g. a Bangladeshi visitor with an English browser
 			// landing on /en/ even though bn is the default for BD.
 			self::write_lang_cookie( $lang );
-			\GemTranslate\Cache\NoCache::send();
+			\GemMultilingual\Cache\NoCache::send();
 			return;
 		}
 		self::redirect_to( $lang );
@@ -170,7 +170,7 @@ class CountryRedirector {
 		}
 		// The target depends on this visitor's country, so a shared cache must
 		// not remember the redirect for the next visitor.
-		\GemTranslate\Cache\NoCache::send();
+		\GemMultilingual\Cache\NoCache::send();
 		wp_safe_redirect( $target, 302 );
 		exit;
 	}

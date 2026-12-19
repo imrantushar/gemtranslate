@@ -1,16 +1,16 @@
 <?php
-namespace GemTranslate\Routing;
+namespace GemMultilingual\Routing;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
  * First-visit redirect based on `Accept-Language`.
  *
- * On the very first hit (no `gtrans_user_lang` cookie set) and ONLY on
+ * On the very first hit (no `gemml_user_lang` cookie set) and ONLY on
  * default-language URLs, we match the visitor's preferred languages
  * against active site languages and 302 to the matched language root.
  *
@@ -19,10 +19,10 @@ use GemTranslate\Language\Context;
  */
 class BrowserRedirect {
 
-	const COOKIE = 'gtrans_user_lang';
+	const COOKIE = 'gemml_user_lang';
 
 	/** Query arg the switchers add to the default-language link. */
-	const CHOICE_PARAM = 'gtrans_lang';
+	const CHOICE_PARAM = 'gemml_lang';
 
 	public static function init() {
 		// Before the country/browser redirects, so an explicit choice always wins.
@@ -34,7 +34,7 @@ class BrowserRedirect {
 	}
 
 	public static function enabled() {
-		$raw = get_option( GTRANS_SETTINGS_NAME, '{}' );
+		$raw = get_option( GEMML_SETTINGS_NAME, '{}' );
 		$cfg = json_decode( $raw, true ) ?: [];
 		return ! empty( $cfg['auto_redirect_browser_lang'] );
 	}
@@ -56,7 +56,7 @@ class BrowserRedirect {
 			return;
 		}
 		self::write_cookie( $lang );
-		\GemTranslate\Cache\NoCache::send();
+		\GemMultilingual\Cache\NoCache::send();
 		wp_safe_redirect( remove_query_arg( self::CHOICE_PARAM ), 302 );
 		exit;
 	}
@@ -108,7 +108,7 @@ class BrowserRedirect {
 		self::write_cookie( $lang );
 		// The target depends on this visitor's headers, so a shared cache must
 		// not remember the redirect for the next visitor.
-		\GemTranslate\Cache\NoCache::send();
+		\GemMultilingual\Cache\NoCache::send();
 		wp_safe_redirect( $target, 302 );
 		exit;
 	}

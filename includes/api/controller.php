@@ -1,21 +1,21 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Abstract REST controller. All GemTranslate REST endpoints inherit from this.
+ * Abstract REST controller. All GemMultilingual REST endpoints inherit from this.
  */
 abstract class Controller {
 
-	protected $namespace = GTRANS_REST_NAMESPACE;
+	protected $namespace = GEMML_REST_NAMESPACE;
 	protected $rest_base = '';
 
 	abstract public function register_routes();
 
-	const CAP_TRANSLATE = 'gtrans_translate_content';
+	const CAP_TRANSLATE = 'gemml_translate_content';
 
 	/**
 	 * Admin-only permission. Used for managing languages,
@@ -27,15 +27,15 @@ abstract class Controller {
 			return true;
 		}
 		return new \WP_Error(
-			'gtrans_forbidden',
-			__( 'You do not have permission to perform this action.', 'gemtranslate' ),
+			'gemml_forbidden',
+			__( 'You do not have permission to perform this action.', 'gem-multilingual' ),
 			[ 'status' => rest_authorization_required_code() ]
 		);
 	}
 
 	/**
 	 * Translator permission. Used for translation surfaces (posts, terms,
-	 * menus, strings, SEO) so editors with the `gtrans_translate_content`
+	 * menus, strings, SEO) so editors with the `gemml_translate_content`
 	 * cap can work without being granted full admin rights.
 	 */
 	public function permissions_translate( $request ) {
@@ -44,10 +44,10 @@ abstract class Controller {
 			if ( $request instanceof \WP_REST_Request ) {
 				// A JSON body can override the URL value, so check the type too.
 				$lang = $request->get_param( 'lang' );
-				if ( $lang && ( ! is_string( $lang ) || ! \GemTranslate\Admin\LanguageScope::can_translate( $lang ) ) ) {
+				if ( $lang && ( ! is_string( $lang ) || ! \GemMultilingual\Admin\LanguageScope::can_translate( $lang ) ) ) {
 					return new \WP_Error(
-						'gtrans_lang_scope',
-						__( 'You are not assigned to translate this language.', 'gemtranslate' ),
+						'gemml_lang_scope',
+						__( 'You are not assigned to translate this language.', 'gem-multilingual' ),
 						[ 'status' => rest_authorization_required_code() ]
 					);
 				}
@@ -55,8 +55,8 @@ abstract class Controller {
 			return true;
 		}
 		return new \WP_Error(
-			'gtrans_forbidden',
-			__( 'You do not have permission to translate content.', 'gemtranslate' ),
+			'gemml_forbidden',
+			__( 'You do not have permission to translate content.', 'gem-multilingual' ),
 			[ 'status' => rest_authorization_required_code() ]
 		);
 	}
@@ -85,15 +85,15 @@ abstract class Controller {
 			// Academy LMS keeps HP lessons in its own table, not in wp_posts.
 			$lesson = self::get_academy_hp_lesson_as_post( $post_id );
 			if ( ! $lesson ) {
-				return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+				return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 			}
 			$allowed = self::user_can_translate_lesson( $lesson );
 		}
 
 		if ( ! $allowed ) {
 			return new \WP_Error(
-				'gtrans_forbidden_post',
-				__( 'You are not allowed to translate this item.', 'gemtranslate' ),
+				'gemml_forbidden_post',
+				__( 'You are not allowed to translate this item.', 'gem-multilingual' ),
 				[ 'status' => rest_authorization_required_code() ]
 			);
 		}
@@ -110,12 +110,12 @@ abstract class Controller {
 		}
 		$term = get_term( (int) $request->get_param( 'id' ) );
 		if ( ! $term || is_wp_error( $term ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Term not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Term not found.', 'gem-multilingual' ), 404 );
 		}
 		if ( ! self::user_can_translate_term( $term ) ) {
 			return new \WP_Error(
-				'gtrans_forbidden_term',
-				__( 'You are not allowed to translate this item.', 'gemtranslate' ),
+				'gemml_forbidden_term',
+				__( 'You are not allowed to translate this item.', 'gem-multilingual' ),
 				[ 'status' => rest_authorization_required_code() ]
 			);
 		}
@@ -134,7 +134,7 @@ abstract class Controller {
 			return true;
 		}
 		$taxonomy = get_taxonomy( $term->taxonomy );
-		return (bool) apply_filters( 'gtrans_user_can_translate_term', $taxonomy && $taxonomy->public, $term );
+		return (bool) apply_filters( 'gemml_user_can_translate_term', $taxonomy && $taxonomy->public, $term );
 	}
 
 	/**
@@ -145,7 +145,7 @@ abstract class Controller {
 		if ( 'revision' === $post->post_type ) {
 			return false;
 		}
-		return ! ( $is_write && get_post_meta( $post->ID, \GemTranslate\Translation\ShadowPostSync::META_SOURCE, true ) );
+		return ! ( $is_write && get_post_meta( $post->ID, \GemMultilingual\Translation\ShadowPostSync::META_SOURCE, true ) );
 	}
 
 	/**
@@ -159,7 +159,7 @@ abstract class Controller {
 		if ( get_current_user_id() && (int) $lesson->post_author === get_current_user_id() ) {
 			return true;
 		}
-		return (bool) apply_filters( 'gtrans_user_can_translate_lesson', 'publish' === $lesson->post_status, $lesson );
+		return (bool) apply_filters( 'gemml_user_can_translate_lesson', 'publish' === $lesson->post_status, $lesson );
 	}
 
 	protected static function is_academy_hp_mode() {
@@ -211,12 +211,12 @@ abstract class Controller {
 			return true;
 		}
 		// Shadow posts are internal storage, never a translation target.
-		if ( get_post_meta( $post->ID, \GemTranslate\Translation\ShadowPostSync::META_SOURCE, true ) ) {
+		if ( get_post_meta( $post->ID, \GemMultilingual\Translation\ShadowPostSync::META_SOURCE, true ) ) {
 			return false;
 		}
 		$type    = get_post_type_object( $post->post_type );
 		$allowed = $type && $type->public && 'publish' === $post->post_status && '' === (string) $post->post_password;
-		return (bool) apply_filters( 'gtrans_user_can_translate_post', $allowed, $post );
+		return (bool) apply_filters( 'gemml_user_can_translate_post', $allowed, $post );
 	}
 
 	/**
@@ -244,20 +244,20 @@ abstract class Controller {
 
 	/**
 	 * Guard a Pro-only endpoint. Returns a WP_Error when the feature is
-	 * unavailable (gemtranslate-pro inactive / unlicensed), else null so the
-	 * caller proceeds. React hides these surfaces via `window.gtrans.features`,
+	 * unavailable (gem-multilingual-pro inactive / unlicensed), else null so the
+	 * caller proceeds. React hides these surfaces via `window.gemml.features`,
 	 * so this is a defense-in-depth backstop for direct API calls.
 	 *
-	 * @param string $feature Flag key from gtrans_feature_flags().
+	 * @param string $feature Flag key from gemml_feature_flags().
 	 * @return \WP_Error|null
 	 */
 	protected function require_pro( $feature ) {
-		if ( gtrans_feature( $feature ) ) {
+		if ( gemml_feature( $feature ) ) {
 			return null;
 		}
 		return $this->fail(
-			'gtrans_pro_required',
-			__( 'This is a GemTranslate Pro feature.', 'gemtranslate' ),
+			'gemml_pro_required',
+			__( 'This is a GemMultilingual Pro feature.', 'gem-multilingual' ),
 			402,
 			[ 'feature' => $feature, 'upgrade' => true ]
 		);

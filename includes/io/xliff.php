@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Io;
+namespace GemMultilingual\Io;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -30,7 +30,7 @@ class Xliff {
 		$doc->appendChild( $root );
 
 		$file = $doc->createElement( 'file' );
-		$file->setAttribute( 'id', 'gemtranslate' );
+		$file->setAttribute( 'id', 'gem-multilingual' );
 		$root->appendChild( $file );
 
 		foreach ( $units as $u ) {

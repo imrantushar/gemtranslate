@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Admin;
+namespace GemMultilingual\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class AdminMenu {
 
-	const PAGE_SLUG = 'gemtranslate';
+	const PAGE_SLUG = 'gem-multilingual';
 
 	public static function init() {
 		$self = new self();
@@ -25,9 +25,9 @@ class AdminMenu {
 
 	public function register_menu() {
 		add_menu_page(
-			__( 'GemTranslate', 'gemtranslate' ),
-			__( 'GemTranslate', 'gemtranslate' ),
-			'gtrans_translate_content',
+			__( 'GemMultilingual', 'gem-multilingual' ),
+			__( 'GemMultilingual', 'gem-multilingual' ),
+			'gemml_translate_content',
 			self::PAGE_SLUG,
 			[ $this, 'render_page' ],
 			'dashicons-translation',
@@ -39,7 +39,7 @@ class AdminMenu {
 
 	/**
 	 * Mirror the in-app header menu in the wp-admin sidebar. The React app
-	 * routes on the URL hash, so each entry links to `admin.php?page=gemtranslate#/route`
+	 * routes on the URL hash, so each entry links to `admin.php?page=gem-multilingual#/route`
 	 * (WordPress passes a full URL slug straight through as the link).
 	 */
 	private function register_submenus() {
@@ -49,9 +49,9 @@ class AdminMenu {
 			// Translators only have the assignments screen.
 			add_submenu_page(
 				$page,
-				__( 'My assignments', 'gemtranslate' ),
-				__( 'My assignments', 'gemtranslate' ),
-				'gtrans_translate_content',
+				__( 'My assignments', 'gem-multilingual' ),
+				__( 'My assignments', 'gem-multilingual' ),
+				'gemml_translate_content',
 				$page,
 				[ $this, 'render_page' ]
 			);
@@ -59,16 +59,16 @@ class AdminMenu {
 		}
 
 		$items = [
-			[ '',              __( 'Dashboard', 'gemtranslate' ) ],
-			[ '/languages',    __( 'Languages', 'gemtranslate' ) ],
-			[ '/posts',        __( 'Posts & Pages', 'gemtranslate' ) ],
-			[ '/terms',        __( 'Taxonomies', 'gemtranslate' ) ],
-			[ '/strings',      __( 'Strings', 'gemtranslate' ) ],
-			[ '/menus',        __( 'Menus', 'gemtranslate' ) ],
-			[ '/patterns',     __( 'Patterns', 'gemtranslate' ) ],
-			[ '/translators',  __( 'Translators', 'gemtranslate' ) ],
-			[ '/tools',        __( 'Tools', 'gemtranslate' ) ],
-			[ '/settings',     __( 'Settings', 'gemtranslate' ) ],
+			[ '',              __( 'Dashboard', 'gem-multilingual' ) ],
+			[ '/languages',    __( 'Languages', 'gem-multilingual' ) ],
+			[ '/posts',        __( 'Posts & Pages', 'gem-multilingual' ) ],
+			[ '/terms',        __( 'Taxonomies', 'gem-multilingual' ) ],
+			[ '/strings',      __( 'Strings', 'gem-multilingual' ) ],
+			[ '/menus',        __( 'Menus', 'gem-multilingual' ) ],
+			[ '/patterns',     __( 'Patterns', 'gem-multilingual' ) ],
+			[ '/translators',  __( 'Translators', 'gem-multilingual' ) ],
+			[ '/tools',        __( 'Tools', 'gem-multilingual' ) ],
+			[ '/settings',     __( 'Settings', 'gem-multilingual' ) ],
 		];
 
 		// Flat sidebar: only the top-level entries. The in-app header handles
@@ -76,7 +76,7 @@ class AdminMenu {
 		// tabs, tools sub-screens) so the wp-admin sidebar stays uncluttered.
 		foreach ( $items as $item ) {
 			list( $route, $label ) = $item;
-			// The first entry reuses the parent slug so WordPress renames it from "GemTranslate".
+			// The first entry reuses the parent slug so WordPress renames it from "GemMultilingual".
 			$slug = '' === $route
 				? $page
 				: admin_url( 'admin.php?page=' . $page ) . '#' . $route;
@@ -90,43 +90,43 @@ class AdminMenu {
 	 * callback redirects to the store page with UTM (same pattern StoreEngine uses).
 	 */
 	public function register_get_pro() {
-		if ( defined( 'GTRANS_PRO_VERSION' ) ) {
+		if ( defined( 'GEMML_PRO_VERSION' ) ) {
 			return;
 		}
 
 		add_submenu_page(
 			self::PAGE_SLUG,
-			__( 'Get Pro', 'gemtranslate' ),
-			'<span class="dashicons dashicons-awards" style="color:#f0b849"></span> ' . __( 'Get Pro', 'gemtranslate' ),
+			__( 'Get Pro', 'gem-multilingual' ),
+			'<span class="dashicons dashicons-awards" style="color:#f0b849"></span> ' . __( 'Get Pro', 'gem-multilingual' ),
 			'manage_options',
-			'gemtranslate-get-pro',
+			'gem-multilingual-get-pro',
 			'__return_null'
 		);
 	}
 
 	/** The sidebar entry is on every admin screen, so its CSS is too. */
 	public function enqueue_get_pro_css() {
-		if ( defined( 'GTRANS_PRO_VERSION' ) ) {
+		if ( defined( 'GEMML_PRO_VERSION' ) ) {
 			return;
 		}
-		wp_register_style( 'gemtranslate-get-pro', false, [], GTRANS_VERSION );
-		wp_enqueue_style( 'gemtranslate-get-pro' );
+		wp_register_style( 'gem-multilingual-get-pro', false, [], GEMML_VERSION );
+		wp_enqueue_style( 'gem-multilingual-get-pro' );
 		wp_add_inline_style(
-			'gemtranslate-get-pro',
-			'a[href*="page=gemtranslate-get-pro"]{background:#FFA500!important;color:#000!important;font-weight:600;box-shadow:none!important;}'
-			. 'a[href*="page=gemtranslate-get-pro"] .dashicons{color:#000!important;}'
+			'gem-multilingual-get-pro',
+			'a[href*="page=gem-multilingual-get-pro"]{background:#FFA500!important;color:#000!important;font-weight:600;box-shadow:none!important;}'
+			. 'a[href*="page=gem-multilingual-get-pro"] .dashicons{color:#000!important;}'
 		);
 	}
 
 	public function maybe_redirect_to_pro() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- navigation, no state change.
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( 'gemtranslate-get-pro' !== $page ) {
+		if ( 'gem-multilingual-get-pro' !== $page ) {
 			return;
 		}
 		$url = add_query_arg(
 			[
-				'utm_source'   => 'gemtranslate-plugin',
+				'utm_source'   => 'gem-multilingual-plugin',
 				'utm_medium'   => 'admin-dashboard',
 				'utm_campaign' => 'upgrade-to-pro',
 				'utm_content'  => 'get-pro-button',
@@ -142,8 +142,8 @@ class AdminMenu {
 	}
 
 	public function render_page() {
-		echo '<div id="gemtranslate-admin-root" class="gemtranslate-admin-root">';
-		echo '<noscript>' . esc_html__( 'GemTranslate requires JavaScript to manage translations.', 'gemtranslate' ) . '</noscript>';
+		echo '<div id="gem-multilingual-admin-root" class="gem-multilingual-admin-root">';
+		echo '<noscript>' . esc_html__( 'GemMultilingual requires JavaScript to manage translations.', 'gem-multilingual' ) . '</noscript>';
 		echo '</div>';
 	}
 }

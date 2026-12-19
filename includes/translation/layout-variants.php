@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Country-specific layouts: show visitors from a country (optionally only in
@@ -19,7 +19,7 @@ use GemTranslate\Language\CountryContext;
  */
 class LayoutVariants {
 
-	const OPTION = 'gtrans_layout_variants';
+	const OPTION = 'gemml_layout_variants';
 
 	/** @var array<string,bool> Replacement template parts that exist, per request. */
 	private static $exists = [];
@@ -81,11 +81,11 @@ class LayoutVariants {
 		$lang    = strtolower( (string) $lang );
 		$country = CountryContext::normalize( $country );
 		if ( '' === $lang || ! Context::is_active( $lang ) || Context::default_code() === $lang ) {
-			return new \WP_Error( 'gtrans_invalid_lang', __( 'Pick an active, non-default language.', 'gemtranslate' ), [ 'status' => 422 ] );
+			return new \WP_Error( 'gemml_invalid_lang', __( 'Pick an active, non-default language.', 'gem-multilingual' ), [ 'status' => 422 ] );
 		}
 		$tpl = function_exists( 'get_block_template' ) ? get_block_template( $part, 'wp_template_part' ) : null;
 		if ( ! $tpl ) {
-			return new \WP_Error( 'gtrans_not_found', __( 'Template part not found.', 'gemtranslate' ), [ 'status' => 404 ] );
+			return new \WP_Error( 'gemml_not_found', __( 'Template part not found.', 'gem-multilingual' ), [ 'status' => 404 ] );
 		}
 
 		$theme    = substr( $part, 0, strpos( $part, '//' ) );
@@ -196,7 +196,7 @@ class LayoutVariants {
 		}
 		update_option( self::OPTION, $all );
 		// Every page shows the footer: purge the whole page cache.
-		do_action( 'gtrans_translation_saved', 0 );
+		do_action( 'gemml_translation_saved', 0 );
 		return $clean;
 	}
 

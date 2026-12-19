@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Frontend;
+namespace GemMultilingual\Frontend;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Routing\UrlRewriter;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Routing\UrlRewriter;
 
 /**
  * Injects a floating language-switcher button on every frontend page via
@@ -26,14 +26,14 @@ class FloatingSwitcher {
 
 	/** Load the assets only on requests where render() has something to show. */
 	public function enqueue_assets() {
-		$enabled = ! empty( $GLOBALS['gtrans_settings']->float_switcher_enabled )
+		$enabled = ! empty( $GLOBALS['gemml_settings']->float_switcher_enabled )
 			&& count( Context::active_languages() ) > 1;
 		if ( ! $enabled && ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		FlagFont::enqueue();
-		wp_enqueue_style( 'gemtranslate-float', GTRANS_ASSETS_URI . 'css/floating-switcher.css', [], GTRANS_VERSION );
-		wp_enqueue_script( 'gemtranslate-float', GTRANS_ASSETS_URI . 'js/floating-switcher.js', [], GTRANS_VERSION, true );
+		wp_enqueue_style( 'gem-multilingual-float', GEMML_ASSETS_URI . 'css/floating-switcher.css', [], GEMML_VERSION );
+		wp_enqueue_script( 'gem-multilingual-float', GEMML_ASSETS_URI . 'js/floating-switcher.js', [], GEMML_VERSION, true );
 	}
 
 	public function render() {
@@ -41,7 +41,7 @@ class FloatingSwitcher {
 			return;
 		}
 
-		$g            = $GLOBALS['gtrans_settings'] ?? null;
+		$g            = $GLOBALS['gemml_settings'] ?? null;
 		$enabled      = isset( $g->float_switcher_enabled ) ? (bool) $g->float_switcher_enabled : false;
 		$is_admin_cap = current_user_can( 'manage_options' );
 
@@ -76,7 +76,7 @@ class FloatingSwitcher {
 				$label       = $this->build_label( $row, $show_flag, $show_name, $show_native );
 				$items_html .= sprintf(
 					'<li class="%s"><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>',
-					$is_current ? 'gtrans-float__item is-current' : 'gtrans-float__item',
+					$is_current ? 'gemml-float__item is-current' : 'gemml-float__item',
 					esc_url( $url ),
 					esc_attr( $row['code'] ),
 					esc_attr( str_replace( '_', '-', $row['locale'] ) ),
@@ -89,14 +89,14 @@ class FloatingSwitcher {
 		// Admin-only "Add new language" link — always shown to admins.
 		$admin_item_html = '';
 		if ( $is_admin_cap ) {
-			$add_url = admin_url( 'admin.php?page=gemtranslate' ) . '#/languages';
+			$add_url = admin_url( 'admin.php?page=gem-multilingual' ) . '#/languages';
 			if ( '' !== $items_html ) {
-				$admin_item_html .= '<li class="gtrans-float__divider" role="separator"></li>';
+				$admin_item_html .= '<li class="gemml-float__divider" role="separator"></li>';
 			}
 			$admin_item_html .= sprintf(
-				'<li class="gtrans-float__item gtrans-float__item--admin"><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>',
+				'<li class="gemml-float__item gemml-float__item--admin"><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>',
 				esc_url( $add_url ),
-				'<span class="gtrans-float__flag" aria-hidden="true">+</span> ' . esc_html__( 'Add new language', 'gemtranslate' )
+				'<span class="gemml-float__flag" aria-hidden="true">+</span> ' . esc_html__( 'Add new language', 'gem-multilingual' )
 			);
 		}
 
@@ -106,20 +106,20 @@ class FloatingSwitcher {
 
 		// Globe icon fallback for admin-only view (switcher disabled).
 		if ( '' === $trigger_label ) {
-			$trigger_label = '<span class="gtrans-float__name" aria-hidden="true">🌐</span>';
+			$trigger_label = '<span class="gemml-float__name" aria-hidden="true">🌐</span>';
 		}
 
-		$pos_class = 'gtrans-float gtrans-float--' . esc_attr( $position );
+		$pos_class = 'gemml-float gemml-float--' . esc_attr( $position );
 
 		?>
-		<div id="gtrans-float" class="<?php echo esc_attr( $pos_class ); ?>" dir="auto">
+		<div id="gemml-float" class="<?php echo esc_attr( $pos_class ); ?>" dir="auto">
 			<button
-				class="gtrans-float__trigger"
+				class="gemml-float__trigger"
 				aria-haspopup="listbox"
 				aria-expanded="false"
-				aria-label="<?php esc_attr_e( 'Switch language', 'gemtranslate' ); ?>"
+				aria-label="<?php esc_attr_e( 'Switch language', 'gem-multilingual' ); ?>"
 			><?php echo $trigger_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-			<ul class="gtrans-float__menu" role="listbox" aria-label="<?php esc_attr_e( 'Languages', 'gemtranslate' ); ?>">
+			<ul class="gemml-float__menu" role="listbox" aria-label="<?php esc_attr_e( 'Languages', 'gem-multilingual' ); ?>">
 				<?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php echo $admin_item_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</ul>
@@ -131,15 +131,15 @@ class FloatingSwitcher {
 		$parts = [];
 		if ( $show_flag && ! empty( $row['flag'] ) ) {
 			$emoji = esc_html( self::flag_emoji( $row['flag'] ) );
-			$parts[]  = '<span class="gtrans-float__flag" aria-hidden="true">' . $emoji . '</span>';
+			$parts[]  = '<span class="gemml-float__flag" aria-hidden="true">' . $emoji . '</span>';
 		}
 		if ( $show_name ) {
-			$parts[] = '<span class="gtrans-float__name">' . esc_html( $row['name'] ) . '</span>';
+			$parts[] = '<span class="gemml-float__name">' . esc_html( $row['name'] ) . '</span>';
 		} elseif ( $show_native ) {
-			$parts[] = '<span class="gtrans-float__name">' . esc_html( $row['native_name'] ) . '</span>';
+			$parts[] = '<span class="gemml-float__name">' . esc_html( $row['native_name'] ) . '</span>';
 		}
 		if ( ! $show_name && ! $show_native ) {
-			$parts[] = '<span class="gtrans-float__name">' . esc_html( strtoupper( $row['code'] ) ) . '</span>';
+			$parts[] = '<span class="gemml-float__name">' . esc_html( strtoupper( $row['code'] ) ) . '</span>';
 		}
 		return implode( ' ', $parts );
 	}

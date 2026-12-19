@@ -1,24 +1,24 @@
 <?php
-namespace GemTranslate\Admin;
+namespace GemMultilingual\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\LanguageRegistry;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\LanguageRegistry;
 
 /**
- * Renders and saves a "GemTranslate language" picker in the WP user-profile
- * screen. Stored in user meta key `gtrans_preferred_language`.
+ * Renders and saves a "GemMultilingual language" picker in the WP user-profile
+ * screen. Stored in user meta key `gemml_preferred_language`.
  *
  * When set, the user sees the WP admin UI in their preferred language —
  * any plugin/theme string that flows through gettext gets swapped, and
- * GemTranslate's own React admin reads the same value to localize itself.
+ * GemMultilingual's own React admin reads the same value to localize itself.
  */
 class ProfileField {
 
-	const META_KEY = 'gtrans_preferred_language';
+	const META_KEY = 'gemml_preferred_language';
 
 	public static function init() {
 		$self = new self();
@@ -37,13 +37,13 @@ class ProfileField {
 		$current = (string) get_user_meta( $user->ID, self::META_KEY, true );
 		$default = Context::default_code();
 		?>
-		<h2><?php esc_html_e( 'GemTranslate', 'gemtranslate' ); ?></h2>
+		<h2><?php esc_html_e( 'GemMultilingual', 'gem-multilingual' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><label for="gtrans_preferred_language"><?php esc_html_e( 'Admin language', 'gemtranslate' ); ?></label></th>
+				<th><label for="gemml_preferred_language"><?php esc_html_e( 'Admin language', 'gem-multilingual' ); ?></label></th>
 				<td>
-					<select name="gtrans_preferred_language" id="gtrans_preferred_language">
-						<option value=""><?php esc_html_e( 'Site default', 'gemtranslate' ); ?> (<?php echo esc_html( $default ); ?>)</option>
+					<select name="gemml_preferred_language" id="gemml_preferred_language">
+						<option value=""><?php esc_html_e( 'Site default', 'gem-multilingual' ); ?> (<?php echo esc_html( $default ); ?>)</option>
 						<?php foreach ( $languages as $lang ) : ?>
 							<?php if ( $lang['code'] === $default ) { continue; } ?>
 							<option value="<?php echo esc_attr( $lang['code'] ); ?>" <?php selected( $current, $lang['code'] ); ?>>
@@ -51,7 +51,7 @@ class ProfileField {
 							</option>
 						<?php endforeach; ?>
 					</select>
-					<p class="description"><?php esc_html_e( 'Translates the WordPress admin UI for this user using GemTranslate string translations.', 'gemtranslate' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Translates the WordPress admin UI for this user using GemMultilingual string translations.', 'gem-multilingual' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -66,7 +66,7 @@ class ProfileField {
 		if ( ! wp_verify_nonce( $nonce, 'update-user_' . (int) $user_id ) ) {
 			return;
 		}
-		$value = isset( $_POST['gtrans_preferred_language'] ) ? sanitize_key( wp_unslash( $_POST['gtrans_preferred_language'] ) ) : '';
+		$value = isset( $_POST['gemml_preferred_language'] ) ? sanitize_key( wp_unslash( $_POST['gemml_preferred_language'] ) ) : '';
 		if ( '' === $value ) {
 			delete_user_meta( $user_id, self::META_KEY );
 			return;

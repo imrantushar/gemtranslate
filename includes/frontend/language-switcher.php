@@ -1,19 +1,19 @@
 <?php
-namespace GemTranslate\Frontend;
+namespace GemMultilingual\Frontend;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
-use GemTranslate\Routing\UrlRewriter;
-use GemTranslate\Translation\TranslationLoader;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Routing\UrlRewriter;
+use GemMultilingual\Translation\TranslationLoader;
 
 /**
  * Renders a list of active languages as switch links.
  *
- * Shortcode: [gemtranslate_language_switcher]
+ * Shortcode: [gem_multilingual_language_switcher]
  *   type="custom|footer|widget|post_translations"  (default: custom)
  *       custom            -> "Language switcher" settings
  *       footer            -> "Footer switcher" settings
@@ -35,7 +35,7 @@ class LanguageSwitcher {
 
 	public static function init() {
 		$self = new self();
-		add_shortcode( 'gemtranslate_language_switcher', [ $self, 'render_shortcode' ] );
+		add_shortcode( 'gem_multilingual_language_switcher', [ $self, 'render_shortcode' ] );
 	}
 
 	/**
@@ -113,7 +113,7 @@ class LanguageSwitcher {
 				'template'                      => null,
 			],
 			$atts,
-			'gemtranslate_language_switcher'
+			'gem_multilingual_language_switcher'
 		);
 
 		$aliases = [
@@ -174,7 +174,7 @@ class LanguageSwitcher {
 
 			if ( $is_current && ! $link_curr ) {
 				$items[] = sprintf(
-					'<li class="gtrans-switcher-item is-current"><span lang="%s" aria-current="true">%s</span></li>',
+					'<li class="gemml-switcher-item is-current"><span lang="%s" aria-current="true">%s</span></li>',
 					esc_attr( str_replace( '_', '-', $row['locale'] ) ),
 					$label
 				);
@@ -182,7 +182,7 @@ class LanguageSwitcher {
 			}
 
 			$items[] = sprintf(
-				'<li class="gtrans-switcher-item%s"><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>',
+				'<li class="gemml-switcher-item%s"><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>',
 				$is_current ? ' is-current' : '',
 				esc_url( $rewriter->switcher_url_for_language( $row['code'] ) ),
 				esc_attr( $row['code'] ),
@@ -196,7 +196,7 @@ class LanguageSwitcher {
 			return '';
 		}
 
-		$class = 'gtrans-switcher gtrans-switcher--' . sanitize_html_class( $atts['display'] );
+		$class = 'gemml-switcher gemml-switcher--' . sanitize_html_class( $atts['display'] );
 
 		if ( '1' === (string) $atts['show_flag'] ) {
 			FlagFont::enqueue();
@@ -221,7 +221,7 @@ class LanguageSwitcher {
 		}
 		$post_id = (int) get_queried_object_id();
 		$group   = $post_id ? TranslationLoader::group_id_for_post( $post_id ) : 0;
-		$source  = (string) get_post_meta( $post_id, '_gtrans_source_lang', true );
+		$source  = (string) get_post_meta( $post_id, '_gemml_source_lang', true );
 		$codes   = [ $source ?: Context::default_code() ];
 
 		if ( $group ) {
@@ -239,8 +239,8 @@ class LanguageSwitcher {
 	}
 
 	private function render_dropdown( $items, $class ) {
-		$summary = '<summary class="gtrans-switcher-toggle">' . esc_html__( 'Language', 'gemtranslate' ) . '</summary>';
-		return '<details class="' . esc_attr( $class ) . '">' . $summary . '<ul class="gtrans-switcher-dropdown-list">' . implode( '', $items ) . '</ul></details>';
+		$summary = '<summary class="gemml-switcher-toggle">' . esc_html__( 'Language', 'gem-multilingual' ) . '</summary>';
+		return '<details class="' . esc_attr( $class ) . '">' . $summary . '<ul class="gemml-switcher-dropdown-list">' . implode( '', $items ) . '</ul></details>';
 	}
 
 	/**
@@ -250,7 +250,7 @@ class LanguageSwitcher {
 	 * works even before the settings API is called.
 	 */
 	private function saved_settings( $prefix = 'switcher' ) {
-		$g   = $GLOBALS['gtrans_settings'] ?? null;
+		$g   = $GLOBALS['gemml_settings'] ?? null;
 		$get = function ( $key, $default ) use ( $g, $prefix ) {
 			$name = $prefix . '_' . $key;
 			return isset( $g->$name ) ? $g->$name : $default;
@@ -273,20 +273,20 @@ class LanguageSwitcher {
 
 		if ( '1' === (string) $atts['show_flag'] && ! empty( $row['flag'] ) ) {
 			$parts[] = sprintf(
-				'<span class="gtrans-switcher-flag" aria-hidden="true">%s</span>',
+				'<span class="gemml-switcher-flag" aria-hidden="true">%s</span>',
 				esc_html( $this->flag_emoji( $row['flag'] ) )
 			);
 		}
 		if ( '1' === (string) $atts['show_name'] ) {
-			$parts[] = '<span class="gtrans-switcher-name">' . esc_html( $row['name'] ) . '</span>';
+			$parts[] = '<span class="gemml-switcher-name">' . esc_html( $row['name'] ) . '</span>';
 		}
 		if ( '1' === (string) $atts['show_native'] && '1' !== (string) $atts['show_name'] ) {
-			$parts[] = '<span class="gtrans-switcher-native">' . esc_html( $row['native_name'] ) . '</span>';
+			$parts[] = '<span class="gemml-switcher-native">' . esc_html( $row['native_name'] ) . '</span>';
 		} elseif ( '1' === (string) $atts['show_native'] ) {
-			$parts[] = '<span class="gtrans-switcher-native">(' . esc_html( $row['native_name'] ) . ')</span>';
+			$parts[] = '<span class="gemml-switcher-native">(' . esc_html( $row['native_name'] ) . ')</span>';
 		}
 		if ( '1' === (string) ( $atts['show_code'] ?? '0' ) ) {
-			$parts[] = '<span class="gtrans-switcher-code">(' . esc_html( $row['code'] ) . ')</span>';
+			$parts[] = '<span class="gemml-switcher-code">(' . esc_html( $row['code'] ) . ')</span>';
 		}
 
 		return implode( ' ', $parts );

@@ -7,88 +7,88 @@
  */
 /* Also on :root so body-portaled UI (react-select menus, modals) resolves tokens. */
 :root,
-#gemtranslate-admin-root {
-	--gtrans-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-	--gtrans-primary-color: #006bff;
-	--gtrans-primary-light: #e3e7ff;
-	--gtrans-border-color: #dfe1e5;
-	--gtrans-body-background: #f6f7f8;
-	--gtrans-background: #ffffff;
-	--gtrans-font-color: #131d2b;
-	--gtrans-secondary-color: #f6f7f8;
-	--gtrans-warn-muted: #575e6c;
-	--gtrans-error: #e2483d;
-	--gtrans-error-light: #fde8e7;
-	--gtrans-placeholder: #a2adb9;
-	--gtrans-shadow: none;
-	--gtrans-success: #00ad6b;
-	--gtrans-success-light: rgba(0, 173, 107, 0.1);
-	--gtrans-warning: #fdb022;
-	--gtrans-warning-light: rgba(253, 176, 34, 0.12);
+#gem-multilingual-admin-root {
+	--gemml-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+	--gemml-primary-color: #006bff;
+	--gemml-primary-light: #e3e7ff;
+	--gemml-border-color: #dfe1e5;
+	--gemml-body-background: #f6f7f8;
+	--gemml-background: #ffffff;
+	--gemml-font-color: #131d2b;
+	--gemml-secondary-color: #f6f7f8;
+	--gemml-warn-muted: #575e6c;
+	--gemml-error: #e2483d;
+	--gemml-error-light: #fde8e7;
+	--gemml-placeholder: #a2adb9;
+	--gemml-shadow: none;
+	--gemml-success: #00ad6b;
+	--gemml-success-light: rgba(0, 173, 107, 0.1);
+	--gemml-warning: #fdb022;
+	--gemml-warning-light: rgba(253, 176, 34, 0.12);
 
 	/* Typography palette */
-	--gtrans-heading-color: #131d2b;
-	--gtrans-label-color: #374151;
-	--gtrans-description-color: #575e6c;
-	--gtrans-accent: var(--gtrans-primary-color);
-	--gtrans-border: var(--gtrans-border-color);
-	--gtrans-divider: #f3f4f6;
-	--gtrans-nav-active-bg: var(--gtrans-primary-light);
+	--gemml-heading-color: #131d2b;
+	--gemml-label-color: #374151;
+	--gemml-description-color: #575e6c;
+	--gemml-accent: var(--gemml-primary-color);
+	--gemml-border: var(--gemml-border-color);
+	--gemml-divider: #f3f4f6;
+	--gemml-nav-active-bg: var(--gemml-primary-light);
 }
 
-/* Dark mode — toggled by lib/theme.js via html[data-gtrans-theme="dark"]. */
-html[data-gtrans-theme='dark'],
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root {
-	--gtrans-primary-color: #3b8cff;
-	--gtrans-primary-light: rgba(59, 140, 255, 0.16);
-	--gtrans-border-color: #2b3441;
-	--gtrans-body-background: #0f141b;
-	--gtrans-background: #171d26;
-	--gtrans-font-color: #e6e9ee;
-	--gtrans-secondary-color: #0f141b;
-	--gtrans-warn-muted: #8b97a6;
-	--gtrans-error: #f87171;
-	--gtrans-error-light: rgba(248, 113, 113, 0.16);
-	--gtrans-placeholder: #66717f;
-	--gtrans-success: #34d399;
-	--gtrans-success-light: rgba(52, 211, 153, 0.16);
-	--gtrans-warning: #fbbf24;
-	--gtrans-warning-light: rgba(251, 191, 36, 0.16);
-	--gtrans-heading-color: #f1f3f6;
-	--gtrans-label-color: #c4cbd5;
-	--gtrans-description-color: #8b97a6;
-	--gtrans-divider: #222b37;
+/* Dark mode — toggled by lib/theme.js via html[data-gemml-theme="dark"]. */
+html[data-gemml-theme='dark'],
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
+	--gemml-primary-color: #3b8cff;
+	--gemml-primary-light: rgba(59, 140, 255, 0.16);
+	--gemml-border-color: #2b3441;
+	--gemml-body-background: #0f141b;
+	--gemml-background: #171d26;
+	--gemml-font-color: #e6e9ee;
+	--gemml-secondary-color: #0f141b;
+	--gemml-warn-muted: #8b97a6;
+	--gemml-error: #f87171;
+	--gemml-error-light: rgba(248, 113, 113, 0.16);
+	--gemml-placeholder: #66717f;
+	--gemml-success: #34d399;
+	--gemml-success-light: rgba(52, 211, 153, 0.16);
+	--gemml-warning: #fbbf24;
+	--gemml-warning-light: rgba(251, 191, 36, 0.16);
+	--gemml-heading-color: #f1f3f6;
+	--gemml-label-color: #c4cbd5;
+	--gemml-description-color: #8b97a6;
+	--gemml-divider: #222b37;
 }
 
 /* Tint wp-admin chrome so no bright gutter shows around the app. */
-html[data-gtrans-theme='dark'] body.toplevel_page_gemtranslate,
-html[data-gtrans-theme='dark'] body.toplevel_page_gemtranslate #wpwrap,
-html[data-gtrans-theme='dark'] body.toplevel_page_gemtranslate #wpcontent,
-html[data-gtrans-theme='dark'] body.toplevel_page_gemtranslate #wpbody {
+html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual,
+html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpwrap,
+html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpcontent,
+html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpbody {
 	background: #0f141b;
 }
 
 /* Hard-coded Tailwind palette colours used by a few screens. */
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root :is(.gtrans-bg-amber-50, .gtrans-bg-amber-100, .gtrans-bg-blue-50, .gtrans-bg-blue-100, .gtrans-bg-green-50, .gtrans-bg-green-100, .gtrans-bg-gray-100) {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-bg-amber-50, .gemml-bg-amber-100, .gemml-bg-blue-50, .gemml-bg-blue-100, .gemml-bg-green-50, .gemml-bg-green-100, .gemml-bg-gray-100) {
 	background-color: rgba(255, 255, 255, 0.06);
 }
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root :is(.gtrans-text-amber-700, .gtrans-text-amber-800) {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-text-amber-700, .gemml-text-amber-800) {
 	color: #fbbf24;
 }
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root :is(.gtrans-text-blue-800, .gtrans-text-gray-700) {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-text-blue-800, .gemml-text-gray-700) {
 	color: #93c5fd;
 }
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root .gtrans-text-green-700 {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-text-green-700 {
 	color: #34d399;
 }
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root .gtrans-text-red-600 {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-text-red-600 {
 	color: #f87171;
 }
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root .gtrans-border-amber-200 {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-border-amber-200 {
 	border-color: rgba(251, 191, 36, 0.3);
 }
 
-html[data-gtrans-theme='dark'] #gemtranslate-admin-root {
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
 	color-scheme: dark;
 }
 
@@ -368,7 +368,7 @@ input:where([type='file']):focus{
 	outline: 1px solid ButtonText;
 	outline: 1px auto -webkit-focus-ring-color;
 }
-#gemtranslate-admin-root .gtrans-sr-only{
+#gem-multilingual-admin-root .gemml-sr-only{
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -379,1454 +379,1454 @@ input:where([type='file']):focus{
 	white-space: nowrap;
 	border-width: 0;
 }
-#gemtranslate-admin-root .gtrans-pointer-events-none{
+#gem-multilingual-admin-root .gemml-pointer-events-none{
 	pointer-events: none;
 }
-#gemtranslate-admin-root .gtrans-pointer-events-auto{
+#gem-multilingual-admin-root .gemml-pointer-events-auto{
 	pointer-events: auto;
 }
-#gemtranslate-admin-root .gtrans-invisible{
+#gem-multilingual-admin-root .gemml-invisible{
 	visibility: hidden;
 }
-#gemtranslate-admin-root .gtrans-fixed{
+#gem-multilingual-admin-root .gemml-fixed{
 	position: fixed;
 }
-#gemtranslate-admin-root .gtrans-absolute{
+#gem-multilingual-admin-root .gemml-absolute{
 	position: absolute;
 }
-#gemtranslate-admin-root .gtrans-relative{
+#gem-multilingual-admin-root .gemml-relative{
 	position: relative;
 }
-#gemtranslate-admin-root .gtrans-sticky{
+#gem-multilingual-admin-root .gemml-sticky{
 	position: sticky;
 }
-#gemtranslate-admin-root .gtrans-inset-0{
+#gem-multilingual-admin-root .gemml-inset-0{
 	inset: 0px;
 }
-#gemtranslate-admin-root .gtrans-inset-x-0{
+#gem-multilingual-admin-root .gemml-inset-x-0{
 	right: 0px;
 	left: 0px;
 }
-#gemtranslate-admin-root .gtrans-bottom-4{
+#gem-multilingual-admin-root .gemml-bottom-4{
 	bottom: 1rem;
 }
-#gemtranslate-admin-root .gtrans-bottom-6{
+#gem-multilingual-admin-root .gemml-bottom-6{
 	bottom: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-bottom-7{
+#gem-multilingual-admin-root .gemml-bottom-7{
 	bottom: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-left-0{
+#gem-multilingual-admin-root .gemml-left-0{
 	right: 0px;
 }
-#gemtranslate-admin-root .gtrans-left-3{
+#gem-multilingual-admin-root .gemml-left-3{
 	right: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-right-0{
+#gem-multilingual-admin-root .gemml-right-0{
 	left: 0px;
 }
-#gemtranslate-admin-root .gtrans-right-1{
+#gem-multilingual-admin-root .gemml-right-1{
 	left: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-right-1\.5{
+#gem-multilingual-admin-root .gemml-right-1\.5{
 	left: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-right-3{
+#gem-multilingual-admin-root .gemml-right-3{
 	left: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-right-6{
+#gem-multilingual-admin-root .gemml-right-6{
 	left: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-top-0{
+#gem-multilingual-admin-root .gemml-top-0{
 	top: 0px;
 }
-#gemtranslate-admin-root .gtrans-top-1\.5{
+#gem-multilingual-admin-root .gemml-top-1\.5{
 	top: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-top-1\/2{
+#gem-multilingual-admin-root .gemml-top-1\/2{
 	top: 50%;
 }
-#gemtranslate-admin-root .gtrans-top-3{
+#gem-multilingual-admin-root .gemml-top-3{
 	top: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-top-full{
+#gem-multilingual-admin-root .gemml-top-full{
 	top: 100%;
 }
-#gemtranslate-admin-root .gtrans-z-10{
+#gem-multilingual-admin-root .gemml-z-10{
 	z-index: 10;
 }
-#gemtranslate-admin-root .gtrans-z-30{
+#gem-multilingual-admin-root .gemml-z-30{
 	z-index: 30;
 }
-#gemtranslate-admin-root .gtrans-z-50{
+#gem-multilingual-admin-root .gemml-z-50{
 	z-index: 50;
 }
-#gemtranslate-admin-root .gtrans-z-\[100000\]{
+#gem-multilingual-admin-root .gemml-z-\[100000\]{
 	z-index: 100000;
 }
-#gemtranslate-admin-root .gtrans-z-\[1000\]{
+#gem-multilingual-admin-root .gemml-z-\[1000\]{
 	z-index: 1000;
 }
-#gemtranslate-admin-root .gtrans-z-\[1\]{
+#gem-multilingual-admin-root .gemml-z-\[1\]{
 	z-index: 1;
 }
-#gemtranslate-admin-root .gtrans-m-0{
+#gem-multilingual-admin-root .gemml-m-0{
 	margin: 0px;
 }
-#gemtranslate-admin-root .gtrans-mx-0\.5{
+#gem-multilingual-admin-root .gemml-mx-0\.5{
 	margin-right: 0.125rem;
 	margin-left: 0.125rem;
 }
-#gemtranslate-admin-root .gtrans-mx-1{
+#gem-multilingual-admin-root .gemml-mx-1{
 	margin-right: 0.25rem;
 	margin-left: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-mx-2{
+#gem-multilingual-admin-root .gemml-mx-2{
 	margin-right: 0.5rem;
 	margin-left: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-mx-3{
+#gem-multilingual-admin-root .gemml-mx-3{
 	margin-right: 0.75rem;
 	margin-left: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-mx-4{
+#gem-multilingual-admin-root .gemml-mx-4{
 	margin-right: 1rem;
 	margin-left: 1rem;
 }
-#gemtranslate-admin-root .gtrans-mx-6{
+#gem-multilingual-admin-root .gemml-mx-6{
 	margin-right: 1.5rem;
 	margin-left: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-mx-auto{
+#gem-multilingual-admin-root .gemml-mx-auto{
 	margin-right: auto;
 	margin-left: auto;
 }
-#gemtranslate-admin-root .gtrans-my-1\.5{
+#gem-multilingual-admin-root .gemml-my-1\.5{
 	margin-top: 0.375rem;
 	margin-bottom: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-my-3\.5{
+#gem-multilingual-admin-root .gemml-my-3\.5{
 	margin-top: 0.875rem;
 	margin-bottom: 0.875rem;
 }
-#gemtranslate-admin-root .-gtrans-ml-px{
+#gem-multilingual-admin-root .-gemml-ml-px{
 	margin-right: -1px;
 }
-#gemtranslate-admin-root .gtrans-mb-0{
+#gem-multilingual-admin-root .gemml-mb-0{
 	margin-bottom: 0px;
 }
-#gemtranslate-admin-root .gtrans-mb-1{
+#gem-multilingual-admin-root .gemml-mb-1{
 	margin-bottom: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-mb-1\.5{
+#gem-multilingual-admin-root .gemml-mb-1\.5{
 	margin-bottom: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-mb-2{
+#gem-multilingual-admin-root .gemml-mb-2{
 	margin-bottom: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-mb-3{
+#gem-multilingual-admin-root .gemml-mb-3{
 	margin-bottom: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-mb-4{
+#gem-multilingual-admin-root .gemml-mb-4{
 	margin-bottom: 1rem;
 }
-#gemtranslate-admin-root .gtrans-mb-6{
+#gem-multilingual-admin-root .gemml-mb-6{
 	margin-bottom: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-mb-8{
+#gem-multilingual-admin-root .gemml-mb-8{
 	margin-bottom: 2rem;
 }
-#gemtranslate-admin-root .gtrans-mb-9{
+#gem-multilingual-admin-root .gemml-mb-9{
 	margin-bottom: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-ml-0\.5{
+#gem-multilingual-admin-root .gemml-ml-0\.5{
 	margin-right: 0.125rem;
 }
-#gemtranslate-admin-root .gtrans-ml-2{
+#gem-multilingual-admin-root .gemml-ml-2{
 	margin-right: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-ml-auto{
+#gem-multilingual-admin-root .gemml-ml-auto{
 	margin-right: auto;
 }
-#gemtranslate-admin-root .gtrans-mr-1{
+#gem-multilingual-admin-root .gemml-mr-1{
 	margin-left: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-mt-0{
+#gem-multilingual-admin-root .gemml-mt-0{
 	margin-top: 0px;
 }
-#gemtranslate-admin-root .gtrans-mt-0\.5{
+#gem-multilingual-admin-root .gemml-mt-0\.5{
 	margin-top: 0.125rem;
 }
-#gemtranslate-admin-root .gtrans-mt-1{
+#gem-multilingual-admin-root .gemml-mt-1{
 	margin-top: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-mt-1\.5{
+#gem-multilingual-admin-root .gemml-mt-1\.5{
 	margin-top: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-mt-10{
+#gem-multilingual-admin-root .gemml-mt-10{
 	margin-top: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-mt-11{
+#gem-multilingual-admin-root .gemml-mt-11{
 	margin-top: 2.75rem;
 }
-#gemtranslate-admin-root .gtrans-mt-2{
+#gem-multilingual-admin-root .gemml-mt-2{
 	margin-top: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-mt-3{
+#gem-multilingual-admin-root .gemml-mt-3{
 	margin-top: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-mt-4{
+#gem-multilingual-admin-root .gemml-mt-4{
 	margin-top: 1rem;
 }
-#gemtranslate-admin-root .gtrans-mt-5{
+#gem-multilingual-admin-root .gemml-mt-5{
 	margin-top: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-mt-6{
+#gem-multilingual-admin-root .gemml-mt-6{
 	margin-top: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-mt-7{
+#gem-multilingual-admin-root .gemml-mt-7{
 	margin-top: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-mt-\[50px\]{
+#gem-multilingual-admin-root .gemml-mt-\[50px\]{
 	margin-top: 50px;
 }
-#gemtranslate-admin-root .gtrans-block{
+#gem-multilingual-admin-root .gemml-block{
 	display: block;
 }
-#gemtranslate-admin-root .gtrans-inline-block{
+#gem-multilingual-admin-root .gemml-inline-block{
 	display: inline-block;
 }
-#gemtranslate-admin-root .gtrans-flex{
+#gem-multilingual-admin-root .gemml-flex{
 	display: flex;
 }
-#gemtranslate-admin-root .gtrans-inline-flex{
+#gem-multilingual-admin-root .gemml-inline-flex{
 	display: inline-flex;
 }
-#gemtranslate-admin-root .gtrans-grid{
+#gem-multilingual-admin-root .gemml-grid{
 	display: grid;
 }
-#gemtranslate-admin-root .gtrans-hidden{
+#gem-multilingual-admin-root .gemml-hidden{
 	display: none;
 }
-#gemtranslate-admin-root .gtrans-h-0\.5{
+#gem-multilingual-admin-root .gemml-h-0\.5{
 	height: 0.125rem;
 }
-#gemtranslate-admin-root .gtrans-h-1\.5{
+#gem-multilingual-admin-root .gemml-h-1\.5{
 	height: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-h-10{
+#gem-multilingual-admin-root .gemml-h-10{
 	height: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-h-12{
+#gem-multilingual-admin-root .gemml-h-12{
 	height: 3rem;
 }
-#gemtranslate-admin-root .gtrans-h-14{
+#gem-multilingual-admin-root .gemml-h-14{
 	height: 3.5rem;
 }
-#gemtranslate-admin-root .gtrans-h-16{
+#gem-multilingual-admin-root .gemml-h-16{
 	height: 4rem;
 }
-#gemtranslate-admin-root .gtrans-h-2{
+#gem-multilingual-admin-root .gemml-h-2{
 	height: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-h-3{
+#gem-multilingual-admin-root .gemml-h-3{
 	height: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-h-3\.5{
+#gem-multilingual-admin-root .gemml-h-3\.5{
 	height: 0.875rem;
 }
-#gemtranslate-admin-root .gtrans-h-4{
+#gem-multilingual-admin-root .gemml-h-4{
 	height: 1rem;
 }
-#gemtranslate-admin-root .gtrans-h-5{
+#gem-multilingual-admin-root .gemml-h-5{
 	height: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-h-6{
+#gem-multilingual-admin-root .gemml-h-6{
 	height: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-h-7{
+#gem-multilingual-admin-root .gemml-h-7{
 	height: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-h-8{
+#gem-multilingual-admin-root .gemml-h-8{
 	height: 2rem;
 }
-#gemtranslate-admin-root .gtrans-h-9{
+#gem-multilingual-admin-root .gemml-h-9{
 	height: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-h-\[30px\]{
+#gem-multilingual-admin-root .gemml-h-\[30px\]{
 	height: 30px;
 }
-#gemtranslate-admin-root .gtrans-h-\[34px\]{
+#gem-multilingual-admin-root .gemml-h-\[34px\]{
 	height: 34px;
 }
-#gemtranslate-admin-root .gtrans-h-\[38px\]{
+#gem-multilingual-admin-root .gemml-h-\[38px\]{
 	height: 38px;
 }
-#gemtranslate-admin-root .gtrans-h-\[3px\]{
+#gem-multilingual-admin-root .gemml-h-\[3px\]{
 	height: 3px;
 }
-#gemtranslate-admin-root .gtrans-h-\[420px\]{
+#gem-multilingual-admin-root .gemml-h-\[420px\]{
 	height: 420px;
 }
-#gemtranslate-admin-root .gtrans-h-\[72px\]{
+#gem-multilingual-admin-root .gemml-h-\[72px\]{
 	height: 72px;
 }
-#gemtranslate-admin-root .gtrans-h-auto{
+#gem-multilingual-admin-root .gemml-h-auto{
 	height: auto;
 }
-#gemtranslate-admin-root .gtrans-h-fit{
+#gem-multilingual-admin-root .gemml-h-fit{
 	height: -moz-fit-content;
 	height: fit-content;
 }
-#gemtranslate-admin-root .gtrans-h-full{
+#gem-multilingual-admin-root .gemml-h-full{
 	height: 100%;
 }
-#gemtranslate-admin-root .gtrans-h-px{
+#gem-multilingual-admin-root .gemml-h-px{
 	height: 1px;
 }
-#gemtranslate-admin-root .gtrans-max-h-48{
+#gem-multilingual-admin-root .gemml-max-h-48{
 	max-height: 12rem;
 }
-#gemtranslate-admin-root .gtrans-max-h-72{
+#gem-multilingual-admin-root .gemml-max-h-72{
 	max-height: 18rem;
 }
-#gemtranslate-admin-root .gtrans-max-h-\[calc\(100vh-90px\)\]{
+#gem-multilingual-admin-root .gemml-max-h-\[calc\(100vh-90px\)\]{
 	max-height: calc(100vh - 90px);
 }
-#gemtranslate-admin-root .gtrans-min-h-0{
+#gem-multilingual-admin-root .gemml-min-h-0{
 	min-height: 0px;
 }
-#gemtranslate-admin-root .gtrans-min-h-\[120px\]{
+#gem-multilingual-admin-root .gemml-min-h-\[120px\]{
 	min-height: 120px;
 }
-#gemtranslate-admin-root .gtrans-min-h-\[2\.5rem\]{
+#gem-multilingual-admin-root .gemml-min-h-\[2\.5rem\]{
 	min-height: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-min-h-full{
+#gem-multilingual-admin-root .gemml-min-h-full{
 	min-height: 100%;
 }
-#gemtranslate-admin-root .gtrans-w-1\.5{
+#gem-multilingual-admin-root .gemml-w-1\.5{
 	width: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-w-1\/2{
+#gem-multilingual-admin-root .gemml-w-1\/2{
 	width: 50%;
 }
-#gemtranslate-admin-root .gtrans-w-1\/3{
+#gem-multilingual-admin-root .gemml-w-1\/3{
 	width: 33.333333%;
 }
-#gemtranslate-admin-root .gtrans-w-10{
+#gem-multilingual-admin-root .gemml-w-10{
 	width: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-w-12{
+#gem-multilingual-admin-root .gemml-w-12{
 	width: 3rem;
 }
-#gemtranslate-admin-root .gtrans-w-14{
+#gem-multilingual-admin-root .gemml-w-14{
 	width: 3.5rem;
 }
-#gemtranslate-admin-root .gtrans-w-16{
+#gem-multilingual-admin-root .gemml-w-16{
 	width: 4rem;
 }
-#gemtranslate-admin-root .gtrans-w-2{
+#gem-multilingual-admin-root .gemml-w-2{
 	width: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-w-2\/3{
+#gem-multilingual-admin-root .gemml-w-2\/3{
 	width: 66.666667%;
 }
-#gemtranslate-admin-root .gtrans-w-24{
+#gem-multilingual-admin-root .gemml-w-24{
 	width: 6rem;
 }
-#gemtranslate-admin-root .gtrans-w-3\/4{
+#gem-multilingual-admin-root .gemml-w-3\/4{
 	width: 75%;
 }
-#gemtranslate-admin-root .gtrans-w-32{
+#gem-multilingual-admin-root .gemml-w-32{
 	width: 8rem;
 }
-#gemtranslate-admin-root .gtrans-w-4{
+#gem-multilingual-admin-root .gemml-w-4{
 	width: 1rem;
 }
-#gemtranslate-admin-root .gtrans-w-40{
+#gem-multilingual-admin-root .gemml-w-40{
 	width: 10rem;
 }
-#gemtranslate-admin-root .gtrans-w-48{
+#gem-multilingual-admin-root .gemml-w-48{
 	width: 12rem;
 }
-#gemtranslate-admin-root .gtrans-w-5{
+#gem-multilingual-admin-root .gemml-w-5{
 	width: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-w-5\/6{
+#gem-multilingual-admin-root .gemml-w-5\/6{
 	width: 83.333333%;
 }
-#gemtranslate-admin-root .gtrans-w-52{
+#gem-multilingual-admin-root .gemml-w-52{
 	width: 13rem;
 }
-#gemtranslate-admin-root .gtrans-w-56{
+#gem-multilingual-admin-root .gemml-w-56{
 	width: 14rem;
 }
-#gemtranslate-admin-root .gtrans-w-6{
+#gem-multilingual-admin-root .gemml-w-6{
 	width: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-w-7{
+#gem-multilingual-admin-root .gemml-w-7{
 	width: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-w-72{
+#gem-multilingual-admin-root .gemml-w-72{
 	width: 18rem;
 }
-#gemtranslate-admin-root .gtrans-w-8{
+#gem-multilingual-admin-root .gemml-w-8{
 	width: 2rem;
 }
-#gemtranslate-admin-root .gtrans-w-80{
+#gem-multilingual-admin-root .gemml-w-80{
 	width: 20rem;
 }
-#gemtranslate-admin-root .gtrans-w-9{
+#gem-multilingual-admin-root .gemml-w-9{
 	width: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-w-\[110px\]{
+#gem-multilingual-admin-root .gemml-w-\[110px\]{
 	width: 110px;
 }
-#gemtranslate-admin-root .gtrans-w-\[220px\]{
+#gem-multilingual-admin-root .gemml-w-\[220px\]{
 	width: 220px;
 }
-#gemtranslate-admin-root .gtrans-w-\[230px\]{
+#gem-multilingual-admin-root .gemml-w-\[230px\]{
 	width: 230px;
 }
-#gemtranslate-admin-root .gtrans-w-\[30px\]{
+#gem-multilingual-admin-root .gemml-w-\[30px\]{
 	width: 30px;
 }
-#gemtranslate-admin-root .gtrans-w-\[34px\]{
+#gem-multilingual-admin-root .gemml-w-\[34px\]{
 	width: 34px;
 }
-#gemtranslate-admin-root .gtrans-w-\[min\(1020px\,calc\(100vw-32px\)\)\]{
+#gem-multilingual-admin-root .gemml-w-\[min\(1020px\,calc\(100vw-32px\)\)\]{
 	width: min(1020px, calc(100vw - 32px));
 }
-#gemtranslate-admin-root .gtrans-w-\[min\(480px\,calc\(100vw-32px\)\)\]{
+#gem-multilingual-admin-root .gemml-w-\[min\(480px\,calc\(100vw-32px\)\)\]{
 	width: min(480px, calc(100vw - 32px));
 }
-#gemtranslate-admin-root .gtrans-w-\[min\(600px\,calc\(100vw-32px\)\)\]{
+#gem-multilingual-admin-root .gemml-w-\[min\(600px\,calc\(100vw-32px\)\)\]{
 	width: min(600px, calc(100vw - 32px));
 }
-#gemtranslate-admin-root .gtrans-w-fit{
+#gem-multilingual-admin-root .gemml-w-fit{
 	width: -moz-fit-content;
 	width: fit-content;
 }
-#gemtranslate-admin-root .gtrans-w-full{
+#gem-multilingual-admin-root .gemml-w-full{
 	width: 100%;
 }
-#gemtranslate-admin-root .gtrans-w-px{
+#gem-multilingual-admin-root .gemml-w-px{
 	width: 1px;
 }
-#gemtranslate-admin-root .gtrans-min-w-0{
+#gem-multilingual-admin-root .gemml-min-w-0{
 	min-width: 0px;
 }
-#gemtranslate-admin-root .gtrans-min-w-\[160px\]{
+#gem-multilingual-admin-root .gemml-min-w-\[160px\]{
 	min-width: 160px;
 }
-#gemtranslate-admin-root .gtrans-min-w-\[180px\]{
+#gem-multilingual-admin-root .gemml-min-w-\[180px\]{
 	min-width: 180px;
 }
-#gemtranslate-admin-root .gtrans-min-w-\[200px\]{
+#gem-multilingual-admin-root .gemml-min-w-\[200px\]{
 	min-width: 200px;
 }
-#gemtranslate-admin-root .gtrans-min-w-\[34px\]{
+#gem-multilingual-admin-root .gemml-min-w-\[34px\]{
 	min-width: 34px;
 }
-#gemtranslate-admin-root .gtrans-min-w-\[96px\]{
+#gem-multilingual-admin-root .gemml-min-w-\[96px\]{
 	min-width: 96px;
 }
-#gemtranslate-admin-root .gtrans-max-w-2xl{
+#gem-multilingual-admin-root .gemml-max-w-2xl{
 	max-width: 42rem;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[1200px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[1200px\]{
 	max-width: 1200px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[280px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[280px\]{
 	max-width: 280px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[300px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[300px\]{
 	max-width: 300px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[360px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[360px\]{
 	max-width: 360px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[520px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[520px\]{
 	max-width: 520px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[560px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[560px\]{
 	max-width: 560px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[760px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[760px\]{
 	max-width: 760px;
 }
-#gemtranslate-admin-root .gtrans-max-w-\[820px\]{
+#gem-multilingual-admin-root .gemml-max-w-\[820px\]{
 	max-width: 820px;
 }
-#gemtranslate-admin-root .gtrans-max-w-full{
+#gem-multilingual-admin-root .gemml-max-w-full{
 	max-width: 100%;
 }
-#gemtranslate-admin-root .gtrans-max-w-md{
+#gem-multilingual-admin-root .gemml-max-w-md{
 	max-width: 28rem;
 }
-#gemtranslate-admin-root .gtrans-max-w-sm{
+#gem-multilingual-admin-root .gemml-max-w-sm{
 	max-width: 24rem;
 }
-#gemtranslate-admin-root .gtrans-max-w-xl{
+#gem-multilingual-admin-root .gemml-max-w-xl{
 	max-width: 36rem;
 }
-#gemtranslate-admin-root .gtrans-flex-1{
+#gem-multilingual-admin-root .gemml-flex-1{
 	flex: 1 1 0%;
 }
-#gemtranslate-admin-root .gtrans-flex-shrink-0{
+#gem-multilingual-admin-root .gemml-flex-shrink-0{
 	flex-shrink: 0;
 }
-#gemtranslate-admin-root .gtrans-shrink-0{
+#gem-multilingual-admin-root .gemml-shrink-0{
 	flex-shrink: 0;
 }
-#gemtranslate-admin-root .gtrans-border-collapse{
+#gem-multilingual-admin-root .gemml-border-collapse{
 	border-collapse: collapse;
 }
-#gemtranslate-admin-root .gtrans--translate-y-1\/2{
+#gem-multilingual-admin-root .gemml--translate-y-1\/2{
 	--tw-translate-y: -50%;
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-#gemtranslate-admin-root .gtrans-translate-x-0\.5{
+#gem-multilingual-admin-root .gemml-translate-x-0\.5{
 	--tw-translate-x: 0.125rem;
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-#gemtranslate-admin-root .gtrans-translate-x-\[18px\]{
+#gem-multilingual-admin-root .gemml-translate-x-\[18px\]{
 	--tw-translate-x: 18px;
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-#gemtranslate-admin-root .gtrans--rotate-90{
+#gem-multilingual-admin-root .gemml--rotate-90{
 	--tw-rotate: -90deg;
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-#gemtranslate-admin-root .gtrans-rotate-90{
+#gem-multilingual-admin-root .gemml-rotate-90{
 	--tw-rotate: 90deg;
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-#gemtranslate-admin-root .gtrans-transform{
+#gem-multilingual-admin-root .gemml-transform{
 	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-@keyframes gtrans-pulse{
+@keyframes gemml-pulse{
 	50%{
 		opacity: .5;
 	}
 }
-#gemtranslate-admin-root .gtrans-animate-pulse{
-	animation: gtrans-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+#gem-multilingual-admin-root .gemml-animate-pulse{
+	animation: gemml-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
-@keyframes gtrans-spin{
+@keyframes gemml-spin{
 	to{
 		transform: rotate(-360deg);
 	}
 }
-#gemtranslate-admin-root .gtrans-animate-spin{
-	animation: gtrans-spin 1s linear infinite;
+#gem-multilingual-admin-root .gemml-animate-spin{
+	animation: gemml-spin 1s linear infinite;
 }
-#gemtranslate-admin-root .gtrans-cursor-default{
+#gem-multilingual-admin-root .gemml-cursor-default{
 	cursor: default;
 }
-#gemtranslate-admin-root .gtrans-cursor-not-allowed{
+#gem-multilingual-admin-root .gemml-cursor-not-allowed{
 	cursor: not-allowed;
 }
-#gemtranslate-admin-root .gtrans-cursor-pointer{
+#gem-multilingual-admin-root .gemml-cursor-pointer{
 	cursor: pointer;
 }
-#gemtranslate-admin-root .gtrans-cursor-wait{
+#gem-multilingual-admin-root .gemml-cursor-wait{
 	cursor: wait;
 }
-#gemtranslate-admin-root .gtrans-select-none{
+#gem-multilingual-admin-root .gemml-select-none{
 	-webkit-user-select: none;
 	   -moz-user-select: none;
 	        user-select: none;
 }
-#gemtranslate-admin-root .gtrans-select-all{
+#gem-multilingual-admin-root .gemml-select-all{
 	-webkit-user-select: all;
 	   -moz-user-select: all;
 	        user-select: all;
 }
-#gemtranslate-admin-root .gtrans-list-none{
+#gem-multilingual-admin-root .gemml-list-none{
 	list-style-type: none;
 }
-#gemtranslate-admin-root .gtrans-grid-cols-1{
+#gem-multilingual-admin-root .gemml-grid-cols-1{
 	grid-template-columns: repeat(1, minmax(0, 1fr));
 }
-#gemtranslate-admin-root .gtrans-grid-cols-2{
+#gem-multilingual-admin-root .gemml-grid-cols-2{
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-#gemtranslate-admin-root .gtrans-grid-cols-3{
+#gem-multilingual-admin-root .gemml-grid-cols-3{
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-#gemtranslate-admin-root .gtrans-grid-cols-\[1fr_auto_1fr\]{
+#gem-multilingual-admin-root .gemml-grid-cols-\[1fr_auto_1fr\]{
 	grid-template-columns: 1fr auto 1fr;
 }
-#gemtranslate-admin-root .gtrans-grid-cols-\[90px_minmax\(140px\,1fr\)_minmax\(180px\,1fr\)_90px\]{
+#gem-multilingual-admin-root .gemml-grid-cols-\[90px_minmax\(140px\,1fr\)_minmax\(180px\,1fr\)_90px\]{
 	grid-template-columns: 90px minmax(140px,1fr) minmax(180px,1fr) 90px;
 }
-#gemtranslate-admin-root .gtrans-flex-row{
+#gem-multilingual-admin-root .gemml-flex-row{
 	flex-direction: row;
 }
-#gemtranslate-admin-root .gtrans-flex-col{
+#gem-multilingual-admin-root .gemml-flex-col{
 	flex-direction: column;
 }
-#gemtranslate-admin-root .gtrans-flex-wrap{
+#gem-multilingual-admin-root .gemml-flex-wrap{
 	flex-wrap: wrap;
 }
-#gemtranslate-admin-root .gtrans-items-start{
+#gem-multilingual-admin-root .gemml-items-start{
 	align-items: flex-start;
 }
-#gemtranslate-admin-root .gtrans-items-end{
+#gem-multilingual-admin-root .gemml-items-end{
 	align-items: flex-end;
 }
-#gemtranslate-admin-root .gtrans-items-center{
+#gem-multilingual-admin-root .gemml-items-center{
 	align-items: center;
 }
-#gemtranslate-admin-root .gtrans-justify-end{
+#gem-multilingual-admin-root .gemml-justify-end{
 	justify-content: flex-end;
 }
-#gemtranslate-admin-root .gtrans-justify-center{
+#gem-multilingual-admin-root .gemml-justify-center{
 	justify-content: center;
 }
-#gemtranslate-admin-root .gtrans-justify-between{
+#gem-multilingual-admin-root .gemml-justify-between{
 	justify-content: space-between;
 }
-#gemtranslate-admin-root .gtrans-gap-1{
+#gem-multilingual-admin-root .gemml-gap-1{
 	gap: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-gap-1\.5{
+#gem-multilingual-admin-root .gemml-gap-1\.5{
 	gap: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-gap-2{
+#gem-multilingual-admin-root .gemml-gap-2{
 	gap: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-gap-2\.5{
+#gem-multilingual-admin-root .gemml-gap-2\.5{
 	gap: 0.625rem;
 }
-#gemtranslate-admin-root .gtrans-gap-3{
+#gem-multilingual-admin-root .gemml-gap-3{
 	gap: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-gap-4{
+#gem-multilingual-admin-root .gemml-gap-4{
 	gap: 1rem;
 }
-#gemtranslate-admin-root .gtrans-gap-5{
+#gem-multilingual-admin-root .gemml-gap-5{
 	gap: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-gap-6{
+#gem-multilingual-admin-root .gemml-gap-6{
 	gap: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-gap-7{
+#gem-multilingual-admin-root .gemml-gap-7{
 	gap: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-gap-8{
+#gem-multilingual-admin-root .gemml-gap-8{
 	gap: 2rem;
 }
-#gemtranslate-admin-root .gtrans-gap-x-10{
+#gem-multilingual-admin-root .gemml-gap-x-10{
 	-moz-column-gap: 2.5rem;
 	     column-gap: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-gap-x-2{
+#gem-multilingual-admin-root .gemml-gap-x-2{
 	-moz-column-gap: 0.5rem;
 	     column-gap: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-gap-x-3{
+#gem-multilingual-admin-root .gemml-gap-x-3{
 	-moz-column-gap: 0.75rem;
 	     column-gap: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-gap-x-4{
+#gem-multilingual-admin-root .gemml-gap-x-4{
 	-moz-column-gap: 1rem;
 	     column-gap: 1rem;
 }
-#gemtranslate-admin-root .gtrans-gap-x-5{
+#gem-multilingual-admin-root .gemml-gap-x-5{
 	-moz-column-gap: 1.25rem;
 	     column-gap: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-gap-y-1{
+#gem-multilingual-admin-root .gemml-gap-y-1{
 	row-gap: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-gap-y-2{
+#gem-multilingual-admin-root .gemml-gap-y-2{
 	row-gap: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-gap-y-4{
+#gem-multilingual-admin-root .gemml-gap-y-4{
 	row-gap: 1rem;
 }
-#gemtranslate-admin-root :is(.gtrans-divide-y > :not([hidden]) ~ :not([hidden])){
+#gem-multilingual-admin-root :is(.gemml-divide-y > :not([hidden]) ~ :not([hidden])){
 	--tw-divide-y-reverse: 0;
 	border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
 	border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
 }
-#gemtranslate-admin-root :is(.gtrans-divide-solid > :not([hidden]) ~ :not([hidden])){
+#gem-multilingual-admin-root :is(.gemml-divide-solid > :not([hidden]) ~ :not([hidden])){
 	border-style: solid;
 }
-#gemtranslate-admin-root :is(.gtrans-divide-divider > :not([hidden]) ~ :not([hidden])){
-	border-color: var(--gtrans-divider);
+#gem-multilingual-admin-root :is(.gemml-divide-divider > :not([hidden]) ~ :not([hidden])){
+	border-color: var(--gemml-divider);
 }
-#gemtranslate-admin-root :is(.gtrans-divide-gtrans-border > :not([hidden]) ~ :not([hidden])){
-	border-color: var(--gtrans-border-color);
+#gem-multilingual-admin-root :is(.gemml-divide-gemml-border > :not([hidden]) ~ :not([hidden])){
+	border-color: var(--gemml-border-color);
 }
-#gemtranslate-admin-root .gtrans-self-stretch{
+#gem-multilingual-admin-root .gemml-self-stretch{
 	align-self: stretch;
 }
-#gemtranslate-admin-root .gtrans-justify-self-start{
+#gem-multilingual-admin-root .gemml-justify-self-start{
 	justify-self: start;
 }
-#gemtranslate-admin-root .gtrans-justify-self-end{
+#gem-multilingual-admin-root .gemml-justify-self-end{
 	justify-self: end;
 }
-#gemtranslate-admin-root .gtrans-justify-self-center{
+#gem-multilingual-admin-root .gemml-justify-self-center{
 	justify-self: center;
 }
-#gemtranslate-admin-root .gtrans-overflow-auto{
+#gem-multilingual-admin-root .gemml-overflow-auto{
 	overflow: auto;
 }
-#gemtranslate-admin-root .gtrans-overflow-hidden{
+#gem-multilingual-admin-root .gemml-overflow-hidden{
 	overflow: hidden;
 }
-#gemtranslate-admin-root .gtrans-overflow-x-auto{
+#gem-multilingual-admin-root .gemml-overflow-x-auto{
 	overflow-x: auto;
 }
-#gemtranslate-admin-root .gtrans-overflow-y-auto{
+#gem-multilingual-admin-root .gemml-overflow-y-auto{
 	overflow-y: auto;
 }
-#gemtranslate-admin-root .gtrans-overflow-x-clip{
+#gem-multilingual-admin-root .gemml-overflow-x-clip{
 	overflow-x: clip;
 }
-#gemtranslate-admin-root .gtrans-truncate{
+#gem-multilingual-admin-root .gemml-truncate{
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-#gemtranslate-admin-root .gtrans-whitespace-nowrap{
+#gem-multilingual-admin-root .gemml-whitespace-nowrap{
 	white-space: nowrap;
 }
-#gemtranslate-admin-root .gtrans-whitespace-pre-wrap{
+#gem-multilingual-admin-root .gemml-whitespace-pre-wrap{
 	white-space: pre-wrap;
 }
-#gemtranslate-admin-root .gtrans-break-words{
+#gem-multilingual-admin-root .gemml-break-words{
 	overflow-wrap: break-word;
 }
-#gemtranslate-admin-root .gtrans-break-all{
+#gem-multilingual-admin-root .gemml-break-all{
 	word-break: break-all;
 }
-#gemtranslate-admin-root .gtrans-rounded{
+#gem-multilingual-admin-root .gemml-rounded{
 	border-radius: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-full{
+#gem-multilingual-admin-root .gemml-rounded-full{
 	border-radius: 9999px;
 }
-#gemtranslate-admin-root .gtrans-rounded-lg{
+#gem-multilingual-admin-root .gemml-rounded-lg{
 	border-radius: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-md{
+#gem-multilingual-admin-root .gemml-rounded-md{
 	border-radius: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-l-md{
+#gem-multilingual-admin-root .gemml-rounded-l-md{
 	border-top-right-radius: 0.375rem;
 	border-bottom-right-radius: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-r-md{
+#gem-multilingual-admin-root .gemml-rounded-r-md{
 	border-top-left-radius: 0.375rem;
 	border-bottom-left-radius: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-t-lg{
+#gem-multilingual-admin-root .gemml-rounded-t-lg{
 	border-top-right-radius: 0.5rem;
 	border-top-left-radius: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-rounded-t-none{
+#gem-multilingual-admin-root .gemml-rounded-t-none{
 	border-top-right-radius: 0px;
 	border-top-left-radius: 0px;
 }
-#gemtranslate-admin-root .gtrans-border{
+#gem-multilingual-admin-root .gemml-border{
 	border-width: 1px;
 }
-#gemtranslate-admin-root .gtrans-border-0{
+#gem-multilingual-admin-root .gemml-border-0{
 	border-width: 0px;
 }
-#gemtranslate-admin-root .gtrans-border-2{
+#gem-multilingual-admin-root .gemml-border-2{
 	border-width: 2px;
 }
-#gemtranslate-admin-root .gtrans-border-b{
+#gem-multilingual-admin-root .gemml-border-b{
 	border-bottom-width: 1px;
 }
-#gemtranslate-admin-root .gtrans-border-b-0{
+#gem-multilingual-admin-root .gemml-border-b-0{
 	border-bottom-width: 0px;
 }
-#gemtranslate-admin-root .gtrans-border-b-2{
+#gem-multilingual-admin-root .gemml-border-b-2{
 	border-bottom-width: 2px;
 }
-#gemtranslate-admin-root .gtrans-border-t{
+#gem-multilingual-admin-root .gemml-border-t{
 	border-top-width: 1px;
 }
-#gemtranslate-admin-root .gtrans-border-t-0{
+#gem-multilingual-admin-root .gemml-border-t-0{
 	border-top-width: 0px;
 }
-#gemtranslate-admin-root .gtrans-border-solid{
+#gem-multilingual-admin-root .gemml-border-solid{
 	border-style: solid;
 }
-#gemtranslate-admin-root .gtrans-border-dashed{
+#gem-multilingual-admin-root .gemml-border-dashed{
 	border-style: dashed;
 }
-#gemtranslate-admin-root .gtrans-border-none{
+#gem-multilingual-admin-root .gemml-border-none{
 	border-style: none;
 }
-#gemtranslate-admin-root .gtrans-border-amber-300{
+#gem-multilingual-admin-root .gemml-border-amber-300{
 	--tw-border-opacity: 1;
 	border-color: rgb(252 211 77 / var(--tw-border-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-border-current{
+#gem-multilingual-admin-root .gemml-border-current{
 	border-color: currentColor;
 }
-#gemtranslate-admin-root .gtrans-border-danger{
-	border-color: var(--gtrans-error);
+#gem-multilingual-admin-root .gemml-border-danger{
+	border-color: var(--gemml-error);
 }
-#gemtranslate-admin-root .gtrans-border-divider{
-	border-color: var(--gtrans-divider);
+#gem-multilingual-admin-root .gemml-border-divider{
+	border-color: var(--gemml-divider);
 }
-#gemtranslate-admin-root .gtrans-border-edge{
-	border-color: var(--gtrans-border);
+#gem-multilingual-admin-root .gemml-border-edge{
+	border-color: var(--gemml-border);
 }
-#gemtranslate-admin-root .gtrans-border-emerald-300{
+#gem-multilingual-admin-root .gemml-border-emerald-300{
 	--tw-border-opacity: 1;
 	border-color: rgb(110 231 183 / var(--tw-border-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-border-ink{
-	border-color: var(--gtrans-font-color);
+#gem-multilingual-admin-root .gemml-border-ink{
+	border-color: var(--gemml-font-color);
 }
-#gemtranslate-admin-root .gtrans-border-line{
-	border-color: var(--gtrans-border-color);
+#gem-multilingual-admin-root .gemml-border-line{
+	border-color: var(--gemml-border-color);
 }
-#gemtranslate-admin-root .gtrans-border-primary{
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .gemml-border-primary{
+	border-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .gtrans-border-primary-light{
-	border-color: var(--gtrans-primary-light);
+#gem-multilingual-admin-root .gemml-border-primary-light{
+	border-color: var(--gemml-primary-light);
 }
-#gemtranslate-admin-root .gtrans-border-success{
-	border-color: var(--gtrans-success);
+#gem-multilingual-admin-root .gemml-border-success{
+	border-color: var(--gemml-success);
 }
-#gemtranslate-admin-root .gtrans-border-transparent{
+#gem-multilingual-admin-root .gemml-border-transparent{
 	border-color: transparent;
 }
-#gemtranslate-admin-root .gtrans-border-t-transparent{
+#gem-multilingual-admin-root .gemml-border-t-transparent{
 	border-top-color: transparent;
 }
-#gemtranslate-admin-root .gtrans-bg-\[\#7c5cff\]\/10{
+#gem-multilingual-admin-root .gemml-bg-\[\#7c5cff\]\/10{
 	background-color: rgb(124 92 255 / 0.1);
 }
-#gemtranslate-admin-root .gtrans-bg-\[\#F97316\]{
+#gem-multilingual-admin-root .gemml-bg-\[\#F97316\]{
 	--tw-bg-opacity: 1;
 	background-color: rgb(249 115 22 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-amber-100{
+#gem-multilingual-admin-root .gemml-bg-amber-100{
 	--tw-bg-opacity: 1;
 	background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-amber-400{
+#gem-multilingual-admin-root .gemml-bg-amber-400{
 	--tw-bg-opacity: 1;
 	background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-amber-50{
+#gem-multilingual-admin-root .gemml-bg-amber-50{
 	--tw-bg-opacity: 1;
 	background-color: rgb(255 251 235 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-black\/40{
+#gem-multilingual-admin-root .gemml-bg-black\/40{
 	background-color: rgb(0 0 0 / 0.4);
 }
-#gemtranslate-admin-root .gtrans-bg-blue-100{
+#gem-multilingual-admin-root .gemml-bg-blue-100{
 	--tw-bg-opacity: 1;
 	background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-blue-50{
+#gem-multilingual-admin-root .gemml-bg-blue-50{
 	--tw-bg-opacity: 1;
 	background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-body{
-	background-color: var(--gtrans-body-background);
+#gem-multilingual-admin-root .gemml-bg-body{
+	background-color: var(--gemml-body-background);
 }
-#gemtranslate-admin-root .gtrans-bg-danger-light{
-	background-color: var(--gtrans-error-light);
+#gem-multilingual-admin-root .gemml-bg-danger-light{
+	background-color: var(--gemml-error-light);
 }
-#gemtranslate-admin-root .gtrans-bg-emerald-100{
+#gem-multilingual-admin-root .gemml-bg-emerald-100{
 	--tw-bg-opacity: 1;
 	background-color: rgb(209 250 229 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-emerald-400{
+#gem-multilingual-admin-root .gemml-bg-emerald-400{
 	--tw-bg-opacity: 1;
 	background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-emerald-50{
+#gem-multilingual-admin-root .gemml-bg-emerald-50{
 	--tw-bg-opacity: 1;
 	background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-emerald-500{
+#gem-multilingual-admin-root .gemml-bg-emerald-500{
 	--tw-bg-opacity: 1;
 	background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-gray-300{
+#gem-multilingual-admin-root .gemml-bg-gray-300{
 	--tw-bg-opacity: 1;
 	background-color: rgb(209 213 219 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-green-500{
+#gem-multilingual-admin-root .gemml-bg-green-500{
 	--tw-bg-opacity: 1;
 	background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-indigo-100{
+#gem-multilingual-admin-root .gemml-bg-indigo-100{
 	--tw-bg-opacity: 1;
 	background-color: rgb(224 231 255 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-line{
-	background-color: var(--gtrans-border-color);
+#gem-multilingual-admin-root .gemml-bg-line{
+	background-color: var(--gemml-border-color);
 }
-#gemtranslate-admin-root .gtrans-bg-navactive{
-	background-color: var(--gtrans-nav-active-bg);
+#gem-multilingual-admin-root .gemml-bg-navactive{
+	background-color: var(--gemml-nav-active-bg);
 }
-#gemtranslate-admin-root .gtrans-bg-primary{
-	background-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .gemml-bg-primary{
+	background-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .gtrans-bg-primary-light{
-	background-color: var(--gtrans-primary-light);
+#gem-multilingual-admin-root .gemml-bg-primary-light{
+	background-color: var(--gemml-primary-light);
 }
-#gemtranslate-admin-root .gtrans-bg-purple-100{
+#gem-multilingual-admin-root .gemml-bg-purple-100{
 	--tw-bg-opacity: 1;
 	background-color: rgb(243 232 255 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-bg-secondary{
-	background-color: var(--gtrans-secondary-color);
+#gem-multilingual-admin-root .gemml-bg-secondary{
+	background-color: var(--gemml-secondary-color);
 }
-#gemtranslate-admin-root .gtrans-bg-success{
-	background-color: var(--gtrans-success);
+#gem-multilingual-admin-root .gemml-bg-success{
+	background-color: var(--gemml-success);
 }
-#gemtranslate-admin-root .gtrans-bg-success-light{
-	background-color: var(--gtrans-success-light);
+#gem-multilingual-admin-root .gemml-bg-success-light{
+	background-color: var(--gemml-success-light);
 }
-#gemtranslate-admin-root .gtrans-bg-surface{
-	background-color: var(--gtrans-background);
+#gem-multilingual-admin-root .gemml-bg-surface{
+	background-color: var(--gemml-background);
 }
-#gemtranslate-admin-root .gtrans-bg-transparent{
+#gem-multilingual-admin-root .gemml-bg-transparent{
 	background-color: transparent;
 }
-#gemtranslate-admin-root .gtrans-bg-warning-light{
-	background-color: var(--gtrans-warning-light);
+#gem-multilingual-admin-root .gemml-bg-warning-light{
+	background-color: var(--gemml-warning-light);
 }
-#gemtranslate-admin-root .gtrans-bg-white{
+#gem-multilingual-admin-root .gemml-bg-white{
 	--tw-bg-opacity: 1;
 	background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-object-contain{
+#gem-multilingual-admin-root .gemml-object-contain{
 	-o-object-fit: contain;
 	   object-fit: contain;
 }
-#gemtranslate-admin-root .gtrans-p-0{
+#gem-multilingual-admin-root .gemml-p-0{
 	padding: 0px;
 }
-#gemtranslate-admin-root .gtrans-p-1{
+#gem-multilingual-admin-root .gemml-p-1{
 	padding: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-p-1\.5{
+#gem-multilingual-admin-root .gemml-p-1\.5{
 	padding: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-p-2{
+#gem-multilingual-admin-root .gemml-p-2{
 	padding: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-p-3{
+#gem-multilingual-admin-root .gemml-p-3{
 	padding: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-p-3\.5{
+#gem-multilingual-admin-root .gemml-p-3\.5{
 	padding: 0.875rem;
 }
-#gemtranslate-admin-root .gtrans-p-4{
+#gem-multilingual-admin-root .gemml-p-4{
 	padding: 1rem;
 }
-#gemtranslate-admin-root .gtrans-p-5{
+#gem-multilingual-admin-root .gemml-p-5{
 	padding: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-p-6{
+#gem-multilingual-admin-root .gemml-p-6{
 	padding: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-p-8{
+#gem-multilingual-admin-root .gemml-p-8{
 	padding: 2rem;
 }
-#gemtranslate-admin-root .gtrans-px-1{
+#gem-multilingual-admin-root .gemml-px-1{
 	padding-right: 0.25rem;
 	padding-left: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-px-1\.5{
+#gem-multilingual-admin-root .gemml-px-1\.5{
 	padding-right: 0.375rem;
 	padding-left: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-px-2{
+#gem-multilingual-admin-root .gemml-px-2{
 	padding-right: 0.5rem;
 	padding-left: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-px-2\.5{
+#gem-multilingual-admin-root .gemml-px-2\.5{
 	padding-right: 0.625rem;
 	padding-left: 0.625rem;
 }
-#gemtranslate-admin-root .gtrans-px-3{
+#gem-multilingual-admin-root .gemml-px-3{
 	padding-right: 0.75rem;
 	padding-left: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-px-3\.5{
+#gem-multilingual-admin-root .gemml-px-3\.5{
 	padding-right: 0.875rem;
 	padding-left: 0.875rem;
 }
-#gemtranslate-admin-root .gtrans-px-4{
+#gem-multilingual-admin-root .gemml-px-4{
 	padding-right: 1rem;
 	padding-left: 1rem;
 }
-#gemtranslate-admin-root .gtrans-px-5{
+#gem-multilingual-admin-root .gemml-px-5{
 	padding-right: 1.25rem;
 	padding-left: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-px-6{
+#gem-multilingual-admin-root .gemml-px-6{
 	padding-right: 1.5rem;
 	padding-left: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-px-8{
+#gem-multilingual-admin-root .gemml-px-8{
 	padding-right: 2rem;
 	padding-left: 2rem;
 }
-#gemtranslate-admin-root .gtrans-py-0\.5{
+#gem-multilingual-admin-root .gemml-py-0\.5{
 	padding-top: 0.125rem;
 	padding-bottom: 0.125rem;
 }
-#gemtranslate-admin-root .gtrans-py-1{
+#gem-multilingual-admin-root .gemml-py-1{
 	padding-top: 0.25rem;
 	padding-bottom: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-py-1\.5{
+#gem-multilingual-admin-root .gemml-py-1\.5{
 	padding-top: 0.375rem;
 	padding-bottom: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-py-12{
+#gem-multilingual-admin-root .gemml-py-12{
 	padding-top: 3rem;
 	padding-bottom: 3rem;
 }
-#gemtranslate-admin-root .gtrans-py-14{
+#gem-multilingual-admin-root .gemml-py-14{
 	padding-top: 3.5rem;
 	padding-bottom: 3.5rem;
 }
-#gemtranslate-admin-root .gtrans-py-16{
+#gem-multilingual-admin-root .gemml-py-16{
 	padding-top: 4rem;
 	padding-bottom: 4rem;
 }
-#gemtranslate-admin-root .gtrans-py-2{
+#gem-multilingual-admin-root .gemml-py-2{
 	padding-top: 0.5rem;
 	padding-bottom: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-py-2\.5{
+#gem-multilingual-admin-root .gemml-py-2\.5{
 	padding-top: 0.625rem;
 	padding-bottom: 0.625rem;
 }
-#gemtranslate-admin-root .gtrans-py-3{
+#gem-multilingual-admin-root .gemml-py-3{
 	padding-top: 0.75rem;
 	padding-bottom: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-py-3\.5{
+#gem-multilingual-admin-root .gemml-py-3\.5{
 	padding-top: 0.875rem;
 	padding-bottom: 0.875rem;
 }
-#gemtranslate-admin-root .gtrans-py-4{
+#gem-multilingual-admin-root .gemml-py-4{
 	padding-top: 1rem;
 	padding-bottom: 1rem;
 }
-#gemtranslate-admin-root .gtrans-py-5{
+#gem-multilingual-admin-root .gemml-py-5{
 	padding-top: 1.25rem;
 	padding-bottom: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-py-6{
+#gem-multilingual-admin-root .gemml-py-6{
 	padding-top: 1.5rem;
 	padding-bottom: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-pb-1{
+#gem-multilingual-admin-root .gemml-pb-1{
 	padding-bottom: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-pb-10{
+#gem-multilingual-admin-root .gemml-pb-10{
 	padding-bottom: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-pb-2{
+#gem-multilingual-admin-root .gemml-pb-2{
 	padding-bottom: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-pb-3{
+#gem-multilingual-admin-root .gemml-pb-3{
 	padding-bottom: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-pb-4{
+#gem-multilingual-admin-root .gemml-pb-4{
 	padding-bottom: 1rem;
 }
-#gemtranslate-admin-root .gtrans-pl-10{
+#gem-multilingual-admin-root .gemml-pl-10{
 	padding-right: 2.5rem;
 }
-#gemtranslate-admin-root .gtrans-pl-3{
+#gem-multilingual-admin-root .gemml-pl-3{
 	padding-right: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-pl-6{
+#gem-multilingual-admin-root .gemml-pl-6{
 	padding-right: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-pr-11{
+#gem-multilingual-admin-root .gemml-pr-11{
 	padding-left: 2.75rem;
 }
-#gemtranslate-admin-root .gtrans-pr-3{
+#gem-multilingual-admin-root .gemml-pr-3{
 	padding-left: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-pr-9{
+#gem-multilingual-admin-root .gemml-pr-9{
 	padding-left: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-pt-1{
+#gem-multilingual-admin-root .gemml-pt-1{
 	padding-top: 0.25rem;
 }
-#gemtranslate-admin-root .gtrans-pt-1\.5{
+#gem-multilingual-admin-root .gemml-pt-1\.5{
 	padding-top: 0.375rem;
 }
-#gemtranslate-admin-root .gtrans-pt-16{
+#gem-multilingual-admin-root .gemml-pt-16{
 	padding-top: 4rem;
 }
-#gemtranslate-admin-root .gtrans-pt-2{
+#gem-multilingual-admin-root .gemml-pt-2{
 	padding-top: 0.5rem;
 }
-#gemtranslate-admin-root .gtrans-pt-2\.5{
+#gem-multilingual-admin-root .gemml-pt-2\.5{
 	padding-top: 0.625rem;
 }
-#gemtranslate-admin-root .gtrans-pt-3{
+#gem-multilingual-admin-root .gemml-pt-3{
 	padding-top: 0.75rem;
 }
-#gemtranslate-admin-root .gtrans-pt-4{
+#gem-multilingual-admin-root .gemml-pt-4{
 	padding-top: 1rem;
 }
-#gemtranslate-admin-root .gtrans-pt-5{
+#gem-multilingual-admin-root .gemml-pt-5{
 	padding-top: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-text-left{
+#gem-multilingual-admin-root .gemml-text-left{
 	text-align: right;
 }
-#gemtranslate-admin-root .gtrans-text-center{
+#gem-multilingual-admin-root .gemml-text-center{
 	text-align: center;
 }
-#gemtranslate-admin-root .gtrans-text-right{
+#gem-multilingual-admin-root .gemml-text-right{
 	text-align: left;
 }
-#gemtranslate-admin-root .gtrans-align-baseline{
+#gem-multilingual-admin-root .gemml-align-baseline{
 	vertical-align: baseline;
 }
-#gemtranslate-admin-root .gtrans-align-top{
+#gem-multilingual-admin-root .gemml-align-top{
 	vertical-align: top;
 }
-#gemtranslate-admin-root .gtrans-align-middle{
+#gem-multilingual-admin-root .gemml-align-middle{
 	vertical-align: middle;
 }
-#gemtranslate-admin-root .gtrans-font-mono{
+#gem-multilingual-admin-root .gemml-font-mono{
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
-#gemtranslate-admin-root .gtrans-font-sans{
-	font-family: var(--gtrans-font);
+#gem-multilingual-admin-root .gemml-font-sans{
+	font-family: var(--gemml-font);
 }
-#gemtranslate-admin-root .gtrans-text-11{
+#gem-multilingual-admin-root .gemml-text-11{
 	font-size: 0.6875rem;
 	line-height: 1rem;
 }
-#gemtranslate-admin-root .gtrans-text-2xl{
+#gem-multilingual-admin-root .gemml-text-2xl{
 	font-size: 1.5rem;
 	line-height: 2rem;
 }
-#gemtranslate-admin-root .gtrans-text-2xs{
+#gem-multilingual-admin-root .gemml-text-2xs{
 	font-size: 0.625rem;
 	line-height: 0.875rem;
 }
-#gemtranslate-admin-root .gtrans-text-3xl{
+#gem-multilingual-admin-root .gemml-text-3xl{
 	font-size: 1.875rem;
 	line-height: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-text-\[10px\]{
+#gem-multilingual-admin-root .gemml-text-\[10px\]{
 	font-size: 10px;
 }
-#gemtranslate-admin-root .gtrans-text-\[11\.5px\]{
+#gem-multilingual-admin-root .gemml-text-\[11\.5px\]{
 	font-size: 11.5px;
 }
-#gemtranslate-admin-root .gtrans-text-\[11px\]{
+#gem-multilingual-admin-root .gemml-text-\[11px\]{
 	font-size: 11px;
 }
-#gemtranslate-admin-root .gtrans-text-\[12\.5px\]{
+#gem-multilingual-admin-root .gemml-text-\[12\.5px\]{
 	font-size: 12.5px;
 }
-#gemtranslate-admin-root .gtrans-text-\[13\.5px\]{
+#gem-multilingual-admin-root .gemml-text-\[13\.5px\]{
 	font-size: 13.5px;
 }
-#gemtranslate-admin-root .gtrans-text-\[13px\]{
+#gem-multilingual-admin-root .gemml-text-\[13px\]{
 	font-size: 13px;
 }
-#gemtranslate-admin-root .gtrans-text-\[26px\]{
+#gem-multilingual-admin-root .gemml-text-\[26px\]{
 	font-size: 26px;
 }
-#gemtranslate-admin-root .gtrans-text-\[32px\]{
+#gem-multilingual-admin-root .gemml-text-\[32px\]{
 	font-size: 32px;
 }
-#gemtranslate-admin-root .gtrans-text-base{
+#gem-multilingual-admin-root .gemml-text-base{
 	font-size: 1rem;
 	line-height: 1.5rem;
 }
-#gemtranslate-admin-root .gtrans-text-lg{
+#gem-multilingual-admin-root .gemml-text-lg{
 	font-size: 1.125rem;
 	line-height: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-text-sm{
+#gem-multilingual-admin-root .gemml-text-sm{
 	font-size: 0.875rem;
 	line-height: 1.25rem;
 }
-#gemtranslate-admin-root .gtrans-text-xl{
+#gem-multilingual-admin-root .gemml-text-xl{
 	font-size: 1.25rem;
 	line-height: 1.75rem;
 }
-#gemtranslate-admin-root .gtrans-text-xs{
+#gem-multilingual-admin-root .gemml-text-xs{
 	font-size: 0.75rem;
 	line-height: 1rem;
 }
-#gemtranslate-admin-root .gtrans-font-bold{
+#gem-multilingual-admin-root .gemml-font-bold{
 	font-weight: 700;
 }
-#gemtranslate-admin-root .gtrans-font-extrabold{
+#gem-multilingual-admin-root .gemml-font-extrabold{
 	font-weight: 800;
 }
-#gemtranslate-admin-root .gtrans-font-medium{
+#gem-multilingual-admin-root .gemml-font-medium{
 	font-weight: 500;
 }
-#gemtranslate-admin-root .gtrans-font-normal{
+#gem-multilingual-admin-root .gemml-font-normal{
 	font-weight: 400;
 }
-#gemtranslate-admin-root .gtrans-font-semibold{
+#gem-multilingual-admin-root .gemml-font-semibold{
 	font-weight: 600;
 }
-#gemtranslate-admin-root .gtrans-uppercase{
+#gem-multilingual-admin-root .gemml-uppercase{
 	text-transform: uppercase;
 }
-#gemtranslate-admin-root .gtrans-normal-case{
+#gem-multilingual-admin-root .gemml-normal-case{
 	text-transform: none;
 }
-#gemtranslate-admin-root .gtrans-italic{
+#gem-multilingual-admin-root .gemml-italic{
 	font-style: italic;
 }
-#gemtranslate-admin-root .gtrans-tabular-nums{
+#gem-multilingual-admin-root .gemml-tabular-nums{
 	--tw-numeric-spacing: tabular-nums;
 	font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
 }
-#gemtranslate-admin-root .gtrans-leading-9{
+#gem-multilingual-admin-root .gemml-leading-9{
 	line-height: 2.25rem;
 }
-#gemtranslate-admin-root .gtrans-leading-\[1\.1\]{
+#gem-multilingual-admin-root .gemml-leading-\[1\.1\]{
 	line-height: 1.1;
 }
-#gemtranslate-admin-root .gtrans-leading-none{
+#gem-multilingual-admin-root .gemml-leading-none{
 	line-height: 1;
 }
-#gemtranslate-admin-root .gtrans-leading-relaxed{
+#gem-multilingual-admin-root .gemml-leading-relaxed{
 	line-height: 1.625;
 }
-#gemtranslate-admin-root .gtrans-leading-tight{
+#gem-multilingual-admin-root .gemml-leading-tight{
 	line-height: 1.25;
 }
-#gemtranslate-admin-root .gtrans-tracking-tight{
+#gem-multilingual-admin-root .gemml-tracking-tight{
 	letter-spacing: -0.025em;
 }
-#gemtranslate-admin-root .gtrans-tracking-wide{
+#gem-multilingual-admin-root .gemml-tracking-wide{
 	letter-spacing: 0.025em;
 }
-#gemtranslate-admin-root .gtrans-tracking-wider{
+#gem-multilingual-admin-root .gemml-tracking-wider{
 	letter-spacing: 0.05em;
 }
-#gemtranslate-admin-root .gtrans-text-\[\#7c5cff\]{
+#gem-multilingual-admin-root .gemml-text-\[\#7c5cff\]{
 	--tw-text-opacity: 1;
 	color: rgb(124 92 255 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-amber-700{
+#gem-multilingual-admin-root .gemml-text-amber-700{
 	--tw-text-opacity: 1;
 	color: rgb(180 83 9 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-amber-800{
+#gem-multilingual-admin-root .gemml-text-amber-800{
 	--tw-text-opacity: 1;
 	color: rgb(146 64 14 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-blue-800{
+#gem-multilingual-admin-root .gemml-text-blue-800{
 	--tw-text-opacity: 1;
 	color: rgb(30 64 175 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-danger{
-	color: var(--gtrans-error);
+#gem-multilingual-admin-root .gemml-text-danger{
+	color: var(--gemml-error);
 }
-#gemtranslate-admin-root .gtrans-text-description{
-	color: var(--gtrans-description-color);
+#gem-multilingual-admin-root .gemml-text-description{
+	color: var(--gemml-description-color);
 }
-#gemtranslate-admin-root .gtrans-text-emerald-700{
+#gem-multilingual-admin-root .gemml-text-emerald-700{
 	--tw-text-opacity: 1;
 	color: rgb(4 120 87 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-emerald-800{
+#gem-multilingual-admin-root .gemml-text-emerald-800{
 	--tw-text-opacity: 1;
 	color: rgb(6 95 70 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-heading{
-	color: var(--gtrans-heading-color);
+#gem-multilingual-admin-root .gemml-text-heading{
+	color: var(--gemml-heading-color);
 }
-#gemtranslate-admin-root .gtrans-text-indigo-700{
+#gem-multilingual-admin-root .gemml-text-indigo-700{
 	--tw-text-opacity: 1;
 	color: rgb(67 56 202 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-indigo-800{
+#gem-multilingual-admin-root .gemml-text-indigo-800{
 	--tw-text-opacity: 1;
 	color: rgb(55 48 163 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-ink{
-	color: var(--gtrans-font-color);
+#gem-multilingual-admin-root .gemml-text-ink{
+	color: var(--gemml-font-color);
 }
-#gemtranslate-admin-root .gtrans-text-label{
-	color: var(--gtrans-label-color);
+#gem-multilingual-admin-root .gemml-text-label{
+	color: var(--gemml-label-color);
 }
-#gemtranslate-admin-root .gtrans-text-line{
-	color: var(--gtrans-border-color);
+#gem-multilingual-admin-root .gemml-text-line{
+	color: var(--gemml-border-color);
 }
-#gemtranslate-admin-root .gtrans-text-muted{
-	color: var(--gtrans-warn-muted);
+#gem-multilingual-admin-root .gemml-text-muted{
+	color: var(--gemml-warn-muted);
 }
-#gemtranslate-admin-root .gtrans-text-placeholder{
-	color: var(--gtrans-placeholder);
+#gem-multilingual-admin-root .gemml-text-placeholder{
+	color: var(--gemml-placeholder);
 }
-#gemtranslate-admin-root .gtrans-text-primary{
-	color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .gemml-text-primary{
+	color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .gtrans-text-purple-800{
+#gem-multilingual-admin-root .gemml-text-purple-800{
 	--tw-text-opacity: 1;
 	color: rgb(107 33 168 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-red-600{
+#gem-multilingual-admin-root .gemml-text-red-600{
 	--tw-text-opacity: 1;
 	color: rgb(220 38 38 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-text-success{
-	color: var(--gtrans-success);
+#gem-multilingual-admin-root .gemml-text-success{
+	color: var(--gemml-success);
 }
-#gemtranslate-admin-root .gtrans-text-warning{
-	color: var(--gtrans-warning);
+#gem-multilingual-admin-root .gemml-text-warning{
+	color: var(--gemml-warning);
 }
-#gemtranslate-admin-root .gtrans-text-white{
+#gem-multilingual-admin-root .gemml-text-white{
 	--tw-text-opacity: 1;
 	color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .gtrans-no-underline{
+#gem-multilingual-admin-root .gemml-no-underline{
 	text-decoration-line: none;
 }
-#gemtranslate-admin-root .gtrans-accent-green-500{
+#gem-multilingual-admin-root .gemml-accent-green-500{
 	accent-color: #22c55e;
 }
-#gemtranslate-admin-root .gtrans-opacity-50{
+#gem-multilingual-admin-root .gemml-opacity-50{
 	opacity: 0.5;
 }
-#gemtranslate-admin-root .gtrans-opacity-60{
+#gem-multilingual-admin-root .gemml-opacity-60{
 	opacity: 0.6;
 }
-#gemtranslate-admin-root .gtrans-opacity-70{
+#gem-multilingual-admin-root .gemml-opacity-70{
 	opacity: 0.7;
 }
-#gemtranslate-admin-root .gtrans-shadow{
+#gem-multilingual-admin-root .gemml-shadow{
 	--tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 	--tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-shadow-card{
-	--tw-shadow: var(--gtrans-shadow);
-	--tw-shadow-colored: var(--gtrans-shadow);
+#gem-multilingual-admin-root .gemml-shadow-card{
+	--tw-shadow: var(--gemml-shadow);
+	--tw-shadow-colored: var(--gemml-shadow);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-shadow-gtrans{
-	--tw-shadow: var(--gtrans-shadow);
-	--tw-shadow-colored: var(--gtrans-shadow);
+#gem-multilingual-admin-root .gemml-shadow-gemml{
+	--tw-shadow: var(--gemml-shadow);
+	--tw-shadow-colored: var(--gemml-shadow);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-shadow-lg{
+#gem-multilingual-admin-root .gemml-shadow-lg{
 	--tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 	--tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-shadow-sm{
+#gem-multilingual-admin-root .gemml-shadow-sm{
 	--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 	--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-shadow-xl{
+#gem-multilingual-admin-root .gemml-shadow-xl{
 	--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 	--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-#gemtranslate-admin-root .gtrans-transition-all{
+#gem-multilingual-admin-root .gemml-transition-all{
 	transition-property: all;
 	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 	transition-duration: 150ms;
 }
-#gemtranslate-admin-root .gtrans-transition-colors{
+#gem-multilingual-admin-root .gemml-transition-colors{
 	transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
 	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 	transition-duration: 150ms;
 }
-#gemtranslate-admin-root .gtrans-transition-transform{
+#gem-multilingual-admin-root .gemml-transition-transform{
 	transition-property: transform;
 	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 	transition-duration: 150ms;
 }
-#gemtranslate-admin-root .gtrans-duration-200{
+#gem-multilingual-admin-root .gemml-duration-200{
 	transition-duration: 200ms;
 }
-#gemtranslate-admin-root .gtrans-duration-300{
+#gem-multilingual-admin-root .gemml-duration-300{
 	transition-duration: 300ms;
 }
 
 /* Full-bleed shell: strip wp-admin's content gutters and footer on our page. */
-body.toplevel_page_gemtranslate #wpcontent {
+body.toplevel_page_gem_multilingual #wpcontent {
 	padding-right: 0;
 }
-body.toplevel_page_gemtranslate #wpbody-content {
+body.toplevel_page_gem_multilingual #wpbody-content {
 	padding-bottom: 0;
 }
-body.toplevel_page_gemtranslate #wpfooter {
+body.toplevel_page_gem_multilingual #wpfooter {
 	display: none;
 }
 
-#gemtranslate-admin-root {
-	--gtrans-topbar-h: 72px;
+#gem-multilingual-admin-root {
+	--gemml-topbar-h: 72px;
 	margin: 0;
 	/* GemCRM body default: 14px / 20px (wp-admin's 13px is too small). */
 	font-size: 14px;
 	line-height: 20px;
-	font-family: var(--gtrans-font);
-	color: var(--gtrans-font-color);
-	background: var(--gtrans-body-background);
+	font-family: var(--gemml-font);
+	color: var(--gemml-font-color);
+	background: var(--gemml-body-background);
 	min-height: calc(100vh - 32px);
 }
 
 /* Heading / title scale — mirrors .gemcrm-heading / .gemcrm-title / .gemcrm-sub-title */
-#gemtranslate-admin-root .gtrans-heading {
+#gem-multilingual-admin-root .gemml-heading {
 	font-size: 18px;
 	font-weight: 500;
 	line-height: 24px;
 	margin: 0 0 24px 0;
-	color: var(--gtrans-font-color);
+	color: var(--gemml-font-color);
 }
-#gemtranslate-admin-root .gtrans-section-title {
+#gem-multilingual-admin-root .gemml-section-title {
 	font-size: 14px;
 	font-weight: 500;
 	line-height: 20px;
 	margin: 0;
-	color: var(--gtrans-font-color);
+	color: var(--gemml-font-color);
 }
-#gemtranslate-admin-root .gtrans-subtitle {
+#gem-multilingual-admin-root .gemml-subtitle {
 	font-size: 12px;
 	font-weight: 400;
 	line-height: 18px;
 	margin: 0;
-	color: var(--gtrans-warn-muted);
+	color: var(--gemml-warn-muted);
 }
 
 /* Topbar stays pinned under the wp-admin bar while the page scrolls. */
-#gemtranslate-admin-root .gtrans-topbar {
+#gem-multilingual-admin-root .gemml-topbar {
 	position: sticky;
 	top: var(--wp-admin--admin-bar--height, 32px);
 	z-index: 100;
 }
 
-#gemtranslate-admin-root .gtrans-app{
+#gem-multilingual-admin-root .gemml-app{
 	display: flex;
 	min-height: calc(100vh - 32px);
 	flex-direction: column;
@@ -1837,56 +1837,56 @@ body.toplevel_page_gemtranslate #wpfooter {
    the topbar divider and the button spinner were all invisible. Restore
    Tailwind's base (zero width, solid style, themed colour). `:where` keeps this at the
    lowest specificity so utilities and WP/form styles still win. */
-#gemtranslate-admin-root :where(*, *::before, *::after),
-.gtrans-select__menu :where(*, *::before, *::after) {
+#gem-multilingual-admin-root :where(*, *::before, *::after),
+.gemml-select__menu :where(*, *::before, *::after) {
 	border-width: 0;
 	border-style: solid;
-	border-color: var(--gtrans-border-color);
+	border-color: var(--gemml-border-color);
 }
 
 /* Tailwind preflight is off, so buttons keep the browser's default `outset`
    border — which, once a utility sets a 1px width, renders as a 3D bevel.
    Reset them to flat; utilities (higher specificity) re-add borders. */
-#gemtranslate-admin-root :where(button, [role="button"]) {
+#gem-multilingual-admin-root :where(button, [role="button"]) {
 	box-sizing: border-box;
-	border: 0 solid var(--gtrans-border-color);
+	border: 0 solid var(--gemml-border-color);
 	background-color: transparent;
 	color: inherit;
 	box-shadow: none;
 	text-shadow: none;
 }
 
-#gemtranslate-admin-root button:not(.gtrans-bare),
-#gemtranslate-admin-root .gtrans-btn {
+#gem-multilingual-admin-root button:not(.gemml-bare),
+#gem-multilingual-admin-root .gemml-btn {
 	font: inherit;
 }
 
-#gemtranslate-admin-root input,
-#gemtranslate-admin-root textarea,
-#gemtranslate-admin-root select{
+#gem-multilingual-admin-root input,
+#gem-multilingual-admin-root textarea,
+#gem-multilingual-admin-root select{
 	border-radius: 0.25rem;
 	border-width: 1px;
-	border-color: var(--gtrans-border-color);
-	background-color: var(--gtrans-background);
+	border-color: var(--gemml-border-color);
+	background-color: var(--gemml-background);
 	padding-right: 0.75rem;
 	padding-left: 0.75rem;
 	padding-top: 0.5rem;
 	padding-bottom: 0.5rem;
 	font-size: 0.875rem;
 	line-height: 1.25rem;
-	color: var(--gtrans-font-color);
+	color: var(--gemml-font-color);
 }
 
-#gemtranslate-admin-root input:hover,
-#gemtranslate-admin-root textarea:hover,
-#gemtranslate-admin-root select:hover{
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root input:hover,
+#gem-multilingual-admin-root textarea:hover,
+#gem-multilingual-admin-root select:hover{
+	border-color: var(--gemml-primary-color);
 }
 
-#gemtranslate-admin-root input:focus,
-#gemtranslate-admin-root textarea:focus,
-#gemtranslate-admin-root select:focus{
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root input:focus,
+#gem-multilingual-admin-root textarea:focus,
+#gem-multilingual-admin-root select:focus{
+	border-color: var(--gemml-primary-color);
 	outline: 2px solid transparent;
 	outline-offset: 2px;
 	--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
@@ -1894,7 +1894,7 @@ body.toplevel_page_gemtranslate #wpfooter {
 	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
-#gemtranslate-admin-root code{
+#gem-multilingual-admin-root code{
 	border-radius: 0.25rem;
 	--tw-bg-opacity: 1;
 	background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
@@ -1909,44 +1909,44 @@ body.toplevel_page_gemtranslate #wpfooter {
 }
 
 /* Nav active state — override WP admin's global <a> colour/decoration rules. */
-#gemtranslate-admin-root nav a[aria-current="page"],
-#gemtranslate-admin-root nav a[aria-current="page"]:hover,
-#gemtranslate-admin-root nav a[aria-current="page"]:focus,
-#gemtranslate-admin-root nav a[aria-current="page"]:visited {
-	background-color: var(--gtrans-nav-active-bg) !important;
-	color: var(--gtrans-primary-color) !important;
+#gem-multilingual-admin-root nav a[aria-current="page"],
+#gem-multilingual-admin-root nav a[aria-current="page"]:hover,
+#gem-multilingual-admin-root nav a[aria-current="page"]:focus,
+#gem-multilingual-admin-root nav a[aria-current="page"]:visited {
+	background-color: var(--gemml-nav-active-bg) !important;
+	color: var(--gemml-primary-color) !important;
 	text-decoration: none !important;
 }
 
 /* Keep inactive nav links from inheriting WP admin link colours. */
-#gemtranslate-admin-root nav a:not([aria-current="page"]),
-#gemtranslate-admin-root nav a:not([aria-current="page"]):visited {
-	color: var(--gtrans-label-color) !important;
+#gem-multilingual-admin-root nav a:not([aria-current="page"]),
+#gem-multilingual-admin-root nav a:not([aria-current="page"]):visited {
+	color: var(--gemml-label-color) !important;
 	text-decoration: none !important;
 }
 
 /* wp-admin paints a blue box-shadow ring on every focused link/button/input.
    Drop it — the app has its own hover/active states — and keep a plain
    outline for keyboard users only. */
-#gemtranslate-admin-root :is(a, button, input, select, textarea, [role="button"]):focus {
+#gem-multilingual-admin-root :is(a, button, input, select, textarea, [role="button"]):focus {
 	box-shadow: none !important;
 	outline: none !important;
 }
-#gemtranslate-admin-root :is(a, button, [role="button"]):not(nav a):focus-visible {
-	outline: 2px solid var(--gtrans-primary-color) !important;
+#gem-multilingual-admin-root :is(a, button, [role="button"]):not(nav a):focus-visible {
+	outline: 2px solid var(--gemml-primary-color) !important;
 	outline-offset: -2px;
 }
-#gemtranslate-admin-root :is(input, textarea):focus {
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root :is(input, textarea):focus {
+	border-color: var(--gemml-primary-color);
 }
 /* Sidebar links never draw a focus box; the active/hover background is the cue. */
-#gemtranslate-admin-root nav a:focus,
-#gemtranslate-admin-root nav a:focus-visible {
+#gem-multilingual-admin-root nav a:focus,
+#gem-multilingual-admin-root nav a:focus-visible {
 	outline: none !important;
 	box-shadow: none !important;
 }
 /* react-select's inner search input must not draw its own box. */
-#gemtranslate-admin-root .gtrans-select__input {
+#gem-multilingual-admin-root .gemml-select__input {
 	min-height: 0 !important;
 	height: auto !important;
 	line-height: inherit !important;
@@ -1957,7 +1957,7 @@ body.toplevel_page_gemtranslate #wpfooter {
 }
 
 /* Flat, themed checkboxes (wp-admin's default is a white bevelled box). */
-#gemtranslate-admin-root input[type="checkbox"]:not([role="switch"]) {
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]) {
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	     appearance: none;
@@ -1972,16 +1972,16 @@ body.toplevel_page_gemtranslate #wpfooter {
 	padding: 0;
 	vertical-align: middle;
 	cursor: pointer;
-	border: 1px solid var(--gtrans-border-color);
+	border: 1px solid var(--gemml-border-color);
 	border-radius: 4px;
-	background: var(--gtrans-background);
+	background: var(--gemml-background);
 	box-shadow: none;
 }
-#gemtranslate-admin-root input[type="checkbox"]:not([role="switch"]):checked {
-	border-color: var(--gtrans-primary-color);
-	background: var(--gtrans-primary-color);
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]):checked {
+	border-color: var(--gemml-primary-color);
+	background: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root input[type="checkbox"]:not([role="switch"]):checked::before {
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]):checked::before {
 	content: "";
 	position: absolute;
 	right: 4px;
@@ -1996,105 +1996,105 @@ body.toplevel_page_gemtranslate #wpfooter {
 }
 
 /* Selects never collapse to their placeholder width inside shrink-wrapped flex rows. */
-.gtrans-select {
+.gemml-select {
 	width: 100%;
 	min-width: 180px;
 }
 
-/* react-select (classNamePrefix="gtrans-select"). Menu is portaled to
-   <body> (outside #gemtranslate-admin-root), so these rules are global. */
-.gtrans-select__control,
-.gtrans-select__menu {
+/* react-select (classNamePrefix="gemml-select"). Menu is portaled to
+   <body> (outside #gem-multilingual-admin-root), so these rules are global. */
+.gemml-select__control,
+.gemml-select__menu {
 	font-size: 14px;
 	line-height: 20px;
 }
-.gtrans-select__control {
-	background-color: var(--gtrans-background) !important;
+.gemml-select__control {
+	background-color: var(--gemml-background) !important;
 	/* react-select's own 1px border loses to the border-width reset above. */
 	border-width: 1px !important;
 	border-style: solid !important;
-	border-color: var(--gtrans-border-color) !important;
+	border-color: var(--gemml-border-color) !important;
 	min-height: 40px !important;
 	border-radius: 4px;
 	box-shadow: none !important;
 }
-.gtrans-select__control--is-focused,
-.gtrans-select__control:hover {
-	border-color: var(--gtrans-primary-color) !important;
+.gemml-select__control--is-focused,
+.gemml-select__control:hover {
+	border-color: var(--gemml-primary-color) !important;
 }
-.gtrans-select__single-value,
-.gtrans-select__input-container,
-.gtrans-select__input {
-	color: var(--gtrans-font-color) !important;
+.gemml-select__single-value,
+.gemml-select__input-container,
+.gemml-select__input {
+	color: var(--gemml-font-color) !important;
 }
-.gtrans-select__placeholder {
-	color: var(--gtrans-placeholder) !important;
+.gemml-select__placeholder {
+	color: var(--gemml-placeholder) !important;
 }
-.gtrans-select__menu {
-	background-color: var(--gtrans-background) !important;
-	color: var(--gtrans-font-color) !important;
-	border: 1px solid var(--gtrans-border-color);
+.gemml-select__menu {
+	background-color: var(--gemml-background) !important;
+	color: var(--gemml-font-color) !important;
+	border: 1px solid var(--gemml-border-color);
 	z-index: 9999;
 }
-.gtrans-select__option {
+.gemml-select__option {
 	background-color: transparent !important;
-	color: var(--gtrans-font-color) !important;
+	color: var(--gemml-font-color) !important;
 	cursor: pointer;
 }
-.gtrans-select__option--is-focused {
-	background-color: var(--gtrans-secondary-color) !important;
+.gemml-select__option--is-focused {
+	background-color: var(--gemml-secondary-color) !important;
 }
-.gtrans-select__option--is-selected {
-	background-color: var(--gtrans-primary-color) !important;
+.gemml-select__option--is-selected {
+	background-color: var(--gemml-primary-color) !important;
 	color: #fff !important;
 }
-.gtrans-select__multi-value {
-	background-color: var(--gtrans-secondary-color) !important;
+.gemml-select__multi-value {
+	background-color: var(--gemml-secondary-color) !important;
 }
-.gtrans-select__multi-value__label {
-	color: var(--gtrans-font-color) !important;
+.gemml-select__multi-value__label {
+	color: var(--gemml-font-color) !important;
 }
-.gtrans-select__indicator-separator {
-	background-color: var(--gtrans-border-color) !important;
+.gemml-select__indicator-separator {
+	background-color: var(--gemml-border-color) !important;
 }
-.gtrans-select__indicator {
-	color: var(--gtrans-placeholder) !important;
+.gemml-select__indicator {
+	color: var(--gemml-placeholder) !important;
 }
 
 /* Native file picker button follows the theme. */
-#gemtranslate-admin-root input[type="file"]::file-selector-button {
+#gem-multilingual-admin-root input[type="file"]::file-selector-button {
 	margin-left: 10px;
 	padding: 4px 12px;
 	cursor: pointer;
-	color: var(--gtrans-font-color);
-	background: var(--gtrans-body-background);
-	border: 1px solid var(--gtrans-border-color);
+	color: var(--gemml-font-color);
+	background: var(--gemml-body-background);
+	border: 1px solid var(--gemml-border-color);
 	border-radius: 4px;
 }
 
 /* Disabled control + hovered indicator keep the themed palette. */
-.gtrans-select__control--is-disabled {
+.gemml-select__control--is-disabled {
 	opacity: 0.6;
 }
-.gtrans-select__indicator:hover {
-	color: var(--gtrans-font-color) !important;
+.gemml-select__indicator:hover {
+	color: var(--gemml-font-color) !important;
 }
 
 /* ---- Advanced editor: token-aware contentEditable field ---- */
 /* Preflight is off, so a w-full field with padding + border would otherwise be
    content-box and spill past its column by the padding width. */
-#gemtranslate-admin-root .gtrans-tokenfield {
+#gem-multilingual-admin-root .gemml-tokenfield {
 	box-sizing: border-box;
 }
-#gemtranslate-admin-root .gtrans-tokenfield:empty::before {
+#gem-multilingual-admin-root .gemml-tokenfield:empty::before {
 	content: attr(data-placeholder);
-	color: var(--gtrans-placeholder);
+	color: var(--gemml-placeholder);
 	pointer-events: none;
 }
-#gemtranslate-admin-root .gtrans-tokenfield:focus {
-	box-shadow: 0 0 0 1px var(--gtrans-primary-color);
+#gem-multilingual-admin-root .gemml-tokenfield:focus {
+	box-shadow: 0 0 0 1px var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .gtrans-tok {
+#gem-multilingual-admin-root .gemml-tok {
 	line-height: 1.4;
 	cursor: default;
 }
@@ -2102,214 +2102,214 @@ body.toplevel_page_gemtranslate #wpfooter {
 /* A page's title, filters and column headings stay put while a long list scrolls
    underneath. The negative margins cover main's 24px padding so rows never show
    above or beside the pinned block. */
-#gemtranslate-admin-root .gtrans-sticky-head {
+#gem-multilingual-admin-root .gemml-sticky-head {
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--gtrans-topbar-h));
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--gemml-topbar-h));
 	z-index: 20;
 	margin: -24px -24px 0;
 	padding: 24px 24px 0;
-	background: var(--gtrans-body-background);
+	background: var(--gemml-body-background);
 }
-#gemtranslate-admin-root .gtrans-sticky-head--gap {
+#gem-multilingual-admin-root .gemml-sticky-head--gap {
 	padding-bottom: 12px;
 }
 
 /* Setup welcome marquee: two rows of capability cards drifting in opposite
    directions. Keyframes + mask-image can't be expressed as utilities. */
-#gemtranslate-admin-root .gtrans-marquee-row {
+#gem-multilingual-admin-root .gemml-marquee-row {
 	overflow: hidden;
 	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
 	mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
 }
-#gemtranslate-admin-root .gtrans-marquee-track {
+#gem-multilingual-admin-root .gemml-marquee-track {
 	display: flex;
 	width: -moz-max-content;
 	width: max-content;
 	gap: 12px;
-	animation: gtrans-marquee 36s linear infinite;
+	animation: gemml-marquee 36s linear infinite;
 }
-#gemtranslate-admin-root .gtrans-marquee-row--reverse .gtrans-marquee-track {
+#gem-multilingual-admin-root .gemml-marquee-row--reverse .gemml-marquee-track {
 	animation-direction: reverse;
 }
-#gemtranslate-admin-root .gtrans-marquee-row:hover .gtrans-marquee-track {
+#gem-multilingual-admin-root .gemml-marquee-row:hover .gemml-marquee-track {
 	animation-play-state: paused;
 }
-@keyframes gtrans-marquee {
+@keyframes gemml-marquee {
 	from { transform: translateX(0); }
 	to { transform: translateX(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-	#gemtranslate-admin-root .gtrans-marquee-track { animation: none; }
+	#gem-multilingual-admin-root .gemml-marquee-track { animation: none; }
 }
 
 /* Setup (onboarding) overlay. Preflight is off, so there is no global
    border-box: `w-full` + `px-6` made the header and body 48px wider than the
    screen (horizontal scrollbar, clipped Skip / close buttons). Scoped here so
    the rest of the app's layout is untouched. */
-.gtrans-onboarding,
-.gtrans-onboarding *,
-.gtrans-onboarding *::before,
-.gtrans-onboarding *::after {
+.gemml-onboarding,
+.gemml-onboarding *,
+.gemml-onboarding *::before,
+.gemml-onboarding *::after {
 	box-sizing: border-box;
 }
-.gtrans-onboarding {
+.gemml-onboarding {
 	overflow-x: hidden;
 	overscroll-behavior: contain;
 }
 /* The overlay scrolls itself; stop the wp-admin page behind it from showing a second scrollbar. */
-html:has(.gtrans-onboarding),
-body:has(.gtrans-onboarding) {
+html:has(.gemml-onboarding),
+body:has(.gemml-onboarding) {
 	overflow: hidden;
 }
-#gemtranslate-admin-root .placeholder\:gtrans-text-placeholder::-moz-placeholder{
-	color: var(--gtrans-placeholder);
+#gem-multilingual-admin-root .placeholder\:gemml-text-placeholder::-moz-placeholder{
+	color: var(--gemml-placeholder);
 }
-#gemtranslate-admin-root .placeholder\:gtrans-text-placeholder::placeholder{
-	color: var(--gtrans-placeholder);
+#gem-multilingual-admin-root .placeholder\:gemml-text-placeholder::placeholder{
+	color: var(--gemml-placeholder);
 }
-#gemtranslate-admin-root .first\:gtrans-rounded-l:first-child{
+#gem-multilingual-admin-root .first\:gemml-rounded-l:first-child{
 	border-top-right-radius: 0.25rem;
 	border-bottom-right-radius: 0.25rem;
 }
-#gemtranslate-admin-root .last\:gtrans-rounded-r:last-child{
+#gem-multilingual-admin-root .last\:gemml-rounded-r:last-child{
 	border-top-left-radius: 0.25rem;
 	border-bottom-left-radius: 0.25rem;
 }
-#gemtranslate-admin-root .visited\:gtrans-text-white:visited{
+#gem-multilingual-admin-root .visited\:gemml-text-white:visited{
 	color: rgb(255 255 255 );
 }
-#gemtranslate-admin-root .hover\:gtrans-border-danger:hover{
-	border-color: var(--gtrans-error);
+#gem-multilingual-admin-root .hover\:gemml-border-danger:hover{
+	border-color: var(--gemml-error);
 }
-#gemtranslate-admin-root .hover\:gtrans-border-primary:hover{
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .hover\:gemml-border-primary:hover{
+	border-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-\[\#ea6a0c\]:hover{
+#gem-multilingual-admin-root .hover\:gemml-bg-\[\#ea6a0c\]:hover{
 	--tw-bg-opacity: 1;
 	background-color: rgb(234 106 12 / var(--tw-bg-opacity, 1));
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-body:hover{
-	background-color: var(--gtrans-body-background);
+#gem-multilingual-admin-root .hover\:gemml-bg-body:hover{
+	background-color: var(--gemml-body-background);
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-danger-light:hover{
-	background-color: var(--gtrans-error-light);
+#gem-multilingual-admin-root .hover\:gemml-bg-danger-light:hover{
+	background-color: var(--gemml-error-light);
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-primary:hover{
-	background-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .hover\:gemml-bg-primary:hover{
+	background-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-secondary:hover{
-	background-color: var(--gtrans-secondary-color);
+#gem-multilingual-admin-root .hover\:gemml-bg-secondary:hover{
+	background-color: var(--gemml-secondary-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-bg-surface:hover{
-	background-color: var(--gtrans-background);
+#gem-multilingual-admin-root .hover\:gemml-bg-surface:hover{
+	background-color: var(--gemml-background);
 }
-#gemtranslate-admin-root .hover\:gtrans-text-danger:hover{
-	color: var(--gtrans-error);
+#gem-multilingual-admin-root .hover\:gemml-text-danger:hover{
+	color: var(--gemml-error);
 }
-#gemtranslate-admin-root .hover\:gtrans-text-ink:hover{
-	color: var(--gtrans-font-color);
+#gem-multilingual-admin-root .hover\:gemml-text-ink:hover{
+	color: var(--gemml-font-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-text-label:hover{
-	color: var(--gtrans-label-color);
+#gem-multilingual-admin-root .hover\:gemml-text-label:hover{
+	color: var(--gemml-label-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-text-primary:hover{
-	color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .hover\:gemml-text-primary:hover{
+	color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .hover\:gtrans-text-red-600:hover{
+#gem-multilingual-admin-root .hover\:gemml-text-red-600:hover{
 	--tw-text-opacity: 1;
 	color: rgb(220 38 38 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .hover\:gtrans-text-white:hover{
+#gem-multilingual-admin-root .hover\:gemml-text-white:hover{
 	--tw-text-opacity: 1;
 	color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
-#gemtranslate-admin-root .hover\:gtrans-underline:hover{
+#gem-multilingual-admin-root .hover\:gemml-underline:hover{
 	text-decoration-line: underline;
 }
-#gemtranslate-admin-root .hover\:gtrans-no-underline:hover{
+#gem-multilingual-admin-root .hover\:gemml-no-underline:hover{
 	text-decoration-line: none;
 }
-#gemtranslate-admin-root .hover\:gtrans-opacity-90:hover{
+#gem-multilingual-admin-root .hover\:gemml-opacity-90:hover{
 	opacity: 0.9;
 }
-#gemtranslate-admin-root .focus\:gtrans-border-primary:focus{
-	border-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root .focus\:gemml-border-primary:focus{
+	border-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root .focus\:gtrans-outline-none:focus{
+#gem-multilingual-admin-root .focus\:gemml-outline-none:focus{
 	outline: 2px solid transparent;
 	outline-offset: 2px;
 }
-#gemtranslate-admin-root .focus\:gtrans-ring-0:focus{
+#gem-multilingual-admin-root .focus\:gemml-ring-0:focus{
 	--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
 	--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
 	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
-#gemtranslate-admin-root .disabled\:gtrans-cursor-not-allowed:disabled{
+#gem-multilingual-admin-root .disabled\:gemml-cursor-not-allowed:disabled{
 	cursor: not-allowed;
 }
-#gemtranslate-admin-root .disabled\:gtrans-opacity-50:disabled{
+#gem-multilingual-admin-root .disabled\:gemml-opacity-50:disabled{
 	opacity: 0.5;
 }
-#gemtranslate-admin-root .disabled\:gtrans-opacity-60:disabled{
+#gem-multilingual-admin-root .disabled\:gemml-opacity-60:disabled{
 	opacity: 0.6;
 }
-#gemtranslate-admin-root :is(.gtrans-peer:focus-visible ~ .peer-focus-visible\:gtrans-ring-2){
+#gem-multilingual-admin-root :is(.gemml-peer:focus-visible ~ .peer-focus-visible\:gemml-ring-2){
 	--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
 	--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
 	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
-#gemtranslate-admin-root :is(.gtrans-peer:focus-visible ~ .peer-focus-visible\:gtrans-ring-primary){
-	--tw-ring-color: var(--gtrans-primary-color);
+#gem-multilingual-admin-root :is(.gemml-peer:focus-visible ~ .peer-focus-visible\:gemml-ring-primary){
+	--tw-ring-color: var(--gemml-primary-color);
 }
-#gemtranslate-admin-root :is(.gtrans-peer:focus-visible ~ .peer-focus-visible\:gtrans-ring-offset-2){
+#gem-multilingual-admin-root :is(.gemml-peer:focus-visible ~ .peer-focus-visible\:gemml-ring-offset-2){
 	--tw-ring-offset-width: 2px;
 }
 @media (min-width: 768px){
-	#gemtranslate-admin-root .md\:gtrans-grid-cols-2{
+	#gem-multilingual-admin-root .md\:gemml-grid-cols-2{
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	#gemtranslate-admin-root .md\:gtrans-grid-cols-3{
+	#gem-multilingual-admin-root .md\:gemml-grid-cols-3{
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
-	#gemtranslate-admin-root .md\:gtrans-grid-cols-4{
+	#gem-multilingual-admin-root .md\:gemml-grid-cols-4{
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 @media (min-width: 1024px){
-	#gemtranslate-admin-root .lg\:gtrans-block{
+	#gem-multilingual-admin-root .lg\:gemml-block{
 		display: block;
 	}
-	#gemtranslate-admin-root .lg\:gtrans-hidden{
+	#gem-multilingual-admin-root .lg\:gemml-hidden{
 		display: none;
 	}
-	#gemtranslate-admin-root .lg\:gtrans-w-full{
+	#gem-multilingual-admin-root .lg\:gemml-w-full{
 		width: 100%;
 	}
-	#gemtranslate-admin-root .lg\:gtrans-grid-cols-2{
+	#gem-multilingual-admin-root .lg\:gemml-grid-cols-2{
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	#gemtranslate-admin-root .lg\:gtrans-grid-cols-4{
+	#gem-multilingual-admin-root .lg\:gemml-grid-cols-4{
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
-	#gemtranslate-admin-root .lg\:gtrans-grid-cols-\[280px_1fr\]{
+	#gem-multilingual-admin-root .lg\:gemml-grid-cols-\[280px_1fr\]{
 		grid-template-columns: 280px 1fr;
 	}
-	#gemtranslate-admin-root .lg\:gtrans-grid-cols-\[auto_minmax\(0\2c 1fr\)_minmax\(0\2c 1fr\)\]{
+	#gem-multilingual-admin-root .lg\:gemml-grid-cols-\[auto_minmax\(0\2c 1fr\)_minmax\(0\2c 1fr\)\]{
 		grid-template-columns: auto minmax(0,1fr) minmax(0,1fr);
 	}
-	#gemtranslate-admin-root .lg\:gtrans-flex-col{
+	#gem-multilingual-admin-root .lg\:gemml-flex-col{
 		flex-direction: column;
 	}
 }
 @media (min-width: 1280px){
-	#gemtranslate-admin-root .xl\:gtrans-grid-cols-3{
+	#gem-multilingual-admin-root .xl\:gemml-grid-cols-3{
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
-#gemtranslate-admin-root :is(.\[\&\>div\]\:gtrans-pt-0>div){
+#gem-multilingual-admin-root :is(.\[\&\>div\]\:gemml-pt-0>div){
 	padding-top: 0px;
 }
-#gemtranslate-admin-root :is(.\[\&_tr\]\:gtrans-border-b-0 tr){
+#gem-multilingual-admin-root :is(.\[\&_tr\]\:gemml-border-b-0 tr){
 	border-bottom-width: 0px;
 }
 
