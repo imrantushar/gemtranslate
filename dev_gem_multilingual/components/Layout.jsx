@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import Topbar from './Topbar';
-import { NAV, navMatches } from './nav';
+import { getNav, navMatches } from './nav';
 
 /**
  * Mirror the current route onto the wp-admin sidebar's GemMultilingual submenu,
@@ -55,7 +55,7 @@ function useSyncAdminMenu() {
 
 		// Prefer the exact child entry (e.g. /posts?type=page); otherwise the parent route.
 		const full = pathname + search;
-		const parentRoute = NAV.find((n) => navMatches(n, pathname))?.to;
+		const parentRoute = getNav().find((n) => navMatches(n, pathname))?.to;
 		const target = lis.some((li) => hashOf(li) === full) ? full : parentRoute || '/dashboard';
 
 		lis.forEach((li) => {

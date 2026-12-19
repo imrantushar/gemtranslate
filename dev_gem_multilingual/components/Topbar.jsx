@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import Icon from './Icon';
 import HeaderNav from './HeaderNav';
 import { TOPBAR_ACTIONS_ID } from './TopbarActions';
-import { NAV, navMatches } from './nav';
+import { getNav, navMatches } from './nav';
 import { useThemeMode } from '../lib/theme';
 import { canManage } from '../lib/currentUser';
 
@@ -12,7 +12,7 @@ export default function Topbar() {
 	const { pathname } = useLocation();
 	const { isDark, toggle: toggleTheme } = useThemeMode();
 	const themeLabel = isDark ? __('Switch to light mode', 'gem-multilingual') : __('Switch to dark mode', 'gem-multilingual');
-	const current = NAV.find((item) => navMatches(item, pathname));
+	const current = getNav().find((item) => navMatches(item, pathname));
 
 	return (
 		<header className="gemml-topbar gemml-flex gemml-h-[72px] gemml-flex-shrink-0 gemml-items-center gemml-justify-between gemml-gap-4 gemml-border-b gemml-border-edge gemml-bg-surface gemml-px-5">

@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
+import { applyFilters } from '@wordpress/hooks';
 import { usePostTypes } from '../hooks/usePostTypes';
 import { canManage } from '../lib/currentUser';
 
@@ -30,7 +31,8 @@ const TRANSLATOR_NAV = [
 	{ to: '/posts', label: () => __('Posts & Pages', 'gem-multilingual'), icon: 'file' },
 ];
 
-export const NAV = canManage ? MANAGER_NAV : TRANSLATOR_NAV;
+/** Read at render time, so add-ons loaded after this bundle can extend it. */
+export const getNav = () => applyFilters('gemml.nav', canManage ? MANAGER_NAV : TRANSLATOR_NAV, { canManage });
 
 /** True when `pathname` belongs to a nav item (its own route or any grouped route). */
 export const navMatches = (item, pathname) =>
@@ -103,8 +105,8 @@ export function useSubmenus() {
 		{ key: 'migration', label: __('Migration', 'gem-multilingual'), to: '/migration' },
 	];
 
-	return { postTypes: posts, taxonomies, patterns, settings, tools };
+	return applyFilters('gemml.submenus', { postTypes: posts, taxonomies, patterns, settings, tools });
 }
 
 // Items shown directly in the header; everything else lives under "More".
-export const MORE_PATHS = ['/tools'];
+export const getMorePaths = () => applyFilters('gemml.morePaths', ['/tools']);
