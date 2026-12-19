@@ -5,13 +5,13 @@
 @import './tokens.css';
 
 /* Full-bleed shell: strip wp-admin's content gutters and footer on our page. */
-body.toplevel_page_gem_multilingual #wpcontent {
+body.toplevel_page_gem-multilingual #wpcontent {
 	padding-left: 0;
 }
-body.toplevel_page_gem_multilingual #wpbody-content {
+body.toplevel_page_gem-multilingual #wpbody-content {
 	padding-bottom: 0;
 }
-body.toplevel_page_gem_multilingual #wpfooter {
+body.toplevel_page_gem-multilingual #wpfooter {
 	display: none;
 }
 

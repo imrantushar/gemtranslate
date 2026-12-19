@@ -61,10 +61,10 @@ html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
 }
 
 /* Tint wp-admin chrome so no bright gutter shows around the app. */
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpwrap,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpcontent,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpbody {
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpwrap,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpcontent,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpbody {
 	background: #0f141b;
 }
 
@@ -1680,13 +1680,13 @@ input:where([type='file']):focus{
 }
 
 /* Full-bleed shell: strip wp-admin's content gutters and footer on our page. */
-body.toplevel_page_gem_multilingual #wpcontent {
+body.toplevel_page_gem-multilingual #wpcontent {
 	padding-right: 0;
 }
-body.toplevel_page_gem_multilingual #wpbody-content {
+body.toplevel_page_gem-multilingual #wpbody-content {
 	padding-bottom: 0;
 }
-body.toplevel_page_gem_multilingual #wpfooter {
+body.toplevel_page_gem-multilingual #wpfooter {
 	display: none;
 }
 

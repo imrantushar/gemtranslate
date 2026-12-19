@@ -61,10 +61,10 @@ html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
 }
 
 /* Tint wp-admin chrome so no bright gutter shows around the app. */
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpwrap,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpcontent,
-html[data-gemml-theme='dark'] body.toplevel_page_gem_multilingual #wpbody {
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpwrap,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpcontent,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpbody {
 	background: #0f141b;
 }
 

@@ -43,7 +43,7 @@ function useSyncAdminMenu() {
 	const { pathname, search } = useLocation();
 
 	useEffect(() => {
-		const root = document.querySelector('#toplevel_page_gem_multilingual .wp-submenu');
+		const root = document.querySelector('#toplevel_page_gem-multilingual .wp-submenu');
 		if (!root) return;
 		nestAdminMenu(root);
 
