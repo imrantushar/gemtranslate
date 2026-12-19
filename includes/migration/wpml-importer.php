@@ -1,13 +1,13 @@
 <?php
-namespace GemTranslate\Migration;
+namespace GemMultilingual\Migration;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\LanguageRegistry;
-use GemTranslate\Translation\TranslationLoader;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\LanguageRegistry;
+use GemMultilingual\Translation\TranslationLoader;
 
 /**
  * WPML importer.
@@ -17,7 +17,7 @@ use GemTranslate\Translation\TranslationLoader;
  * and `icl_languages` (codes + locales).
  *
  * Our model: one source post + N translation rows in
- * `wp_gtrans_post_translations` keyed by (group_id, language_code).
+ * `wp_gemml_post_translations` keyed by (group_id, language_code).
  *
  * Walks `icl_translations`, picks the source row per `trid`, copies title
  * /content/excerpt of every translated post into the source's group.
@@ -33,7 +33,7 @@ class WpmlImporter {
 		$result = new MigrationResult( 'wpml' );
 		$result->detected = self::detect();
 		if ( ! $result->detected ) {
-			$result->errors[] = 'WPML tables not found.';
+			$result->errors[] = __( 'WPML tables not found.', 'gem-multilingual' );
 			return $result;
 		}
 
@@ -81,7 +81,8 @@ class WpmlImporter {
 			}
 			$group_id = TranslationLoader::ensure_group_for_post( $source_post_id, $g['language_code'] );
 			if ( ! $group_id ) {
-				$result->errors[] = "Could not create group for post {$source_post_id}";
+				/* translators: %d: post ID. */
+				$result->errors[] = sprintf( __( 'Could not create group for post %d', 'gem-multilingual' ), $source_post_id );
 				continue;
 			}
 

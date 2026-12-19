@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\LanguageRegistry;
+use GemMultilingual\Language\LanguageRegistry;
 
 class Languages extends Controller {
 
@@ -28,7 +28,7 @@ class Languages extends Controller {
 					'args'                => [
 						'active' => [
 							'type'        => 'boolean',
-							'description' => __( 'If true, only return active languages.', 'gemtranslate' ),
+							'description' => __( 'If true, only return active languages.', 'gem-multilingual' ),
 						],
 					],
 				],
@@ -86,7 +86,7 @@ class Languages extends Controller {
 		$registry = new LanguageRegistry();
 		$row = $registry->get( $request['code'] );
 		if ( ! $row ) {
-			return $this->fail( 'gtrans_not_found', __( 'Language not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Language not found.', 'gem-multilingual' ), 404 );
 		}
 		return $this->ok( $this->prepare_row( $row ) );
 	}
@@ -96,15 +96,15 @@ class Languages extends Controller {
 		$params = $request->get_json_params() ?: $request->get_params();
 
 		if ( empty( $params['code'] ) || empty( $params['locale'] ) || empty( $params['name'] ) ) {
-			return $this->fail( 'gtrans_invalid', __( 'code, locale, and name are required.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid', __( 'code, locale, and name are required.', 'gem-multilingual' ), 422 );
 		}
 		if ( $registry->get( strtolower( $params['code'] ) ) ) {
-			return $this->fail( 'gtrans_duplicate', __( 'A language with that code already exists.', 'gemtranslate' ), 409 );
+			return $this->fail( 'gemml_duplicate', __( 'A language with that code already exists.', 'gem-multilingual' ), 409 );
 		}
 
 		$code = $registry->insert( $params );
 		if ( ! $code ) {
-			return $this->fail( 'gtrans_insert_failed', __( 'Could not save language.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_insert_failed', __( 'Could not save language.', 'gem-multilingual' ), 500 );
 		}
 
 		return $this->ok( $this->prepare_row( $registry->get( $code ) ), [], 201 );
@@ -115,13 +115,13 @@ class Languages extends Controller {
 		$code = $request['code'];
 
 		if ( ! $registry->get( $code ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Language not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Language not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$params = $request->get_json_params() ?: $request->get_params();
 		$ok = $registry->update( $code, $params );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_update_failed', __( 'No changes applied.', 'gemtranslate' ), 400 );
+			return $this->fail( 'gemml_update_failed', __( 'No changes applied.', 'gem-multilingual' ), 400 );
 		}
 
 		return $this->ok( $this->prepare_row( $registry->get( $code ) ) );
@@ -132,10 +132,10 @@ class Languages extends Controller {
 		$code = $request['code'];
 		$row = $registry->get( $code );
 		if ( ! $row ) {
-			return $this->fail( 'gtrans_not_found', __( 'Language not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Language not found.', 'gem-multilingual' ), 404 );
 		}
 		if ( (int) $row['is_default'] === 1 ) {
-			return $this->fail( 'gtrans_default_locked', __( 'Cannot delete the default language.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_default_locked', __( 'Cannot delete the default language.', 'gem-multilingual' ), 422 );
 		}
 		$registry->delete( $code );
 		return $this->ok( [ 'deleted' => true, 'code' => $code ] );
@@ -145,7 +145,7 @@ class Languages extends Controller {
 		$registry = new LanguageRegistry();
 		$code = $request['code'];
 		if ( ! $registry->get( $code ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Language not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Language not found.', 'gem-multilingual' ), 404 );
 		}
 		$registry->set_default( $code );
 		return $this->ok( $this->prepare_row( $registry->get( $code ) ) );

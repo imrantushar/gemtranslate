@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Language;
+namespace GemMultilingual\Language;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

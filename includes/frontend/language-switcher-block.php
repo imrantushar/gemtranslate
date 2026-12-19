@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Frontend;
+namespace GemMultilingual\Frontend;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -8,10 +8,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Server-side rendered Gutenberg block for the language switcher.
  *
- * Block: gemtranslate/language-switcher
+ * Block: gem-multilingual/language-switcher
  * Attributes: display ('inline'|'dropdown'), show_flag, show_name, show_native.
  *
- * Uses the existing `[gemtranslate_language_switcher]` shortcode renderer
+ * Uses the existing `[gem_multilingual_language_switcher]` shortcode renderer
  * so block + shortcode + widget all produce identical markup.
  */
 class LanguageSwitcherBlock {
@@ -27,13 +27,13 @@ class LanguageSwitcherBlock {
 		}
 
 		register_block_type(
-			'gemtranslate/language-switcher',
+			'gem-multilingual/language-switcher',
 			[
 				'api_version'     => 2,
-				'title'           => __( 'GemTranslate language switcher', 'gemtranslate' ),
+				'title'           => __( 'GemMultilingual language switcher', 'gem-multilingual' ),
 				'category'        => 'widgets',
 				'icon'            => 'translation',
-				'description'     => __( 'Show a switcher between all active languages.', 'gemtranslate' ),
+				'description'     => __( 'Show a switcher between all active languages.', 'gem-multilingual' ),
 				'supports'        => [ 'html' => false ],
 				'attributes'      => [
 					'display'     => [ 'type' => 'string', 'default' => 'inline' ],

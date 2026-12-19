@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './tokens.css';
+
+/* Full-bleed shell: strip wp-admin's content gutters and footer on our page. */
+body.toplevel_page_gem-multilingual #wpcontent {
+	padding-left: 0;
+}
+body.toplevel_page_gem-multilingual #wpbody-content {
+	padding-bottom: 0;
+}
+body.toplevel_page_gem-multilingual #wpfooter {
+	display: none;
+}
+
+#gem-multilingual-admin-root {
+	--gemml-topbar-h: 72px;
+	margin: 0;
+	/* GemCRM body default: 14px / 20px (wp-admin's 13px is too small). */
+	font-size: 14px;
+	line-height: 20px;
+	font-family: var(--gemml-font);
+	color: var(--gemml-font-color);
+	background: var(--gemml-body-background);
+	min-height: calc(100vh - 32px);
+}
+
+/* Heading / title scale — mirrors .gemcrm-heading / .gemcrm-title / .gemcrm-sub-title */
+#gem-multilingual-admin-root .gemml-heading {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 24px;
+	margin: 0 0 24px 0;
+	color: var(--gemml-font-color);
+}
+#gem-multilingual-admin-root .gemml-section-title {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	margin: 0;
+	color: var(--gemml-font-color);
+}
+#gem-multilingual-admin-root .gemml-subtitle {
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 18px;
+	margin: 0;
+	color: var(--gemml-warn-muted);
+}
+
+/* Topbar stays pinned under the wp-admin bar while the page scrolls. */
+#gem-multilingual-admin-root .gemml-topbar {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	z-index: 100;
+}
+
+#gem-multilingual-admin-root .gemml-app {
+	@apply gemml-flex gemml-flex-col gemml-min-h-[calc(100vh-32px)];
+}
+
+/* Preflight is off, so `border` utilities only set a width and the browser's
+   default `border-style: none` swallows them — card outlines, table row lines,
+   the topbar divider and the button spinner were all invisible. Restore
+   Tailwind's base (zero width, solid style, themed colour). `:where` keeps this at the
+   lowest specificity so utilities and WP/form styles still win. */
+#gem-multilingual-admin-root :where(*, *::before, *::after),
+.gemml-select__menu :where(*, *::before, *::after) {
+	border-width: 0;
+	border-style: solid;
+	border-color: var(--gemml-border-color);
+}
+
+/* Tailwind preflight is off, so buttons keep the browser's default `outset`
+   border — which, once a utility sets a 1px width, renders as a 3D bevel.
+   Reset them to flat; utilities (higher specificity) re-add borders. */
+#gem-multilingual-admin-root :where(button, [role="button"]) {
+	box-sizing: border-box;
+	border: 0 solid var(--gemml-border-color);
+	background-color: transparent;
+	color: inherit;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+#gem-multilingual-admin-root button:not(.gemml-bare),
+#gem-multilingual-admin-root .gemml-btn {
+	font: inherit;
+}
+
+#gem-multilingual-admin-root input,
+#gem-multilingual-admin-root textarea,
+#gem-multilingual-admin-root select {
+	@apply gemml-rounded gemml-border gemml-border-line gemml-bg-surface gemml-px-3 gemml-py-2 gemml-text-sm gemml-text-ink hover:gemml-border-primary focus:gemml-border-primary focus:gemml-ring-0 focus:gemml-outline-none;
+}
+
+#gem-multilingual-admin-root code {
+	@apply gemml-rounded gemml-bg-gray-100 gemml-px-1.5 gemml-py-0.5 gemml-text-xs gemml-text-gray-700;
+}
+
+/* Nav active state — override WP admin's global <a> colour/decoration rules. */
+#gem-multilingual-admin-root nav a[aria-current="page"],
+#gem-multilingual-admin-root nav a[aria-current="page"]:hover,
+#gem-multilingual-admin-root nav a[aria-current="page"]:focus,
+#gem-multilingual-admin-root nav a[aria-current="page"]:visited {
+	background-color: var(--gemml-nav-active-bg) !important;
+	color: var(--gemml-primary-color) !important;
+	text-decoration: none !important;
+}
+
+/* Keep inactive nav links from inheriting WP admin link colours. */
+#gem-multilingual-admin-root nav a:not([aria-current="page"]),
+#gem-multilingual-admin-root nav a:not([aria-current="page"]):visited {
+	color: var(--gemml-label-color) !important;
+	text-decoration: none !important;
+}
+
+/* wp-admin paints a blue box-shadow ring on every focused link/button/input.
+   Drop it — the app has its own hover/active states — and keep a plain
+   outline for keyboard users only. */
+#gem-multilingual-admin-root :is(a, button, input, select, textarea, [role="button"]):focus {
+	box-shadow: none !important;
+	outline: none !important;
+}
+#gem-multilingual-admin-root :is(a, button, [role="button"]):not(nav a):focus-visible {
+	outline: 2px solid var(--gemml-primary-color) !important;
+	outline-offset: -2px;
+}
+#gem-multilingual-admin-root :is(input, textarea):focus {
+	border-color: var(--gemml-primary-color);
+}
+/* Sidebar links never draw a focus box; the active/hover background is the cue. */
+#gem-multilingual-admin-root nav a:focus,
+#gem-multilingual-admin-root nav a:focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
+/* react-select's inner search input must not draw its own box. */
+#gem-multilingual-admin-root .gemml-select__input {
+	min-height: 0 !important;
+	height: auto !important;
+	line-height: inherit !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
+/* Flat, themed checkboxes (wp-admin's default is a white bevelled box). */
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]) {
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	float: none;
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	margin: 0;
+	padding: 0;
+	vertical-align: middle;
+	cursor: pointer;
+	border: 1px solid var(--gemml-border-color);
+	border-radius: 4px;
+	background: var(--gemml-background);
+	box-shadow: none;
+}
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]):checked {
+	border-color: var(--gemml-primary-color);
+	background: var(--gemml-primary-color);
+}
+#gem-multilingual-admin-root input[type="checkbox"]:not([role="switch"]):checked::before {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 1px;
+	width: 4px;
+	height: 8px;
+	margin: 0;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	background: none;
+	transform: rotate(45deg);
+}
+
+/* Selects never collapse to their placeholder width inside shrink-wrapped flex rows. */
+.gemml-select {
+	width: 100%;
+	min-width: 180px;
+}
+
+/* react-select (classNamePrefix="gemml-select"). Menu is portaled to
+   <body> (outside #gem-multilingual-admin-root), so these rules are global. */
+.gemml-select__control,
+.gemml-select__menu {
+	font-size: 14px;
+	line-height: 20px;
+}
+.gemml-select__control {
+	background-color: var(--gemml-background) !important;
+	/* react-select's own 1px border loses to the border-width reset above. */
+	border-width: 1px !important;
+	border-style: solid !important;
+	border-color: var(--gemml-border-color) !important;
+	min-height: 40px !important;
+	border-radius: 4px;
+	box-shadow: none !important;
+}
+.gemml-select__control--is-focused,
+.gemml-select__control:hover {
+	border-color: var(--gemml-primary-color) !important;
+}
+.gemml-select__single-value,
+.gemml-select__input-container,
+.gemml-select__input {
+	color: var(--gemml-font-color) !important;
+}
+.gemml-select__placeholder {
+	color: var(--gemml-placeholder) !important;
+}
+.gemml-select__menu {
+	background-color: var(--gemml-background) !important;
+	color: var(--gemml-font-color) !important;
+	border: 1px solid var(--gemml-border-color);
+	z-index: 9999;
+}
+.gemml-select__option {
+	background-color: transparent !important;
+	color: var(--gemml-font-color) !important;
+	cursor: pointer;
+}
+.gemml-select__option--is-focused {
+	background-color: var(--gemml-secondary-color) !important;
+}
+.gemml-select__option--is-selected {
+	background-color: var(--gemml-primary-color) !important;
+	color: #fff !important;
+}
+.gemml-select__multi-value {
+	background-color: var(--gemml-secondary-color) !important;
+}
+.gemml-select__multi-value__label {
+	color: var(--gemml-font-color) !important;
+}
+.gemml-select__indicator-separator {
+	background-color: var(--gemml-border-color) !important;
+}
+.gemml-select__indicator {
+	color: var(--gemml-placeholder) !important;
+}
+
+/* Native file picker button follows the theme. */
+#gem-multilingual-admin-root input[type="file"]::file-selector-button {
+	margin-right: 10px;
+	padding: 4px 12px;
+	cursor: pointer;
+	color: var(--gemml-font-color);
+	background: var(--gemml-body-background);
+	border: 1px solid var(--gemml-border-color);
+	border-radius: 4px;
+}
+
+/* Disabled control + hovered indicator keep the themed palette. */
+.gemml-select__control--is-disabled {
+	opacity: 0.6;
+}
+.gemml-select__indicator:hover {
+	color: var(--gemml-font-color) !important;
+}
+
+/* ---- Advanced editor: token-aware contentEditable field ---- */
+/* Preflight is off, so a w-full field with padding + border would otherwise be
+   content-box and spill past its column by the padding width. */
+#gem-multilingual-admin-root .gemml-tokenfield {
+	box-sizing: border-box;
+}
+#gem-multilingual-admin-root .gemml-tokenfield:empty::before {
+	content: attr(data-placeholder);
+	color: var(--gemml-placeholder);
+	pointer-events: none;
+}
+#gem-multilingual-admin-root .gemml-tokenfield:focus {
+	box-shadow: 0 0 0 1px var(--gemml-primary-color);
+}
+#gem-multilingual-admin-root .gemml-tok {
+	line-height: 1.4;
+	cursor: default;
+}
+
+/* A page's title, filters and column headings stay put while a long list scrolls
+   underneath. The negative margins cover main's 24px padding so rows never show
+   above or beside the pinned block. */
+#gem-multilingual-admin-root .gemml-sticky-head {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--gemml-topbar-h));
+	z-index: 20;
+	margin: -24px -24px 0;
+	padding: 24px 24px 0;
+	background: var(--gemml-body-background);
+}
+#gem-multilingual-admin-root .gemml-sticky-head--gap {
+	padding-bottom: 12px;
+}
+
+/* Setup welcome marquee: two rows of capability cards drifting in opposite
+   directions. Keyframes + mask-image can't be expressed as utilities. */
+#gem-multilingual-admin-root .gemml-marquee-row {
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+}
+#gem-multilingual-admin-root .gemml-marquee-track {
+	display: flex;
+	width: max-content;
+	gap: 12px;
+	animation: gemml-marquee 36s linear infinite;
+}
+#gem-multilingual-admin-root .gemml-marquee-row--reverse .gemml-marquee-track {
+	animation-direction: reverse;
+}
+#gem-multilingual-admin-root .gemml-marquee-row:hover .gemml-marquee-track {
+	animation-play-state: paused;
+}
+@keyframes gemml-marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#gem-multilingual-admin-root .gemml-marquee-track { animation: none; }
+}
+
+/* Setup (onboarding) overlay. Preflight is off, so there is no global
+   border-box: `w-full` + `px-6` made the header and body 48px wider than the
+   screen (horizontal scrollbar, clipped Skip / close buttons). Scoped here so
+   the rest of the app's layout is untouched. */
+.gemml-onboarding,
+.gemml-onboarding *,
+.gemml-onboarding *::before,
+.gemml-onboarding *::after {
+	box-sizing: border-box;
+}
+.gemml-onboarding {
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+}
+/* The overlay scrolls itself; stop the wp-admin page behind it from showing a second scrollbar. */
+html:has(.gemml-onboarding),
+body:has(.gemml-onboarding) {
+	overflow: hidden;
+}

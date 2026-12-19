@@ -1,13 +1,13 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Migration\PolylangImporter;
-use GemTranslate\Migration\TranslatePressImporter;
-use GemTranslate\Migration\WpmlImporter;
+use GemMultilingual\Migration\PolylangImporter;
+use GemMultilingual\Migration\TranslatePressImporter;
+use GemMultilingual\Migration\WpmlImporter;
 
 class Migration extends Controller {
 
@@ -65,7 +65,7 @@ class Migration extends Controller {
 				$result = TranslatePressImporter::run();
 				break;
 			default:
-				return $this->fail( 'gtrans_unknown_source', __( 'Unknown migration source.', 'gemtranslate' ), 400 );
+				return $this->fail( 'gemml_unknown_source', __( 'Unknown migration source.', 'gem-multilingual' ), 400 );
 		}
 		return $this->ok( $result->to_array() );
 	}

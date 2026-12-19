@@ -1,15 +1,15 @@
 <?php
-namespace GemTranslate\I18n;
+namespace GemMultilingual\I18n;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Translation\StringTranslator;
+use GemMultilingual\Translation\StringTranslator;
 
 /**
  * Bridges translate.wordpress.org community translations into our own
- * `wp_gtrans_string_translations` table so the admin sees them as
+ * `wp_gemml_string_translations` table so the admin sees them as
  * pre-existing translations rather than empty rows.
  *
  * On a per-package scan we:
@@ -26,7 +26,7 @@ use GemTranslate\Translation\StringTranslator;
  */
 class WporgImporter {
 
-	const TRANSIENT_PREFIX = 'gtrans_wporg_hosted_';
+	const TRANSIENT_PREFIX = 'gemml_wporg_hosted_';
 	const TRANSIENT_TTL    = DAY_IN_SECONDS;
 
 	/**

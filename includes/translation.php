@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,6 +16,5 @@ class Translation {
 		Translation\ClassicLayout::init();
 		Translation\ShadowPostSync::init();
 		Translation\ElementorTranslator::init();
-		// MetaTranslator (custom fields/ACF) is Pro — registered by gemtranslate-pro on `gtrans_init`.
 	}
 }

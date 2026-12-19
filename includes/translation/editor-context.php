@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -92,7 +92,7 @@ class EditorContext {
 			}
 		}
 		// Fallback — strip the REST prefix off REQUEST_URI.
-		$uri = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = (string) ( wp_parse_url( $uri, PHP_URL_PATH ) ?: '' );
 		$rest_prefix = '/' . rest_get_url_prefix() . '/';
 		$pos = strpos( $path, $rest_prefix );

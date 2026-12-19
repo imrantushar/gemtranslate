@@ -1,12 +1,13 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\MenuTranslator;
+use GemMultilingual\Admin\LanguageScope;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\MenuTranslator;
 
 class Menus extends Controller {
 
@@ -71,7 +72,7 @@ class Menus extends Controller {
 		$menu_id = (int) $request['id'];
 		$items   = wp_get_nav_menu_items( $menu_id );
 		if ( false === $items ) {
-			return $this->fail( 'gtrans_not_found', __( 'Menu not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Menu not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$default     = Context::default_code();
@@ -85,7 +86,9 @@ class Menus extends Controller {
 			$translations = MenuTranslator::all_for_item( $item->ID );
 			$by_lang      = [];
 			foreach ( $translations as $row ) {
-				$by_lang[ $row['language_code'] ] = $row;
+				if ( LanguageScope::can_translate( $row['language_code'] ) ) {
+					$by_lang[ $row['language_code'] ] = $row;
+				}
 			}
 			$rows[] = [
 				'id'           => (int) $item->ID,
@@ -111,12 +114,15 @@ class Menus extends Controller {
 		$item_id = (int) $request['item_id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
+		}
+		if ( 'nav_menu_item' !== get_post_type( $item_id ) ) {
+			return $this->fail( 'gemml_not_found', __( 'Menu item not found.', 'gem-multilingual' ), 404 );
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$ok   = MenuTranslator::save( $item_id, $lang, $body );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 		}
 		return $this->ok( [ 'saved' => true, 'menu_item_id' => $item_id, 'language_code' => $lang ] );
 	}

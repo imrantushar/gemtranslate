@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,14 +31,14 @@ class Multisite {
 	}
 
 	public static function on_site_initialized( $new_site, $args ) {
-		if ( ! is_plugin_active_for_network( GTRANS_PLUGIN_BASENAME ) ) {
+		if ( ! is_plugin_active_for_network( GEMML_PLUGIN_BASENAME ) ) {
 			return;
 		}
 		self::install_for_site( (int) $new_site->blog_id );
 	}
 
 	public static function on_legacy_new_blog( $blog_id ) {
-		if ( ! is_plugin_active_for_network( GTRANS_PLUGIN_BASENAME ) ) {
+		if ( ! is_plugin_active_for_network( GEMML_PLUGIN_BASENAME ) ) {
 			return;
 		}
 		self::install_for_site( (int) $blog_id );
@@ -48,7 +48,7 @@ class Multisite {
 		$blog_id = (int) $site->blog_id;
 		switch_to_blog( $blog_id );
 		try {
-			$settings = json_decode( get_option( GTRANS_SETTINGS_NAME, '{}' ), true ) ?: [];
+			$settings = json_decode( get_option( GEMML_SETTINGS_NAME, '{}' ), true ) ?: [];
 			if ( ! empty( $settings['remove_data_on_uninstall'] ) ) {
 				self::drop_tables_for_current_site();
 			}
@@ -67,6 +67,6 @@ class Multisite {
 	}
 
 	private static function drop_tables_for_current_site() {
-		\GemTranslate\Uninstaller::drop_tables();
+		\GemMultilingual\Uninstaller::drop_tables();
 	}
 }

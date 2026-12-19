@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\StringScanner;
+namespace GemMultilingual\StringScanner;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

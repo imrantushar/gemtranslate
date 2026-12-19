@@ -1,19 +1,19 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\BlockParser;
-use GemTranslate\Translation\BlockUnits;
-use GemTranslate\Translation\ElementorTranslator;
-use GemTranslate\Translation\MetaTranslator;
-use GemTranslate\Translation\PostFieldTranslator;
-use GemTranslate\Translation\ShadowPostSync;
-use GemTranslate\Translation\TranslationLoader;
-use GemTranslate\Translation\TranslationHistory;
+use GemMultilingual\Admin\LanguageScope;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\BlockParser;
+use GemMultilingual\Translation\BlockUnits;
+use GemMultilingual\Translation\ElementorTranslator;
+use GemMultilingual\Translation\PostFieldTranslator;
+use GemMultilingual\Translation\ShadowPostSync;
+use GemMultilingual\Translation\TranslationLoader;
+use GemMultilingual\Translation\TranslationHistory;
 
 class PostTranslations extends Controller {
 
@@ -148,28 +148,6 @@ class PostTranslations extends Controller {
 					'callback'            => [ $this, 'list_variants' ],
 					'permission_callback' => [ $this, 'permissions_translate_post' ],
 				],
-				[
-					'methods'             => \WP_REST_Server::CREATABLE,
-					'callback'            => [ $this, 'create_variant' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
-			]
-		);
-
-		register_rest_route(
-			$this->namespace,
-			'/' . $this->rest_base . '/(?P<id>\d+)/meta-translations/(?P<lang>[a-z0-9\-]{2,10})',
-			[
-				[
-					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_meta' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
-				[
-					'methods'             => 'PUT',
-					'callback'            => [ $this, 'save_meta' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
 			]
 		);
 
@@ -219,27 +197,28 @@ class PostTranslations extends Controller {
 	}
 
 	public function index( $request ) {
-		$post_type = $request->get_param( 'post_type' ) ?: 'post';
+		$post_type = sanitize_key( $request->get_param( 'post_type' ) ?: 'post' );
 
 		// Only public post types are translatable; anything else (orders,
 		// templates, other plugins' private types) must not be enumerable here.
 		$type_object = get_post_type_object( $post_type );
 		if ( ! $type_object || ! $type_object->public || 'attachment' === $post_type ) {
-			return $this->fail( 'gtrans_bad_post_type', __( 'Unknown or non-translatable post type.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_post_type', __( 'Unknown or non-translatable post type.', 'gem-multilingual' ), 422 );
 		}
-		$can_edit_type = current_user_can( $type_object->cap->edit_posts ?? 'edit_posts' );
+		// Listing other people's unpublished posts needs more than contributor rights.
+		$can_edit_type = current_user_can( $type_object->cap->edit_others_posts ?? 'edit_others_posts' );
 
 		// Academy LMS stores lessons in a custom table when HP lesson mode is active.
-		if ( 'academy_lessons' === $post_type && $this->is_academy_hp_mode() ) {
+		if ( 'academy_lessons' === $post_type && self::is_academy_hp_mode() ) {
 			return $this->index_academy_hp_lessons( $request );
 		}
 
 		$args = [
 			'post_type'      => $post_type,
-			'post_status'    => $can_edit_type ? ( $request->get_param( 'status' ) ?: 'any' ) : 'publish',
+			'post_status'    => $can_edit_type ? sanitize_key( $request->get_param( 'status' ) ?: 'any' ) : 'publish',
 			'posts_per_page' => max( 1, min( 100, (int) $request->get_param( 'per_page' ) ) ),
 			'paged'          => max( 1, (int) $request->get_param( 'page' ) ),
-			's'              => (string) $request->get_param( 'search' ),
+			's'              => sanitize_text_field( (string) $request->get_param( 'search' ) ),
 			'orderby'        => 'date',
 			'order'          => 'DESC',
 		];
@@ -274,8 +253,12 @@ class PostTranslations extends Controller {
 		global $wpdb;
 		$per_page = max( 1, min( 100, (int) $request->get_param( 'per_page' ) ) );
 		$page     = max( 1, (int) $request->get_param( 'page' ) );
-		$search   = (string) $request->get_param( 'search' );
-		$status   = (string) ( $request->get_param( 'status' ) ?: 'any' );
+		$search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
+		$status   = sanitize_key( $request->get_param( 'status' ) ?: 'any' );
+		// Translators without lesson rights only see published lessons.
+		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'manage_academy_instructor' ) ) {
+			$status = 'publish';
+		}
 		$offset   = ( $page - 1 ) * $per_page;
 		$table    = $wpdb->prefix . 'academy_lessons';
 
@@ -336,43 +319,11 @@ class PostTranslations extends Controller {
 		);
 	}
 
-	/**
-	 * Return a fake WP_Post-like stdClass for an Academy HP lesson row.
-	 * Used so the translation endpoints can work with HP lesson IDs.
-	 */
-	private function get_academy_hp_lesson_as_post( int $id ): ?\stdClass {
-		if ( ! $this->is_academy_hp_mode() ) {
-			return null;
-		}
-		global $wpdb;
-		$table = $wpdb->prefix . 'academy_lessons';
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE ID = %d", $id ), ARRAY_A );
-		if ( ! $row ) {
-			return null;
-		}
-		$obj                     = new \stdClass();
-		$obj->ID                 = (int) $row['ID'];
-		$obj->post_title         = $row['lesson_title'];
-		$obj->post_name          = $row['lesson_name'];
-		$obj->post_status        = $row['lesson_status'];
-		$obj->post_type          = 'academy_lessons';
-		$obj->post_content       = $row['lesson_content'] ?? '';
-		$obj->post_excerpt       = $row['lesson_excerpt'] ?? '';
-		$obj->post_modified_gmt  = $row['lesson_modified_gmt'];
-		return $obj;
-	}
-
-	private function is_academy_hp_mode(): bool {
-		return defined( 'ACADEMY_PLUGIN_SLUG' )
-			&& (bool) ( $GLOBALS['academy_settings']->academy_is_hp_lesson_active ?? true );
-	}
-
 	public function get_translations( $request ) {
 		$post_id = (int) $request['id'];
-		$post    = get_post( $post_id ) ?? $this->get_academy_hp_lesson_as_post( $post_id );
+		$post    = get_post( $post_id ) ?? self::get_academy_hp_lesson_as_post( $post_id );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 
 		// Group rows by language; default-country row is the "primary".
@@ -394,7 +345,8 @@ class PostTranslations extends Controller {
 		];
 
 		foreach ( $languages as $code => $lang ) {
-			if ( $code === $default ) {
+			// Translators only receive the languages assigned to them.
+			if ( $code === $default || ! LanguageScope::can_translate( $code ) ) {
 				continue;
 			}
 			$result['translations'][] = [
@@ -429,7 +381,7 @@ class PostTranslations extends Controller {
 			}
 		}
 		if ( ! $match ) {
-			return $this->fail( 'gtrans_not_found', __( 'Translation not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Translation not found.', 'gem-multilingual' ), 404 );
 		}
 		return $this->ok( $this->prepare_translation_row( $match ) );
 	}
@@ -438,10 +390,10 @@ class PostTranslations extends Controller {
 		$post_id = (int) $request['id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
-		if ( ! get_post( $post_id ) && ! $this->get_academy_hp_lesson_as_post( $post_id ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+		if ( ! get_post( $post_id ) && ! self::get_academy_hp_lesson_as_post( $post_id ) ) {
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();
@@ -451,12 +403,12 @@ class PostTranslations extends Controller {
 			'content'          => $body['content']          ?? '',
 			'excerpt'          => $body['excerpt']          ?? '',
 			'slug'             => $body['slug']             ?? '',
-			'status'           => $body['status']           ?? 'publish',
+			'status'           => sanitize_key( $body['status'] ?? 'publish' ),
 			'country_code'     => $body['country_code']     ?? $country,
 			'translation_mode' => $body['translation_mode'] ?? TranslationLoader::MODE_CUSTOM_LAYOUT,
 		] );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 		}
 		return $this->show_translation( $request );
 	}
@@ -479,9 +431,9 @@ class PostTranslations extends Controller {
 	public function get_fields( $request ) {
 		$post_id = (int) $request['id'];
 		$lang    = strtolower( $request['lang'] );
-		$post    = get_post( $post_id ) ?? $this->get_academy_hp_lesson_as_post( $post_id );
+		$post    = get_post( $post_id ) ?? self::get_academy_hp_lesson_as_post( $post_id );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 		$fields = PostFieldTranslator::enumerate_fields( $post, $lang );
 		return $this->ok( [
@@ -495,11 +447,11 @@ class PostTranslations extends Controller {
 		$post_id = (int) $request['id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
-		$post = get_post( $post_id ) ?? $this->get_academy_hp_lesson_as_post( $post_id );
+		$post = get_post( $post_id ) ?? self::get_academy_hp_lesson_as_post( $post_id );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();
@@ -510,25 +462,26 @@ class PostTranslations extends Controller {
 		// Revision history is a Pro feature. "Strings only" mode (the default
 		// editor) has no single title/content blob to snapshot the way the
 		// Custom layout save path does — the translated values live per-string
-		// in wp_gtrans_string_translations — so snapshot the current field map
+		// in wp_gemml_string_translations — so snapshot the current field map
 		// here before this batch overwrites it.
 		if ( class_exists( TranslationHistory::class ) && ! empty( $rows ) ) {
 			TranslationHistory::snapshot_string_fields( $post_id, $lang, $country );
 		}
 
+		// The source text is the storage key, so take it from the post itself:
+		// a client-supplied one could register arbitrary strings.
+		$sources = array_column( PostFieldTranslator::enumerate_fields( $post, $lang ), 'source', 'path' );
+
 		foreach ( $rows as $r ) {
 			$path        = (string) ( $r['path'] ?? '' );
 			$translation = (string) ( $r['value'] ?? '' );
-			$source      = (string) ( $r['source'] ?? '' );
+			$source      = (string) ( $sources[ $path ] ?? '' );
 			// An image path (`….html.src`) stores a replacement URL, not text.
 			if ( '.html.src' === substr( $path, -9 ) ) {
 				$translation = esc_url_raw( $translation );
 			}
-			if ( '' === $path ) {
-				continue;
-			}
 			if ( '' === $source ) {
-				$source = $this->derive_source_for_path( $post, $path );
+				continue;
 			}
 			if ( TranslationLoader::save_string_translation( $post_id, $lang, $path, $source, $translation, $country ) ) {
 				$saved++;
@@ -542,7 +495,7 @@ class PostTranslations extends Controller {
 	public function get_units( $request ) {
 		$post = get_post( (int) $request['id'] );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 		return $this->ok( BlockUnits::enumerate( $post, strtolower( $request['lang'] ) ) );
 	}
@@ -551,11 +504,11 @@ class PostTranslations extends Controller {
 		$post_id = (int) $request['id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
 		$post = get_post( $post_id );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();
@@ -600,7 +553,7 @@ class PostTranslations extends Controller {
 	 */
 	private function confirmed_meta_key( $lang, $country ) {
 		$suffix = $country ? $lang . '_' . strtolower( $country ) : $lang;
-		return '_gtrans_seg_confirmed_' . $suffix;
+		return '_gemml_seg_confirmed_' . $suffix;
 	}
 
 	public function get_confirmed_segments( $request ) {
@@ -608,7 +561,7 @@ class PostTranslations extends Controller {
 		$lang    = strtolower( $request['lang'] );
 		$country = $this->country_param( $request );
 		if ( ! get_post( $post_id ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 		$stored = get_post_meta( $post_id, $this->confirmed_meta_key( $lang, $country ), true );
 		$list   = is_array( $stored ) ? array_values( array_filter( array_map( 'strval', $stored ) ) ) : [];
@@ -620,7 +573,7 @@ class PostTranslations extends Controller {
 		$lang    = strtolower( $request['lang'] );
 		$country = $this->country_param( $request );
 		if ( ! get_post( $post_id ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$raw  = (array) ( $body['confirmed'] ?? [] );
@@ -675,7 +628,7 @@ class PostTranslations extends Controller {
 		$country = $this->country_param( $request );
 		$post    = get_post( $post_id );
 		if ( ! $post ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
 		}
 		// What the new custom layout starts from:
 		//   translated — the source with stored translations applied (default)
@@ -715,7 +668,7 @@ class PostTranslations extends Controller {
 			]
 		);
 		if ( ! $shadow_id ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not create shadow post.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not create shadow post.', 'gem-multilingual' ), 500 );
 		}
 		return $this->show_translation( $request );
 	}
@@ -800,7 +753,7 @@ class PostTranslations extends Controller {
 			]
 		);
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not demote translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not demote translation.', 'gem-multilingual' ), 500 );
 		}
 		// Trash the shadow post; admin can restore from wp-admin Trash if needed.
 		ShadowPostSync::trash_for( $post_id, $lang, $country );
@@ -818,106 +771,6 @@ class PostTranslations extends Controller {
 		$rows    = TranslationLoader::variants_for_post( $post_id, $lang );
 		$out     = array_map( [ $this, 'prepare_translation_row' ], $rows );
 		return $this->ok( $out );
-	}
-
-	public function create_variant( $request ) {
-		if ( $err = $this->require_pro( 'country_variants' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		$body    = $request->get_json_params() ?: $request->get_params();
-		$country = strtoupper( (string) ( $body['country_code'] ?? '' ) );
-		if ( ! preg_match( '/^[A-Z]{2}$/', $country ) ) {
-			return $this->fail( 'gtrans_invalid_country', __( 'country_code must be an ISO 3166-1 alpha-2 code.', 'gemtranslate' ), 422 );
-		}
-		// Seed from the language-default row if one exists.
-		$seed = null;
-		foreach ( TranslationLoader::variants_for_post( $post_id, $lang ) as $row ) {
-			if ( '' === (string) $row['country_code'] ) {
-				$seed = $row;
-				break;
-			}
-		}
-		$ok = TranslationLoader::save_translation(
-			$post_id,
-			$lang,
-			[
-				'title'            => $seed['title']   ?? '',
-				'content'          => $seed['content'] ?? '',
-				'excerpt'          => $seed['excerpt'] ?? '',
-				'slug'             => $seed['slug']    ?? '',
-				'status'           => $seed['status']  ?? 'publish',
-				'country_code'     => $country,
-				'translation_mode' => $seed['translation_mode'] ?? TranslationLoader::MODE_STRING_ONLY,
-			]
-		);
-		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not create country variant.', 'gemtranslate' ), 500 );
-		}
-		return $this->list_variants( $request );
-	}
-
-	// -----------------------------------------------------------------------
-	// Custom meta (unchanged)
-	// -----------------------------------------------------------------------
-
-	public function get_meta( $request ) {
-		if ( $err = $this->require_pro( 'custom_fields' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		if ( ! get_post( $post_id ) && ! $this->get_academy_hp_lesson_as_post( $post_id ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Post not found.', 'gemtranslate' ), 404 );
-		}
-
-		$fields       = MetaTranslator::enumerate_fields( $post_id );
-		$translations = MetaTranslator::all_for_post( $post_id, $lang );
-		$by_key       = [];
-		foreach ( $translations as $row ) {
-			$by_key[ $row['meta_key'] ] = $row['meta_value'];
-		}
-		$out = [];
-		foreach ( $fields as $f ) {
-			$out[] = [
-				'key'         => $f['key'],
-				'label'       => $f['label'],
-				'type'        => $f['type'],
-				'source'      => $f['value'],
-				'translation' => $by_key[ $f['key'] ] ?? '',
-			];
-		}
-		return $this->ok( $out );
-	}
-
-	public function save_meta( $request ) {
-		if ( $err = $this->require_pro( 'custom_fields' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
-		}
-		$body = $request->get_json_params() ?: $request->get_params();
-		$rows = (array) ( $body['fields'] ?? [] );
-		$saved = 0;
-		foreach ( $rows as $r ) {
-			$key   = (string) ( $r['key'] ?? '' );
-			$value = (string) ( $r['value'] ?? '' );
-			if ( '' === $key ) {
-				continue;
-			}
-			if ( '' === $value ) {
-				MetaTranslator::delete( $post_id, $lang, $key );
-				continue;
-			}
-			if ( MetaTranslator::save( $post_id, $lang, $key, $value ) ) {
-				$saved++;
-			}
-		}
-		return $this->ok( [ 'saved' => $saved ] );
 	}
 
 	// -----------------------------------------------------------------------

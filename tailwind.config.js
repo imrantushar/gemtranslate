@@ -1,9 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-	prefix: 'gtrans-',
-	important: '#gemtranslate-admin-root',
+	prefix: 'gemml-',
+	important: '#gem-multilingual-admin-root',
 	content: [
-		'./dev_gemtranslate/**/*.{js,jsx,ts,tsx}',
+		'./dev_gem_multilingual/**/*.{js,jsx,ts,tsx}',
 		'./includes/admin/**/*.php',
 	],
 	corePlugins: {
@@ -18,50 +18,50 @@ module.exports = {
 			// hunting through component classNames.
 			colors: {
 				primary: {
-					DEFAULT: 'var(--gtrans-primary-color)',
-					light: 'var(--gtrans-primary-light)',
+					DEFAULT: 'var(--gemml-primary-color)',
+					light: 'var(--gemml-primary-light)',
 				},
-				secondary: 'var(--gtrans-secondary-color)',
-				ink: 'var(--gtrans-font-color)',
-				muted: 'var(--gtrans-warn-muted)',
-				surface: 'var(--gtrans-background)',
-				body: 'var(--gtrans-body-background)',
-				line: 'var(--gtrans-border-color)',
-				placeholder: 'var(--gtrans-placeholder)',
-				heading: 'var(--gtrans-heading-color)',
-				label: 'var(--gtrans-label-color)',
-				description: 'var(--gtrans-description-color)',
-				edge: 'var(--gtrans-border)',
-				divider: 'var(--gtrans-divider)',
-				navactive: 'var(--gtrans-nav-active-bg)',
+				secondary: 'var(--gemml-secondary-color)',
+				ink: 'var(--gemml-font-color)',
+				muted: 'var(--gemml-warn-muted)',
+				surface: 'var(--gemml-background)',
+				body: 'var(--gemml-body-background)',
+				line: 'var(--gemml-border-color)',
+				placeholder: 'var(--gemml-placeholder)',
+				heading: 'var(--gemml-heading-color)',
+				label: 'var(--gemml-label-color)',
+				description: 'var(--gemml-description-color)',
+				edge: 'var(--gemml-border)',
+				divider: 'var(--gemml-divider)',
+				navactive: 'var(--gemml-nav-active-bg)',
 				success: {
-					DEFAULT: 'var(--gtrans-success)',
-					light: 'var(--gtrans-success-light)',
+					DEFAULT: 'var(--gemml-success)',
+					light: 'var(--gemml-success-light)',
 				},
 				warning: {
-					DEFAULT: 'var(--gtrans-warning)',
-					light: 'var(--gtrans-warning-light)',
+					DEFAULT: 'var(--gemml-warning)',
+					light: 'var(--gemml-warning-light)',
 				},
 				danger: {
-					DEFAULT: 'var(--gtrans-error)',
-					light: 'var(--gtrans-error-light)',
+					DEFAULT: 'var(--gemml-error)',
+					light: 'var(--gemml-error-light)',
 				},
-				// `gtrans-*` kept only for callers still on the old palette names
+				// `gemml-*` kept only for callers still on the old palette names
 				// during the migration; new code should use the tokens above.
-				gtrans: {
-					primary: 'var(--gtrans-primary-color)',
-					'primary-hover': 'var(--gtrans-primary-color)',
-					muted: 'var(--gtrans-warn-muted)',
-					surface: 'var(--gtrans-background)',
-					bg: 'var(--gtrans-body-background)',
-					border: 'var(--gtrans-border-color)',
-					danger: 'var(--gtrans-error)',
-					success: 'var(--gtrans-success)',
-					warning: 'var(--gtrans-warning)',
+				gemml: {
+					primary: 'var(--gemml-primary-color)',
+					'primary-hover': 'var(--gemml-primary-color)',
+					muted: 'var(--gemml-warn-muted)',
+					surface: 'var(--gemml-background)',
+					bg: 'var(--gemml-body-background)',
+					border: 'var(--gemml-border-color)',
+					danger: 'var(--gemml-error)',
+					success: 'var(--gemml-success)',
+					warning: 'var(--gemml-warning)',
 				},
 			},
 			fontFamily: {
-				sans: ['var(--gtrans-font)'],
+				sans: ['var(--gemml-font)'],
 			},
 			// Coupled rem-based type scale — every size ships its correct
 			// line-height, same scale as GemCRM.
@@ -79,11 +79,11 @@ module.exports = {
 				'3xl': ['1.875rem', { lineHeight: '2.25rem' }],
 			},
 			boxShadow: {
-				card: 'var(--gtrans-shadow)',
-				gtrans: 'var(--gtrans-shadow)',
+				card: 'var(--gemml-shadow)',
+				gemml: 'var(--gemml-shadow)',
 			},
 			borderRadius: {
-				gtrans: '4px',
+				gemml: '4px',
 			},
 		},
 	},

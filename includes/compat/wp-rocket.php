@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Compat;
+namespace GemMultilingual\Compat;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -21,14 +21,14 @@ class WpRocket {
 		add_filter( 'rocket_cache_dynamic_cookies', [ __CLASS__, 'register_cookie' ] );
 
 		// Clear cache when a translation is saved or a language toggles.
-		add_action( 'gtrans_translation_saved', [ __CLASS__, 'flush' ] );
-		add_action( 'gtrans_language_changed', [ __CLASS__, 'flush' ] );
+		add_action( 'gemml_translation_saved', [ __CLASS__, 'flush' ] );
+		add_action( 'gemml_language_changed', [ __CLASS__, 'flush' ] );
 	}
 
 	public static function register_cookie( $cookies ) {
-		$cookies[] = 'gtrans_user_lang';
+		$cookies[] = 'gemml_user_lang';
 		// Country picks the content variant on the same URL, so cache per value.
-		$cookies[] = 'gtrans_user_country';
+		$cookies[] = 'gemml_user_country';
 		return $cookies;
 	}
 

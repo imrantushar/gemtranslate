@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\EditorContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\EditorContext;
 
 /**
  * Swaps post fields (title, content, excerpt) for the current language via

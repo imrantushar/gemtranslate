@@ -1,15 +1,15 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
-use GemTranslate\Translation\LayoutItems;
-use GemTranslate\Translation\LayoutTranslator;
-use GemTranslate\Translation\LayoutVariants;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
+use GemMultilingual\Translation\LayoutItems;
+use GemMultilingual\Translation\LayoutTranslator;
+use GemMultilingual\Translation\LayoutVariants;
 
 /**
  * Site-wide layout translation: template parts, synced patterns, navigation.
@@ -93,9 +93,9 @@ class Layout extends Controller {
 	}
 
 	public function variants( $request ) {
-		$part = (string) $request->get_param( 'part' );
+		$part = sanitize_text_field( (string) $request->get_param( 'part' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have country layouts.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_request', __( 'Only template parts can have country layouts.', 'gem-multilingual' ), 422 );
 		}
 		$id      = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$choices = [];
@@ -112,9 +112,9 @@ class Layout extends Controller {
 
 	public function save_variants( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have country layouts.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_request', __( 'Only template parts can have country layouts.', 'gem-multilingual' ), 422 );
 		}
 		$id    = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$rules = LayoutVariants::save( $id, is_array( $body['rules'] ?? null ) ? $body['rules'] : [] );
@@ -124,15 +124,15 @@ class Layout extends Controller {
 	/** Give one language (and optional country) its own copy of a template part. */
 	public function create_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_request', __( 'Only template parts can have a custom layout.', 'gem-multilingual' ), 422 );
 		}
 		$id   = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
 		$rule = LayoutVariants::create_custom(
 			$id,
-			(string) ( $body['lang'] ?? '' ),
-			(string) ( $body['country'] ?? '' ),
+			sanitize_key( $body['lang'] ?? '' ),
+			sanitize_text_field( (string) ( $body['country'] ?? '' ) ),
 			'blank' === ( $body['start'] ?? '' ) ? 'blank' : 'copy'
 		);
 		if ( is_wp_error( $rule ) ) {
@@ -145,12 +145,12 @@ class Layout extends Controller {
 	/** Back to the shared layout. The copy stays in the Site Editor. */
 	public function remove_custom( $request ) {
 		$body = $request->get_json_params() ?: $request->get_params();
-		$part = (string) ( $body['part'] ?? '' );
+		$part = sanitize_text_field( (string) ( $body['part'] ?? '' ) );
 		if ( 0 !== strpos( $part, LayoutItems::TYPE_TEMPLATE_PART . ':' ) ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Only template parts can have a custom layout.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_request', __( 'Only template parts can have a custom layout.', 'gem-multilingual' ), 422 );
 		}
 		$id = substr( $part, strlen( LayoutItems::TYPE_TEMPLATE_PART ) + 1 );
-		return $this->ok( LayoutVariants::remove_custom( $id, (string) ( $body['lang'] ?? '' ), (string) ( $body['country'] ?? '' ) ) );
+		return $this->ok( LayoutVariants::remove_custom( $id, sanitize_key( $body['lang'] ?? '' ), sanitize_text_field( (string) ( $body['country'] ?? '' ) ) ) );
 	}
 
 	public function items() {
@@ -177,15 +177,15 @@ class Layout extends Controller {
 	public function units( $request ) {
 		$lang = strtolower( (string) $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
 		$units = LayoutItems::units(
-			(string) $request->get_param( 'id' ),
+			sanitize_text_field( (string) $request->get_param( 'id' ) ),
 			$lang,
 			CountryContext::normalize( $request->get_param( 'country' ) )
 		);
 		if ( null === $units ) {
-			return $this->fail( 'gtrans_not_found', __( 'Layout item not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Layout item not found.', 'gem-multilingual' ), 404 );
 		}
 		return $this->ok( $units, [ 'count' => count( $units ) ] );
 	}
@@ -193,7 +193,7 @@ class Layout extends Controller {
 	public function save( $request ) {
 		$lang = strtolower( (string) $request['lang'] );
 		if ( ! Context::is_active( $lang ) || Context::default_code() === $lang ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Pick an active, non-default language.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Pick an active, non-default language.', 'gem-multilingual' ), 422 );
 		}
 		$body    = $request->get_json_params() ?: $request->get_params();
 		$country = CountryContext::normalize( $body['country'] ?? '' );
@@ -210,15 +210,15 @@ class Layout extends Controller {
 				continue;
 			}
 			if ( ! LayoutTranslator::save( $source, $lang, (string) ( $unit['translation'] ?? '' ), false, $country ) ) {
-				return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+				return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 			}
 			$saved++;
 		}
 		if ( 0 === $saved ) {
-			return $this->fail( 'gtrans_bad_request', __( 'Missing source text.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_bad_request', __( 'Missing source text.', 'gem-multilingual' ), 422 );
 		}
 		// A layout string appears on every page: purge the page cache once.
-		do_action( 'gtrans_translation_saved', 0 );
+		do_action( 'gemml_translation_saved', 0 );
 		return $this->ok( [ 'saved' => $saved, 'language_code' => $lang, 'country_code' => $country ] );
 	}
 }

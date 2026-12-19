@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -69,8 +69,8 @@ class BlockUnits {
 			];
 		};
 
-		$add( PostFieldTranslator::PATH_TITLE, 'plain', 'post:title', __( 'Title', 'gemtranslate' ), (string) $post->post_title );
-		$add( PostFieldTranslator::PATH_EXCERPT, 'plain', 'post:excerpt', __( 'Excerpt', 'gemtranslate' ), (string) $post->post_excerpt );
+		$add( PostFieldTranslator::PATH_TITLE, 'plain', 'post:title', __( 'Title', 'gem-multilingual' ), (string) $post->post_title );
+		$add( PostFieldTranslator::PATH_EXCERPT, 'plain', 'post:excerpt', __( 'Excerpt', 'gem-multilingual' ), (string) $post->post_excerpt );
 
 		if ( self::BUILDER_ELEMENTOR === $builder ) {
 			foreach ( ElementorTranslator::extract( ElementorTranslator::get_tree( $post->ID ) ) as $f ) {
@@ -79,7 +79,7 @@ class BlockUnits {
 					$f['id'],
 					$is_image ? 'image' : 'setting',
 					$f['widget'],
-					$is_image ? ucwords( str_replace( [ '-', '_' ], ' ', $f['widget'] ) ) . ' · ' . __( 'image', 'gemtranslate' ) : self::elementor_label( $f['widget'], $f['setting'] ),
+					$is_image ? ucwords( str_replace( [ '-', '_' ], ' ', $f['widget'] ) ) . ' · ' . __( 'image', 'gem-multilingual' ) : self::elementor_label( $f['widget'], $f['setting'] ),
 					$f['value']
 				);
 			}
@@ -88,7 +88,7 @@ class BlockUnits {
 				$add( $f['path'], $f['kind'], $f['block'], self::block_label( $f['block'], $f['kind'], $f['attr'] ), $f['value'] );
 			}
 		} elseif ( '' !== (string) $post->post_content ) {
-			$add( PostFieldTranslator::PATH_BODY, 'plain', 'post:body', __( 'Body (classic)', 'gemtranslate' ), (string) $post->post_content );
+			$add( PostFieldTranslator::PATH_BODY, 'plain', 'post:body', __( 'Body (classic)', 'gem-multilingual' ), (string) $post->post_content );
 		}
 
 		return [

@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\StringScanner;
+namespace GemMultilingual\StringScanner;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Translation\StringTranslator;
+use GemMultilingual\Translation\StringTranslator;
 
 /**
  * Walks plugin/theme directories, extracts gettext calls, registers them.

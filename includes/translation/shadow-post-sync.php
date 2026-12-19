@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\EditorContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\EditorContext;
 
 /**
  * Glue between custom-layout translations and the real WP post that backs them.
@@ -32,9 +32,9 @@ use GemTranslate\Translation\EditorContext;
  */
 class ShadowPostSync {
 
-	const META_SOURCE   = '_gtrans_translation_of';
-	const META_LANG     = '_gtrans_lang';
-	const META_COUNTRY  = '_gtrans_country';
+	const META_SOURCE   = '_gemml_translation_of';
+	const META_LANG     = '_gemml_lang';
+	const META_COUNTRY  = '_gemml_country';
 
 	public static function init() {
 		add_action( 'save_post', [ __CLASS__, 'on_shadow_saved' ], 30, 3 );
@@ -198,7 +198,7 @@ class ShadowPostSync {
 		}
 		// Case 2: a source is being deleted → trash all of its shadows.
 		global $wpdb;
-		$table = \GemTranslate\Helper::table( 'post_translations' );
+		$table = \GemMultilingual\Helper::table( 'post_translations' );
 		$shadows = $wpdb->get_col(
 			$wpdb->prepare( "SELECT shadow_post_id FROM $table WHERE post_id = %d AND shadow_post_id > 0", (int) $post_id )
 		);
@@ -330,7 +330,7 @@ class ShadowPostSync {
 		if ( current_user_can( 'edit_post', $post_id ) ) {
 			return $response;
 		}
-		return new \WP_Error( 'rest_post_invalid_id', __( 'Invalid post ID.', 'gemtranslate' ), [ 'status' => 404 ] );
+		return new \WP_Error( 'rest_post_invalid_id', __( 'Invalid post ID.', 'gem-multilingual' ), [ 'status' => 404 ] );
 	}
 
 	/**
@@ -374,6 +374,6 @@ class ShadowPostSync {
 		if ( '' !== $country ) {
 			$tag .= '-' . strtolower( $country );
 		}
-		return sanitize_title( $base . '--gtrans-' . $tag );
+		return sanitize_title( $base . '--gemml-' . $tag );
 	}
 }

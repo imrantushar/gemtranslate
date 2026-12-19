@@ -1,14 +1,14 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Custom autoloader for the GemTranslate namespace.
+ * Custom autoloader for the GemMultilingual namespace.
  *
- * Maps `GemTranslate\Foo\BarBaz` -> `includes/foo/bar-baz.php`
+ * Maps `GemMultilingual\Foo\BarBaz` -> `includes/foo/bar-baz.php`
  * (CamelCase -> kebab-case, backslash -> directory separator, lowercase).
  *
  * Patterned after Academy LMS's autoloader. No Composer required.
@@ -28,8 +28,8 @@ class Autoload {
 
 	/**
 	 * Register a directory for a namespace. Multiple directories may be added
-	 * for the SAME namespace — this is how gemtranslate-pro maps its own
-	 * `GemTranslate\*` classes onto a second directory while keeping the free
+	 * for the SAME namespace — this is how gem-multilingual-pro maps its own
+	 * `GemMultilingual\*` classes onto a second directory while keeping the free
 	 * plugin's classes resolvable. Directories are searched in registration
 	 * order; the first readable file wins.
 	 */
@@ -63,7 +63,7 @@ class Autoload {
 	}
 
 	public function __construct() {
-		$this->add_namespace_directory( 'GemTranslate', GTRANS_INCLUDES_DIR_PATH );
+		$this->add_namespace_directory( 'GemMultilingual', GEMML_INCLUDES_DIR_PATH );
 		spl_autoload_register( [ $this, 'autoload' ] );
 	}
 }
