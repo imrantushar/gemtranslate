@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { HashRouter } from 'react-router-dom';
 
 import App from './App';
+import './shared';
 import { queryClient } from './lib/query-client';
 import { store } from './lib/store';
 import './styles/main.css';

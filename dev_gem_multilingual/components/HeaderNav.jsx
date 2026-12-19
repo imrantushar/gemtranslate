@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import clsx from 'clsx';
 
 import Icon from './Icon';
-import { NAV, MORE_PATHS, navMatches, useSubmenus } from './nav';
+import { getNav, getMorePaths, navMatches, useSubmenus } from './nav';
 
 const ITEM =
 	'gemml-bare gemml-flex gemml-items-center gemml-gap-2 gemml-whitespace-nowrap gemml-rounded-md gemml-border gemml-border-solid gemml-px-3 gemml-py-2 gemml-text-sm gemml-font-medium gemml-no-underline gemml-transition-colors';
@@ -53,6 +53,8 @@ function MenuLink({ to, active, children }) {
 export default function HeaderNav() {
 	const { pathname, search } = useLocation();
 	const submenus = useSubmenus();
+	const NAV = getNav();
+	const MORE_PATHS = getMorePaths();
 	const [openKey, setOpenKey] = useState(null);
 	const wrap = useRef(null);
 
@@ -99,6 +101,7 @@ export default function HeaderNav() {
 				<NavLink key={item.to} to={item.to} className={clsx(ITEM, active ? ON : OFF)}>
 					<Icon name={item.icon} size={16} />
 					{item.label()}
+					{item.Badge && <item.Badge />}
 				</NavLink>
 			);
 		}
@@ -115,6 +118,7 @@ export default function HeaderNav() {
 				>
 					<Icon name={item.icon} size={16} />
 					{item.label()}
+					{item.Badge && <item.Badge />}
 					<span className={clsx('gemml-flex gemml-transition-transform', open ? 'gemml--rotate-90' : 'gemml-rotate-90')}>
 						<Icon name="chevron" size={12} />
 					</span>
@@ -124,6 +128,7 @@ export default function HeaderNav() {
 						{kids.map((child) => (
 							<MenuLink key={child.key} to={child.to} active={childActive(child)}>
 								{child.label}
+								{child.Badge && <child.Badge />}
 							</MenuLink>
 						))}
 					</Panel>
