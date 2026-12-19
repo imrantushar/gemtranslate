@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T05:13:35+00:00\n"
+"POT-Creation-Date: 2026-12-19T05:26:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gem-multilingual\n"
@@ -17,19 +17,13 @@ msgstr ""
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: gem-multilingual.php
-#: includes/admin/admin-menu.php:28
-#: includes/admin/admin-menu.php:29
+#: includes/admin/admin-menu.php:19
+#: includes/admin/admin-menu.php:20
 #: includes/admin/profile-field.php:40
 #: dev_gem_multilingual/components/HeaderNav.jsx:162
 #: dev_gem_multilingual/editor/index.jsx:57
 #: dev_gem_multilingual/editor/index.jsx:121
 msgid "GemMultilingual"
-msgstr ""
-
-#. Plugin URI of the plugin
-#. Author URI of the plugin
-#: gem-multilingual.php
-msgid "https://gemtranslate.com"
 msgstr ""
 
 #. Description of the plugin
@@ -41,19 +35,19 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/admin-menu.php:52
-#: includes/admin/admin-menu.php:53
+#: includes/admin/admin-menu.php:43
+#: includes/admin/admin-menu.php:44
 #: dev_gem_multilingual/components/nav.js:38
 msgid "My assignments"
 msgstr ""
 
-#: includes/admin/admin-menu.php:62
+#: includes/admin/admin-menu.php:53
 #: dev_gem_multilingual/components/nav.js:12
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:100
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/admin-menu.php:63
+#: includes/admin/admin-menu.php:54
 #: includes/frontend/floating-switcher.php:122
 #: dev_gem_multilingual/components/nav.js:13
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:145
@@ -64,20 +58,20 @@ msgstr ""
 msgid "Languages"
 msgstr ""
 
-#: includes/admin/admin-menu.php:64
+#: includes/admin/admin-menu.php:55
 #: dev_gem_multilingual/components/nav.js:14
 #: dev_gem_multilingual/containers/Posts/index.jsx:57
 msgid "Posts & Pages"
 msgstr ""
 
-#: includes/admin/admin-menu.php:65
+#: includes/admin/admin-menu.php:56
 #: dev_gem_multilingual/components/nav.js:15
 #: dev_gem_multilingual/containers/Terms/index.jsx:80
 #: dev_gem_multilingual/containers/Terms/index.jsx:88
 msgid "Taxonomies"
 msgstr ""
 
-#: includes/admin/admin-menu.php:66
+#: includes/admin/admin-menu.php:57
 #: dev_gem_multilingual/components/nav.js:16
 #: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:107
 #: dev_gem_multilingual/containers/Strings/PackageList.jsx:114
@@ -87,13 +81,13 @@ msgstr ""
 msgid "Strings"
 msgstr ""
 
-#: includes/admin/admin-menu.php:67
+#: includes/admin/admin-menu.php:58
 #: dev_gem_multilingual/components/nav.js:17
 #: dev_gem_multilingual/containers/Menus/index.jsx:72
 msgid "Menus"
 msgstr ""
 
-#: includes/admin/admin-menu.php:68
+#: includes/admin/admin-menu.php:59
 #: dev_gem_multilingual/components/nav.js:18
 #: dev_gem_multilingual/components/nav.js:97
 #: dev_gem_multilingual/containers/Patterns/index.jsx:79
@@ -101,29 +95,24 @@ msgstr ""
 msgid "Patterns"
 msgstr ""
 
-#: includes/admin/admin-menu.php:69
+#: includes/admin/admin-menu.php:60
 #: dev_gem_multilingual/App.jsx:96
 #: dev_gem_multilingual/components/nav.js:21
 #: dev_gem_multilingual/containers/Translators/index.jsx:55
 msgid "Translators"
 msgstr ""
 
-#: includes/admin/admin-menu.php:70
+#: includes/admin/admin-menu.php:61
 #: dev_gem_multilingual/components/nav.js:29
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/admin-menu.php:71
+#: includes/admin/admin-menu.php:62
 #: dev_gem_multilingual/components/nav.js:33
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/admin-menu.php:99
-#: includes/admin/admin-menu.php:100
-msgid "Get Pro"
-msgstr ""
-
-#: includes/admin/admin-menu.php:146
+#: includes/admin/admin-menu.php:81
 msgid "GemMultilingual requires JavaScript to manage translations."
 msgstr ""
 
@@ -667,7 +656,7 @@ msgid "Invalid post ID."
 msgstr ""
 
 #: dev_gem_multilingual/App.jsx:97
-#: dev_gem_multilingual/lib/proFeatures.js:25
+#: dev_gem_multilingual/lib/proFeatures.js:23
 msgid "Translator roles & contributor workflow"
 msgstr ""
 
@@ -698,7 +687,7 @@ msgid "Import & Export"
 msgstr ""
 
 #: dev_gem_multilingual/App.jsx:131
-#: dev_gem_multilingual/lib/proFeatures.js:37
+#: dev_gem_multilingual/lib/proFeatures.js:35
 msgid "XLIFF & CSV import / export"
 msgstr ""
 
@@ -1103,38 +1092,18 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: dev_gem_multilingual/components/ProGate.jsx:21
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:31
+#: dev_gem_multilingual/components/ProGate.jsx:13
 msgid "Pro"
 msgstr ""
 
-#: dev_gem_multilingual/components/ProGate.jsx:66
-msgid "Upgrade to unlock this feature!"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:74
-msgid "Upgrade Now"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:96
+#: dev_gem_multilingual/components/ProGate.jsx:32
 msgid "This is a Pro feature"
 msgstr ""
 
 #. translators: %s: feature name.
-#: dev_gem_multilingual/components/ProGate.jsx:128
+#: dev_gem_multilingual/components/ProGate.jsx:63
 #, js-format
 msgid "Unlock %s with GemMultilingual Pro"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:159
-msgid "Ready to go further?"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:162
-msgid "Upgrade to GemMultilingual Pro to unlock this and every other Pro feature."
 msgstr ""
 
 #: dev_gem_multilingual/components/SearchBox.jsx:48
@@ -3871,91 +3840,91 @@ msgstr ""
 msgid "Use this image"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:13
+#: dev_gem_multilingual/lib/proFeatures.js:11
 msgid "Advanced multilingual SEO"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:14
+#: dev_gem_multilingual/lib/proFeatures.js:12
 msgid "Rank in every language. Translate titles, meta descriptions and social cards, with Yoast and Rank Math built in."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:19
+#: dev_gem_multilingual/lib/proFeatures.js:17
 msgid "Translated meta"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:19
+#: dev_gem_multilingual/lib/proFeatures.js:17
 msgid "Per-language SEO titles, descriptions and Open Graph tags."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:20
+#: dev_gem_multilingual/lib/proFeatures.js:18
 msgid "Yoast & Rank Math bridges"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:20
+#: dev_gem_multilingual/lib/proFeatures.js:18
 msgid "Keep your SEO plugin and your translations in sync automatically."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:21
+#: dev_gem_multilingual/lib/proFeatures.js:19
 msgid "hreflang & sitemaps"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:21
+#: dev_gem_multilingual/lib/proFeatures.js:19
 msgid "Language alternates and per-language sitemap entries for search engines."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:26
+#: dev_gem_multilingual/lib/proFeatures.js:24
 msgid "Bring in human translators with exactly the access they need, and track contributor work through completion."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:31
+#: dev_gem_multilingual/lib/proFeatures.js:29
 msgid "Scoped access"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:31
+#: dev_gem_multilingual/lib/proFeatures.js:29
 msgid "Limit each translator to specific languages."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:32
+#: dev_gem_multilingual/lib/proFeatures.js:30
 msgid "Contributor work"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:32
+#: dev_gem_multilingual/lib/proFeatures.js:30
 msgid "Assign content, add notes and follow progress in one place."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:33
+#: dev_gem_multilingual/lib/proFeatures.js:31
 msgid "Email notifications"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:33
+#: dev_gem_multilingual/lib/proFeatures.js:31
 msgid "Translators are notified when work is assigned or completed."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:38
+#: dev_gem_multilingual/lib/proFeatures.js:36
 msgid "Work with external translators and CAT tools. Export, translate offline, and import the result back."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:43
+#: dev_gem_multilingual/lib/proFeatures.js:41
 msgid "XLIFF 2.1"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:43
+#: dev_gem_multilingual/lib/proFeatures.js:41
 msgid "The standard exchange format for translation tools and agencies."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:44
+#: dev_gem_multilingual/lib/proFeatures.js:42
 msgid "CSV"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:44
+#: dev_gem_multilingual/lib/proFeatures.js:42
 msgid "A simple spreadsheet route for strings and posts."
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:45
+#: dev_gem_multilingual/lib/proFeatures.js:43
 msgid "Round-trip safe"
 msgstr ""
 
-#: dev_gem_multilingual/lib/proFeatures.js:45
+#: dev_gem_multilingual/lib/proFeatures.js:43
 msgid "Import matches rows back to their source content."
 msgstr ""
 

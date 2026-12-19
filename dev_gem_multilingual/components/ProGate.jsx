@@ -1,27 +1,9 @@
-import { useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 
 import { hasFeature } from '../hooks/useFeatures';
-import { getProFeature, UPGRADE_URL } from '../lib/proFeatures';
+import { getProFeature } from '../lib/proFeatures';
 import Icon from './Icon';
 import Card from './Card';
-
-const ORANGE = 'gemml-bg-[#F97316] hover:gemml-bg-[#ea6a0c]';
-
-/** Orange "Upgrade to Pro" button — GemCRM's promo CTA. */
-export function UpgradeButton({ children, className = '' }) {
-	return (
-		<a
-			href={UPGRADE_URL}
-			target="_blank"
-			rel="noopener noreferrer"
-			className={`gemml-inline-flex gemml-w-fit gemml-items-center gemml-gap-2 gemml-rounded gemml-px-4 gemml-py-2.5 gemml-text-sm gemml-font-medium gemml-text-white gemml-no-underline visited:gemml-text-white hover:gemml-text-white ${ORANGE} ${className}`}
-		>
-			<Icon name="crown" size={14} />
-			{children || __('Upgrade to Pro', 'gem-multilingual')}
-		</a>
-	);
-}
 
 /** Small orange "PRO" pill with a crown, for sidebar items and tabs. */
 export function ProBadge() {
@@ -29,52 +11,6 @@ export function ProBadge() {
 		<span className="gemml-ml-auto gemml-inline-flex gemml-items-center gemml-gap-1 gemml-rounded gemml-bg-[#F97316] gemml-px-1.5 gemml-py-0.5 gemml-text-[10px] gemml-font-semibold gemml-uppercase gemml-leading-none gemml-text-white">
 			<Icon name="crown" size={10} />
 			{__('Pro', 'gem-multilingual')}
-		</span>
-	);
-}
-
-/**
- * Hover tooltip for a locked control: feature name, Pro badge, blurb and an
- * "Upgrade Now" button (GemCRM's ProUpgradeTooltip).
- */
-export function ProUpgradeTooltip({ name, description, children }) {
-	const [show, setShow] = useState(false);
-	const timer = useRef(null);
-	const open = () => {
-		clearTimeout(timer.current);
-		setShow(true);
-	};
-	const close = () => {
-		timer.current = setTimeout(() => setShow(false), 120);
-	};
-
-	return (
-		<span className="gemml-relative gemml-inline-flex" onMouseEnter={open} onMouseLeave={close}>
-			{children}
-			{show && (
-				<span
-					className="gemml-absolute gemml-bottom-7 gemml-right-0 gemml-flex gemml-w-[220px] gemml-flex-col gemml-items-center gemml-gap-3 gemml-rounded-lg gemml-border gemml-border-edge gemml-bg-surface gemml-p-4"
-					style={{ zIndex: 10000, boxShadow: '0 8px 24px rgba(0,0,0,0.15)' }}
-					onMouseEnter={open}
-					onMouseLeave={close}
-				>
-					<span className="gemml-flex gemml-flex-wrap gemml-items-center gemml-justify-center gemml-gap-2">
-						<strong className="gemml-text-center gemml-text-base gemml-text-ink">{name}</strong>
-						<ProBadge />
-					</span>
-					<span className="gemml-text-center gemml-text-sm gemml-text-muted">
-						{description || __('Upgrade to unlock this feature!', 'gem-multilingual')}
-					</span>
-					<a
-						href={UPGRADE_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="gemml-flex gemml-h-9 gemml-w-full gemml-items-center gemml-justify-center gemml-rounded gemml-bg-primary gemml-text-sm gemml-font-medium gemml-text-white gemml-no-underline visited:gemml-text-white hover:gemml-text-white hover:gemml-opacity-90"
-					>
-						{__('Upgrade Now', 'gem-multilingual')}
-					</a>
-				</span>
-			)}
 		</span>
 	);
 }
@@ -102,15 +38,14 @@ export function UpsellCard({ title, description }) {
 						)}
 					</div>
 				</div>
-				<UpgradeButton />
 			</div>
 		</Card>
 	);
 }
 
 /**
- * Full-page promo (GemCRM "Unlock X with Pro"): headline + upgrade button,
- * a grid of benefit cards, and a closing call to action.
+ * Full-page promo (GemCRM "Unlock X with Pro"): headline
+ * and a grid of benefit cards.
  */
 export function ProPromo({ feature, header, title, description }) {
 	const info = getProFeature(feature) || {};
@@ -131,7 +66,6 @@ export function ProPromo({ feature, header, title, description }) {
 					</h1>
 					{body && <p className="gemml-m-0 gemml-text-sm gemml-text-muted">{body}</p>}
 				</div>
-				<UpgradeButton />
 			</div>
 
 			{items.length > 0 && (
@@ -151,18 +85,6 @@ export function ProPromo({ feature, header, title, description }) {
 				</div>
 			)}
 
-			<div className="gemml-flex gemml-flex-col gemml-items-center gemml-justify-center gemml-rounded-lg gemml-border gemml-border-edge gemml-bg-surface gemml-px-8 gemml-py-14 gemml-text-center">
-				<span className="gemml-flex gemml-h-14 gemml-w-14 gemml-items-center gemml-justify-center gemml-rounded-full gemml-bg-primary-light gemml-text-primary">
-					<Icon name="crown" size={26} />
-				</span>
-				<h2 className="gemml-m-0 gemml-my-3.5 gemml-text-3xl gemml-font-bold gemml-text-ink">
-					{__('Ready to go further?', 'gem-multilingual')}
-				</h2>
-				<p className="gemml-m-0 gemml-mx-auto gemml-mb-8 gemml-max-w-[520px] gemml-text-base gemml-text-muted">
-					{__('Upgrade to GemMultilingual Pro to unlock this and every other Pro feature.', 'gem-multilingual')}
-				</p>
-				<UpgradeButton />
-			</div>
 		</div>
 	);
 }

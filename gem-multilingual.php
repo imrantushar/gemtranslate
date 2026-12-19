@@ -1,11 +1,9 @@
 <?php
 /*
  * Plugin Name:		GemMultilingual
- * Plugin URI:		https://gemtranslate.com
  * Description:		AI-first multilingual platform for WordPress. Fast, modern, and developer-friendly.
  * Version:			1.0.0
  * Author:			GemMultilingual
- * Author URI:		https://gemtranslate.com
  * License:			GPL-3.0+
  * License URI:		http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain:		gem-multilingual

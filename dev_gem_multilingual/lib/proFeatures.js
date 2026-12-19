@@ -5,8 +5,6 @@ import { __ } from '@wordpress/i18n';
  * includes/functions.php). Drives the full-page promo shown by <ProGate>.
  * `items` are the benefit cards: { icon (components/Icon name), title, desc }.
  */
-export const UPGRADE_URL = 'https://gemtranslate.com/pro';
-
 export function getProFeature(key) {
 	const all = {
 		seo_advanced: {

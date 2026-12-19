@@ -413,9 +413,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-bottom-6{
 	bottom: 1.5rem;
 }
-#gem-multilingual-admin-root .gemml-bottom-7{
-	bottom: 1.75rem;
-}
 #gem-multilingual-admin-root .gemml-left-0{
 	right: 0px;
 }
@@ -504,10 +501,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-my-1\.5{
 	margin-top: 0.375rem;
 	margin-bottom: 0.375rem;
-}
-#gem-multilingual-admin-root .gemml-my-3\.5{
-	margin-top: 0.875rem;
-	margin-bottom: 0.875rem;
 }
 #gem-multilingual-admin-root .-gemml-ml-px{
 	margin-right: -1px;
@@ -620,9 +613,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-h-12{
 	height: 3rem;
 }
-#gem-multilingual-admin-root .gemml-h-14{
-	height: 3.5rem;
-}
 #gem-multilingual-admin-root .gemml-h-16{
 	height: 4rem;
 }
@@ -720,9 +710,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-w-12{
 	width: 3rem;
 }
-#gem-multilingual-admin-root .gemml-w-14{
-	width: 3.5rem;
-}
 #gem-multilingual-admin-root .gemml-w-16{
 	width: 4rem;
 }
@@ -783,9 +770,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-w-\[110px\]{
 	width: 110px;
 }
-#gem-multilingual-admin-root .gemml-w-\[220px\]{
-	width: 220px;
-}
 #gem-multilingual-admin-root .gemml-w-\[230px\]{
 	width: 230px;
 }
@@ -803,10 +787,6 @@ input:where([type='file']):focus{
 }
 #gem-multilingual-admin-root .gemml-w-\[min\(600px\,calc\(100vw-32px\)\)\]{
 	width: min(600px, calc(100vw - 32px));
-}
-#gem-multilingual-admin-root .gemml-w-fit{
-	width: -moz-fit-content;
-	width: fit-content;
 }
 #gem-multilingual-admin-root .gemml-w-full{
 	width: 100%;
@@ -846,9 +826,6 @@ input:where([type='file']):focus{
 }
 #gem-multilingual-admin-root .gemml-max-w-\[360px\]{
 	max-width: 360px;
-}
-#gem-multilingual-admin-root .gemml-max-w-\[520px\]{
-	max-width: 520px;
 }
 #gem-multilingual-admin-root .gemml-max-w-\[560px\]{
 	max-width: 560px;
@@ -1380,10 +1357,6 @@ input:where([type='file']):focus{
 	padding-right: 1.5rem;
 	padding-left: 1.5rem;
 }
-#gem-multilingual-admin-root .gemml-px-8{
-	padding-right: 2rem;
-	padding-left: 2rem;
-}
 #gem-multilingual-admin-root .gemml-py-0\.5{
 	padding-top: 0.125rem;
 	padding-bottom: 0.125rem;
@@ -1399,10 +1372,6 @@ input:where([type='file']):focus{
 #gem-multilingual-admin-root .gemml-py-12{
 	padding-top: 3rem;
 	padding-bottom: 3rem;
-}
-#gem-multilingual-admin-root .gemml-py-14{
-	padding-top: 3.5rem;
-	padding-bottom: 3.5rem;
 }
 #gem-multilingual-admin-root .gemml-py-16{
 	padding-top: 4rem;
@@ -2175,18 +2144,11 @@ body:has(.gemml-onboarding) {
 	border-top-left-radius: 0.25rem;
 	border-bottom-left-radius: 0.25rem;
 }
-#gem-multilingual-admin-root .visited\:gemml-text-white:visited{
-	color: rgb(255 255 255 );
-}
 #gem-multilingual-admin-root .hover\:gemml-border-danger:hover{
 	border-color: var(--gemml-error);
 }
 #gem-multilingual-admin-root .hover\:gemml-border-primary:hover{
 	border-color: var(--gemml-primary-color);
-}
-#gem-multilingual-admin-root .hover\:gemml-bg-\[\#ea6a0c\]:hover{
-	--tw-bg-opacity: 1;
-	background-color: rgb(234 106 12 / var(--tw-bg-opacity, 1));
 }
 #gem-multilingual-admin-root .hover\:gemml-bg-body:hover{
 	background-color: var(--gemml-body-background);
