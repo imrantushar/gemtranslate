@@ -4,10 +4,7 @@ import { __ } from '@wordpress/i18n';
 import clsx from 'clsx';
 
 import Icon from './Icon';
-import { ProBadge } from './ProGate';
 import { NAV, MORE_PATHS, navMatches, useSubmenus } from './nav';
-import { useAssignmentCounts } from '../hooks/useAssignments';
-import { hasFeature } from '../hooks/useFeatures';
 
 const ITEM =
 	'gemml-bare gemml-flex gemml-items-center gemml-gap-2 gemml-whitespace-nowrap gemml-rounded-md gemml-border gemml-border-solid gemml-px-3 gemml-py-2 gemml-text-sm gemml-font-medium gemml-no-underline gemml-transition-colors';
@@ -56,8 +53,6 @@ function MenuLink({ to, active, children }) {
 export default function HeaderNav() {
 	const { pathname, search } = useLocation();
 	const submenus = useSubmenus();
-	const assignmentCounts = useAssignmentCounts();
-	const openAssignments = assignmentCounts.data?.open ?? 0;
 	const [openKey, setOpenKey] = useState(null);
 	const wrap = useRef(null);
 
@@ -95,14 +90,6 @@ export default function HeaderNav() {
 		const cur = params.get(child.param);
 		return cur ? cur === child.key : !!child.isDefault;
 	};
-
-	const Badge = ({ item }) =>
-		item.badge === 'assignments' && openAssignments > 0 ? (
-			<span className="gemml-rounded-full gemml-bg-primary-light gemml-px-2 gemml-py-0.5 gemml-text-11 gemml-font-medium gemml-text-primary">
-				{openAssignments}
-			</span>
-		) : null;
-
 	const renderItem = (item) => {
 		const kids = item.children ? submenus[item.children] : null;
 		const active = navMatches(item, pathname);
@@ -112,8 +99,6 @@ export default function HeaderNav() {
 				<NavLink key={item.to} to={item.to} className={clsx(ITEM, active ? ON : OFF)}>
 					<Icon name={item.icon} size={16} />
 					{item.label()}
-					<Badge item={item} />
-					{item.pro && !hasFeature(item.pro) && <ProBadge />}
 				</NavLink>
 			);
 		}
@@ -139,12 +124,6 @@ export default function HeaderNav() {
 						{kids.map((child) => (
 							<MenuLink key={child.key} to={child.to} active={childActive(child)}>
 								{child.label}
-								{child.pro && !hasFeature(child.pro) && <ProBadge />}
-								{child.badge === 'assignments' && openAssignments > 0 && (
-									<span className="gemml-rounded-full gemml-bg-primary-light gemml-px-2 gemml-py-0.5 gemml-text-11 gemml-font-medium gemml-text-primary">
-										{openAssignments}
-									</span>
-								)}
 							</MenuLink>
 						))}
 					</Panel>
@@ -196,13 +175,11 @@ export default function HeaderNav() {
 														<Icon name={item.icon} size={14} />
 														{item.label()}
 													</span>
-													{item.pro && !hasFeature(item.pro) && <ProBadge />}
 												</MenuLink>
 											)}
 											{kids?.map((child) => (
 												<MenuLink key={child.key} to={child.to} active={pathname === child.to}>
 													<span className="gemml-pl-6">{child.label}</span>
-													{child.pro && !hasFeature(child.pro) && <ProBadge />}
 												</MenuLink>
 											))}
 										</div>

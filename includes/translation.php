@@ -16,6 +16,5 @@ class Translation {
 		Translation\ClassicLayout::init();
 		Translation\ShadowPostSync::init();
 		Translation\ElementorTranslator::init();
-		// MetaTranslator (custom fields/ACF) is Pro — registered by gem-multilingual-pro on `gemml_init`.
 	}
 }

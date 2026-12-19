@@ -10,7 +10,6 @@ use GemMultilingual\Language\Context;
 use GemMultilingual\Translation\BlockParser;
 use GemMultilingual\Translation\BlockUnits;
 use GemMultilingual\Translation\ElementorTranslator;
-use GemMultilingual\Translation\MetaTranslator;
 use GemMultilingual\Translation\PostFieldTranslator;
 use GemMultilingual\Translation\ShadowPostSync;
 use GemMultilingual\Translation\TranslationLoader;
@@ -147,28 +146,6 @@ class PostTranslations extends Controller {
 				[
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'list_variants' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
-				[
-					'methods'             => \WP_REST_Server::CREATABLE,
-					'callback'            => [ $this, 'create_variant' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
-			]
-		);
-
-		register_rest_route(
-			$this->namespace,
-			'/' . $this->rest_base . '/(?P<id>\d+)/meta-translations/(?P<lang>[a-z0-9\-]{2,10})',
-			[
-				[
-					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_meta' ],
-					'permission_callback' => [ $this, 'permissions_translate_post' ],
-				],
-				[
-					'methods'             => 'PUT',
-					'callback'            => [ $this, 'save_meta' ],
 					'permission_callback' => [ $this, 'permissions_translate_post' ],
 				],
 			]
@@ -794,106 +771,6 @@ class PostTranslations extends Controller {
 		$rows    = TranslationLoader::variants_for_post( $post_id, $lang );
 		$out     = array_map( [ $this, 'prepare_translation_row' ], $rows );
 		return $this->ok( $out );
-	}
-
-	public function create_variant( $request ) {
-		if ( $err = $this->require_pro( 'country_variants' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		$body    = $request->get_json_params() ?: $request->get_params();
-		$country = strtoupper( (string) ( $body['country_code'] ?? '' ) );
-		if ( ! preg_match( '/^[A-Z]{2}$/', $country ) ) {
-			return $this->fail( 'gemml_invalid_country', __( 'country_code must be an ISO 3166-1 alpha-2 code.', 'gem-multilingual' ), 422 );
-		}
-		// Seed from the language-default row if one exists.
-		$seed = null;
-		foreach ( TranslationLoader::variants_for_post( $post_id, $lang ) as $row ) {
-			if ( '' === (string) $row['country_code'] ) {
-				$seed = $row;
-				break;
-			}
-		}
-		$ok = TranslationLoader::save_translation(
-			$post_id,
-			$lang,
-			[
-				'title'            => $seed['title']   ?? '',
-				'content'          => $seed['content'] ?? '',
-				'excerpt'          => $seed['excerpt'] ?? '',
-				'slug'             => $seed['slug']    ?? '',
-				'status'           => $seed['status']  ?? 'publish',
-				'country_code'     => $country,
-				'translation_mode' => $seed['translation_mode'] ?? TranslationLoader::MODE_STRING_ONLY,
-			]
-		);
-		if ( ! $ok ) {
-			return $this->fail( 'gemml_save_failed', __( 'Could not create country variant.', 'gem-multilingual' ), 500 );
-		}
-		return $this->list_variants( $request );
-	}
-
-	// -----------------------------------------------------------------------
-	// Custom meta (unchanged)
-	// -----------------------------------------------------------------------
-
-	public function get_meta( $request ) {
-		if ( $err = $this->require_pro( 'custom_fields' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		if ( ! get_post( $post_id ) && ! self::get_academy_hp_lesson_as_post( $post_id ) ) {
-			return $this->fail( 'gemml_not_found', __( 'Post not found.', 'gem-multilingual' ), 404 );
-		}
-
-		$fields       = MetaTranslator::enumerate_fields( $post_id );
-		$translations = MetaTranslator::all_for_post( $post_id, $lang );
-		$by_key       = [];
-		foreach ( $translations as $row ) {
-			$by_key[ $row['meta_key'] ] = $row['meta_value'];
-		}
-		$out = [];
-		foreach ( $fields as $f ) {
-			$out[] = [
-				'key'         => $f['key'],
-				'label'       => $f['label'],
-				'type'        => $f['type'],
-				'source'      => $f['value'],
-				'translation' => $by_key[ $f['key'] ] ?? '',
-			];
-		}
-		return $this->ok( $out );
-	}
-
-	public function save_meta( $request ) {
-		if ( $err = $this->require_pro( 'custom_fields' ) ) {
-			return $err;
-		}
-		$post_id = (int) $request['id'];
-		$lang    = strtolower( $request['lang'] );
-		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
-		}
-		$body = $request->get_json_params() ?: $request->get_params();
-		$rows = (array) ( $body['fields'] ?? [] );
-		$saved = 0;
-		foreach ( $rows as $r ) {
-			$key   = (string) ( $r['key'] ?? '' );
-			$value = (string) ( $r['value'] ?? '' );
-			if ( '' === $key ) {
-				continue;
-			}
-			if ( '' === $value ) {
-				MetaTranslator::delete( $post_id, $lang, $key );
-				continue;
-			}
-			if ( MetaTranslator::save( $post_id, $lang, $key, $value ) ) {
-				$saved++;
-			}
-		}
-		return $this->ok( [ 'saved' => $saved ] );
 	}
 
 	// -----------------------------------------------------------------------

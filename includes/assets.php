@@ -44,7 +44,6 @@ class Assets {
 				'nonce'     => wp_create_nonce( 'wp_rest' ),
 				'adminUrl'  => admin_url(),
 				'version'   => GEMML_VERSION,
-				'features'  => gemml_feature_flags(),
 			]
 		);
 		wp_set_script_translations( 'gem-multilingual-editor', 'gem-multilingual', GEMML_ROOT_DIR_PATH . 'languages' );
@@ -115,7 +114,6 @@ class Assets {
 					'language'   => (string) get_user_meta( get_current_user_id(), 'gemml_preferred_language', true ),
 					'canManage'  => current_user_can( 'manage_options' ),
 				],
-				'features'     => gemml_feature_flags(),
 			]
 		);
 

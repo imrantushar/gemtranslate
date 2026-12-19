@@ -7,8 +7,6 @@ import Dashboard from './containers/Dashboard';
 import Languages from './containers/Languages';
 import Posts from './containers/Posts';
 import TranslationEditor from './containers/Posts/TranslationEditor';
-import AssignmentsPage from './containers/Assignments';
-import ProGate from './components/ProGate';
 import PackageList from './containers/Strings/PackageList';
 import PackageEditor from './containers/Strings/PackageEditor';
 import StringsLegacy from './containers/Strings/StringsLegacy';
@@ -16,9 +14,7 @@ import Terms from './containers/Terms';
 import Menus from './containers/Menus';
 import PatternsPage from './containers/Patterns';
 import PatternEditor from './containers/Patterns/PatternEditor';
-import TranslatorsPage from './containers/Translators';
 import MigrationPage from './containers/Migration';
-import ImportExportPage from './containers/ImportExport';
 import SettingsPage from './containers/Settings';
 import Onboarding from './containers/Onboarding';
 import { useSettings } from './hooks/useSettings';
@@ -46,9 +42,9 @@ function FirstRunGate() {
 function TranslatorRoutes() {
 	return (
 		<Routes>
-			<Route path="/assignments" element={<AssignmentsPage />} />
+			<Route path="/posts" element={<Posts />} />
 			<Route path="/posts/:id" element={<TranslationEditor />} />
-			<Route path="*" element={<Navigate to="/assignments" replace />} />
+			<Route path="*" element={<Navigate to="/posts" replace />} />
 		</Routes>
 	);
 }
@@ -88,56 +84,8 @@ function ManagerApp() {
 				<Route path="/menus" element={<Menus />} />
 				<Route path="/patterns" element={<PatternsPage />} />
 				<Route path="/patterns/edit" element={<PatternEditor />} />
-				<Route
-					path="/translators"
-					element={
-						<ProGate
-							feature="translators"
-							header={__('Translators', 'gem-multilingual')}
-							title={__('Translator roles & contributor workflow', 'gem-multilingual')}
-							description={__(
-								'Give translators scoped access to specific languages — with GemMultilingual Pro.',
-								'gem-multilingual'
-							)}
-						>
-							<TranslatorsPage />
-						</ProGate>
-					}
-				/>
-				<Route
-					path="/assignments"
-					element={
-						<ProGate
-							feature="translators"
-							header={__('Contributor', 'gem-multilingual')}
-							title={__('Contributor workflow', 'gem-multilingual')}
-							description={__(
-								'Assign content to contributors, track their progress, and notify them by email — with GemMultilingual Pro.',
-								'gem-multilingual'
-							)}
-						>
-							<AssignmentsPage />
-						</ProGate>
-					}
-				/>
-				<Route path="/tools" element={<Navigate to="/io" replace />} />
+				<Route path="/tools" element={<Navigate to="/migration" replace />} />
 				<Route path="/migration" element={<MigrationPage />} />
-				<Route
-					path="/io"
-					element={
-						<ProGate
-							feature="import_export"
-							header={__('Import & Export', 'gem-multilingual')}
-							title={__('XLIFF & CSV import / export', 'gem-multilingual')}
-							description={__(
-								'Exchange translations with external translators and CAT tools — with GemMultilingual Pro.',
-								'gem-multilingual'
-							)}
-						>
-							<ImportExportPage />
-						</ProGate>
-					}
-				/>
 				<Route path="/settings" element={<SettingsPage />} />
 			</Routes>
 		</Layout>

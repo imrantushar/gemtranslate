@@ -13,7 +13,6 @@ import { PageSkeleton } from '../../components/Skeleton';
 import { useSettings, useSaveSettings } from '../../hooks/useSettings';
 import { useLanguages } from '../../hooks/useLanguages';
 import { formatErrorMessage } from '../../lib/format';
-import License, { sdk as licenseSdk } from '../../components/License';
 
 // ---------------------------------------------------------------------------
 // Inline flag-emoji helper (mirrors the PHP version).
@@ -170,18 +169,6 @@ const TABS = () => [
 		hint: __('Performance and data', 'gem-multilingual'),
 		description: __('Caching, diagnostics and what happens to your data on uninstall.', 'gem-multilingual'),
 	},
-	// Only present when GemMultilingual Pro has registered its licensing client.
-	...(licenseSdk
-		? [
-				{
-					key: 'license',
-					icon: 'settings',
-					label: __('License', 'gem-multilingual'),
-					hint: __('Activation and updates', 'gem-multilingual'),
-					description: __('Activate GemMultilingual Pro, check for updates and manage versions.', 'gem-multilingual'),
-				},
-		  ]
-		: []),
 ];
 
 /** Every shortcode the plugin registers. Keep in sync with includes/frontend/*.php. */
@@ -270,13 +257,11 @@ export default function SettingsPage() {
 
 	return (
 		<>
-			{tab !== 'license' && (
-				<TopbarActions>
+			<TopbarActions>
 					<Button onClick={submit} loading={save.isPending}>
 						{__('Save settings', 'gem-multilingual')}
 					</Button>
 				</TopbarActions>
-			)}
 
 			<SidebarLayout nav={<SidebarNav items={tabs} active={tab} onSelect={(key) => setParams({ tab: key })} />}>
 				<Panel divided title={current.label} description={current.description}>
@@ -290,15 +275,6 @@ export default function SettingsPage() {
 								)}
 								checked={!!values.auto_redirect_browser_lang}
 								onChange={(v) => set('auto_redirect_browser_lang', v)}
-							/>
-							<SettingRow
-								label={__('Translate transactional emails per recipient', 'gem-multilingual')}
-								description={__(
-									"Switches WP locale for the duration of each wp_mail() call to match the recipient's GemMultilingual preferred language.",
-									'gem-multilingual'
-								)}
-								checked={!!values.translate_emails}
-								onChange={(v) => set('translate_emails', v)}
 							/>
 							<SettingRow
 								label={__('Show switcher for default language', 'gem-multilingual')}
@@ -585,9 +561,6 @@ export default function SettingsPage() {
 							)}
 						</>
 					)}
-
-					{tab === 'license' && <License />}
-
 					{tab === 'advanced' && (
 						<>
 							<SettingRow

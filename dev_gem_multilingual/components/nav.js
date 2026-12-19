@@ -5,8 +5,7 @@ import { canManage } from '../lib/currentUser';
 
 /**
  * Navigation model shared by the header menu and the wp-admin submenu sync.
- * `children` names a key of useSubmenus(); `pro` is a feature flag that shows
- * a PRO badge while locked.
+ * `children` names a key of useSubmenus();
  */
 const MANAGER_NAV = [
 	{ to: '/dashboard', label: () => __('Dashboard', 'gem-multilingual'), icon: 'dashboard' },
@@ -17,15 +16,8 @@ const MANAGER_NAV = [
 	{ to: '/menus', label: () => __('Menus', 'gem-multilingual'), icon: 'menu' },
 	{ to: '/patterns', label: () => __('Patterns', 'gem-multilingual'), icon: 'panel', children: 'patterns' },
 	{
-		to: '/translators',
-		label: () => __('Translators', 'gem-multilingual'),
-		icon: 'users',
-		pro: 'translators',
-		children: 'translators',
-	},
-	{
 		to: '/tools',
-		match: ['/tools', '/migration', '/io'],
+		match: ['/tools', '/migration'],
 		label: () => __('Tools', 'gem-multilingual'),
 		icon: 'swap',
 		children: 'tools',
@@ -33,9 +25,9 @@ const MANAGER_NAV = [
 	{ to: '/settings', label: () => __('Settings', 'gem-multilingual'), icon: 'settings', children: 'settings' },
 ];
 
-// Translators only get their assigned work, not the site-wide admin screens.
+// Translators only get the content screens, not the site-wide admin screens.
 const TRANSLATOR_NAV = [
-	{ to: '/assignments', label: () => __('My assignments', 'gem-multilingual'), icon: 'clipboard', badge: 'assignments' },
+	{ to: '/posts', label: () => __('Posts & Pages', 'gem-multilingual'), icon: 'file' },
 ];
 
 export const NAV = canManage ? MANAGER_NAV : TRANSLATOR_NAV;
@@ -107,17 +99,12 @@ export function useSubmenus() {
 		{ key: 'advanced', label: __('Advanced', 'gem-multilingual') },
 	].map((c) => ({ ...c, to: `/settings?tab=${c.key}`, param: 'tab', isDefault: c.key === 'general' }));
 
-	const translators = [
-		{ key: 'contributor', label: __('Contributor', 'gem-multilingual'), to: '/assignments', badge: 'assignments' },
-	];
-
 	const tools = [
-		{ key: 'io', label: __('Import & Export', 'gem-multilingual'), to: '/io', pro: 'import_export' },
 		{ key: 'migration', label: __('Migration', 'gem-multilingual'), to: '/migration' },
 	];
 
-	return { postTypes: posts, taxonomies, patterns, settings, translators, tools };
+	return { postTypes: posts, taxonomies, patterns, settings, tools };
 }
 
 // Items shown directly in the header; everything else lives under "More".
-export const MORE_PATHS = ['/translators', '/tools'];
+export const MORE_PATHS = ['/tools'];

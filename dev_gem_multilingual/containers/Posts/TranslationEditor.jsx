@@ -9,29 +9,22 @@ import { PageSkeleton } from '../../components/Skeleton';
 import { usePostTranslations } from '../../hooks/usePosts';
 import {
 	usePostVariants,
-	useCreateVariant,
 	usePromoteToLayout,
 	useDemoteToStrings,
 } from '../../hooks/usePostFields';
 import { formatErrorMessage } from '../../lib/format';
-import SeoTab from './SeoTab';
-import MetaTab from './MetaTab';
 import FieldsTab from './FieldsTab';
 import AdvancedEditor from './AdvancedEditor';
 import BlockwiseEditor from './BlockwiseEditor';
-import HistoryTab from './HistoryTab';
 import ModeSwitcher from './ModeSwitcher';
-import { hasFeature } from '../../hooks/useFeatures';
 
 export default function TranslationEditor() {
 	const { id } = useParams();
 	const data = usePostTranslations(id);
 	const promote = usePromoteToLayout();
 	const demote = useDemoteToStrings();
-	const createVariant = useCreateVariant();
 	const [selectedLang, setSelectedLang] = useState('');
 	const [country, setCountry] = useState('');
-	const [tab, setTab] = useState('content');
 	const [contentMode, setContentMode] = useState(null);
 	const [toast, setToast] = useState(null);
 	const variants = usePostVariants(id, selectedLang);
@@ -58,21 +51,6 @@ export default function TranslationEditor() {
 	// Elementor pages have no useful post_content, so open block-wise by default.
 	const activeContentMode = contentMode || (post.builder === 'elementor' ? 'blocks' : 'advanced');
 	const targetRow = targetLangs.find((l) => l.language.code === selectedLang);
-
-	const addCountry = async () => {
-		// eslint-disable-next-line no-alert
-		const next = (window.prompt(__('ISO 2-letter country code (e.g. MX)', 'gem-multilingual')) || '')
-			.trim()
-			.toUpperCase();
-		if (!/^[A-Z]{2}$/.test(next)) return;
-		try {
-			await createVariant.mutateAsync({ postId: post.id, lang: selectedLang, country_code: next });
-			setCountry(next);
-			setToast({ tone: 'success', message: __('Country variant added.', 'gem-multilingual') });
-		} catch (err) {
-			setToast({ tone: 'error', message: formatErrorMessage(err) });
-		}
-	};
 
 	return (
 		<>
@@ -170,6 +148,7 @@ export default function TranslationEditor() {
 									))}
 								</div>
 
+								{(variants.data || []).some((v) => v.country_code) && (
 								<div className="gemml-flex gemml-flex-wrap gemml-items-center gemml-gap-1.5">
 									<span className="gemml-text-xs gemml-text-muted">{__('Country:', 'gem-multilingual')}</span>
 									<VariantPill active={country === ''} onClick={() => setCountry('')}>
@@ -186,15 +165,8 @@ export default function TranslationEditor() {
 												{v.country_code}
 											</VariantPill>
 										))}
-									<button
-										type="button"
-										disabled={createVariant.isPending}
-										onClick={addCountry}
-										className="gemml-bare gemml-cursor-pointer gemml-border-0 gemml-bg-transparent gemml-px-1 gemml-text-xs gemml-text-primary hover:gemml-underline"
-									>
-										{__('+ Add', 'gem-multilingual')}
-									</button>
 								</div>
+								)}
 
 							<ModeSwitcher
 								mode={mode}
@@ -206,7 +178,6 @@ export default function TranslationEditor() {
 								onPromote={async (startFrom) => {
 									try {
 										await promote.mutateAsync({ postId: post.id, lang: selectedLang, country, startFrom });
-										setTab('content');
 										setToast({
 											tone: 'success',
 											message: __(
@@ -221,7 +192,6 @@ export default function TranslationEditor() {
 								onDemote={async () => {
 									try {
 										await demote.mutateAsync({ postId: post.id, lang: selectedLang, country });
-										setTab('content');
 										setToast({
 											tone: 'success',
 											message: __('Reverted to strings-only mode.', 'gem-multilingual'),
@@ -236,32 +206,9 @@ export default function TranslationEditor() {
 
 							{/* Tabs + editor style */}
 							<div className="gemml-flex gemml-flex-wrap gemml-items-center gemml-justify-between gemml-gap-2">
-								<div className="gemml-flex">
-									{[
-										{ key: 'content', label: __('Content', 'gem-multilingual') },
-										{ key: 'meta', label: __('Custom fields', 'gem-multilingual'), pro: 'custom_fields' },
-										{ key: 'seo', label: __('SEO', 'gem-multilingual'), pro: 'seo_advanced' },
-										{ key: 'history', label: __('History', 'gem-multilingual'), pro: 'revisions' },
-									]
-										.filter((t) => !t.pro || hasFeature(t.pro))
-										.map((t) => (
-											<button
-												key={t.key}
-												type="button"
-												onClick={() => setTab(t.key)}
-												className={`gemml-bare gemml-cursor-pointer gemml-border-0 gemml-border-b-2 gemml-bg-transparent gemml-px-4 gemml-py-3 gemml-text-sm ${
-													tab === t.key
-														? 'gemml-border-primary gemml-text-primary gemml-font-semibold'
-														: 'gemml-border-transparent gemml-text-muted hover:gemml-text-ink'
-												}`}
-												style={{ borderBottomStyle: 'solid' }}
-											>
-												{t.label}
-											</button>
-										))}
-								</div>
+								<span />
 
-								{tab === 'content' && mode === 'string_only' && (
+								{mode === 'string_only' && (
 									<div className="gemml-flex gemml-items-center gemml-gap-1 gemml-text-xs">
 										<span className="gemml-mr-1 gemml-text-muted">{__('Editor:', 'gem-multilingual')}</span>
 										{[
@@ -290,18 +237,7 @@ export default function TranslationEditor() {
 
 					<div className="gemml-pt-1">
 					{/* ---- Tab content ---- */}
-					{tab === 'meta' ? (
-						<MetaTab postId={post.id} sourceLang={defaultLang} targetLang={selectedLang} />
-					) : tab === 'seo' ? (
-						<SeoTab
-							postId={post.id}
-							sourceLang={defaultLang}
-							targetLang={selectedLang}
-							onToast={setToast}
-						/>
-					) : tab === 'history' ? (
-						<HistoryTab postId={post.id} targetLang={selectedLang} />
-					) : mode === 'string_only' ? (
+					{mode === 'string_only' ? (
 						<>
 							{activeContentMode === 'blocks' ? (
 								<BlockwiseEditor

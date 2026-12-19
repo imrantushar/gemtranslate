@@ -1,4 +1,4 @@
-# Copyright (C) 2026 GemMultilingual
+# Copyright (C) 2026 kodezen LLC
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
@@ -9,26 +9,40 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T05:26:42+00:00\n"
+"POT-Creation-Date: 2026-12-19T05:41:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gem-multilingual\n"
 
 #. Plugin Name of the plugin
-#. Author of the plugin
 #: gem-multilingual.php
 #: includes/admin/admin-menu.php:19
 #: includes/admin/admin-menu.php:20
 #: includes/admin/profile-field.php:40
-#: dev_gem_multilingual/components/HeaderNav.jsx:162
+#: dev_gem_multilingual/components/HeaderNav.jsx:141
 #: dev_gem_multilingual/editor/index.jsx:57
 #: dev_gem_multilingual/editor/index.jsx:121
 msgid "GemMultilingual"
 msgstr ""
 
+#. Plugin URI of the plugin
+#: gem-multilingual.php
+msgid "https://github.com/imrantushar/gemtranslate"
+msgstr ""
+
 #. Description of the plugin
 #: gem-multilingual.php
 msgid "AI-first multilingual platform for WordPress. Fast, modern, and developer-friendly."
+msgstr ""
+
+#. Author of the plugin
+#: gem-multilingual.php
+msgid "kodezen LLC"
+msgstr ""
+
+#. Author URI of the plugin
+#: gem-multilingual.php
+msgid "https://kodezen.com"
 msgstr ""
 
 #: includes/admin/admin-bar.php:46
@@ -37,42 +51,37 @@ msgstr ""
 
 #: includes/admin/admin-menu.php:43
 #: includes/admin/admin-menu.php:44
-#: dev_gem_multilingual/components/nav.js:38
-msgid "My assignments"
+#: includes/admin/admin-menu.php:55
+#: dev_gem_multilingual/components/nav.js:13
+#: dev_gem_multilingual/components/nav.js:30
+#: dev_gem_multilingual/containers/Posts/index.jsx:57
+msgid "Posts & Pages"
 msgstr ""
 
 #: includes/admin/admin-menu.php:53
-#: dev_gem_multilingual/components/nav.js:12
+#: dev_gem_multilingual/components/nav.js:11
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:100
 msgid "Dashboard"
 msgstr ""
 
 #: includes/admin/admin-menu.php:54
 #: includes/frontend/floating-switcher.php:122
-#: dev_gem_multilingual/components/nav.js:13
+#: dev_gem_multilingual/components/nav.js:12
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:145
 #: dev_gem_multilingual/containers/Languages/index.jsx:110
 #: dev_gem_multilingual/containers/Onboarding/index.jsx:35
-#: dev_gem_multilingual/containers/Translators/index.jsx:64
-#: dev_gem_multilingual/containers/Translators/index.jsx:73
 msgid "Languages"
 msgstr ""
 
-#: includes/admin/admin-menu.php:55
-#: dev_gem_multilingual/components/nav.js:14
-#: dev_gem_multilingual/containers/Posts/index.jsx:57
-msgid "Posts & Pages"
-msgstr ""
-
 #: includes/admin/admin-menu.php:56
-#: dev_gem_multilingual/components/nav.js:15
+#: dev_gem_multilingual/components/nav.js:14
 #: dev_gem_multilingual/containers/Terms/index.jsx:80
 #: dev_gem_multilingual/containers/Terms/index.jsx:88
 msgid "Taxonomies"
 msgstr ""
 
 #: includes/admin/admin-menu.php:57
-#: dev_gem_multilingual/components/nav.js:16
+#: dev_gem_multilingual/components/nav.js:15
 #: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:107
 #: dev_gem_multilingual/containers/Strings/PackageList.jsx:114
 #: dev_gem_multilingual/containers/Strings/PackageList.jsx:129
@@ -82,37 +91,30 @@ msgid "Strings"
 msgstr ""
 
 #: includes/admin/admin-menu.php:58
-#: dev_gem_multilingual/components/nav.js:17
+#: dev_gem_multilingual/components/nav.js:16
 #: dev_gem_multilingual/containers/Menus/index.jsx:72
 msgid "Menus"
 msgstr ""
 
 #: includes/admin/admin-menu.php:59
-#: dev_gem_multilingual/components/nav.js:18
-#: dev_gem_multilingual/components/nav.js:97
+#: dev_gem_multilingual/components/nav.js:17
+#: dev_gem_multilingual/components/nav.js:89
 #: dev_gem_multilingual/containers/Patterns/index.jsx:79
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:144
 msgid "Patterns"
 msgstr ""
 
 #: includes/admin/admin-menu.php:60
-#: dev_gem_multilingual/App.jsx:96
 #: dev_gem_multilingual/components/nav.js:21
-#: dev_gem_multilingual/containers/Translators/index.jsx:55
-msgid "Translators"
-msgstr ""
-
-#: includes/admin/admin-menu.php:61
-#: dev_gem_multilingual/components/nav.js:29
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/admin-menu.php:62
-#: dev_gem_multilingual/components/nav.js:33
+#: includes/admin/admin-menu.php:61
+#: dev_gem_multilingual/components/nav.js:25
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/admin-menu.php:81
+#: includes/admin/admin-menu.php:80
 msgid "GemMultilingual requires JavaScript to manage translations."
 msgstr ""
 
@@ -141,16 +143,15 @@ msgid "You do not have permission to translate content."
 msgstr ""
 
 #: includes/api/controller.php:88
-#: includes/api/post-translations.php:349
-#: includes/api/post-translations.php:419
-#: includes/api/post-translations.php:459
-#: includes/api/post-translations.php:477
-#: includes/api/post-translations.php:521
-#: includes/api/post-translations.php:534
-#: includes/api/post-translations.php:587
-#: includes/api/post-translations.php:599
-#: includes/api/post-translations.php:654
-#: includes/api/post-translations.php:848
+#: includes/api/post-translations.php:326
+#: includes/api/post-translations.php:396
+#: includes/api/post-translations.php:436
+#: includes/api/post-translations.php:454
+#: includes/api/post-translations.php:498
+#: includes/api/post-translations.php:511
+#: includes/api/post-translations.php:564
+#: includes/api/post-translations.php:576
+#: includes/api/post-translations.php:631
 msgid "Post not found."
 msgstr ""
 
@@ -162,10 +163,6 @@ msgstr ""
 #: includes/api/controller.php:113
 #: includes/api/term-translations.php:109
 msgid "Term not found."
-msgstr ""
-
-#: includes/api/controller.php:260
-msgid "This is a GemMultilingual Pro feature."
 msgstr ""
 
 #: includes/api/geo.php:106
@@ -257,10 +254,9 @@ msgstr ""
 
 #: includes/api/layout.php:180
 #: includes/api/menus.php:117
-#: includes/api/post-translations.php:416
-#: includes/api/post-translations.php:473
-#: includes/api/post-translations.php:530
-#: includes/api/post-translations.php:877
+#: includes/api/post-translations.php:393
+#: includes/api/post-translations.php:450
+#: includes/api/post-translations.php:507
 #: includes/api/settings.php:133
 #: includes/api/strings.php:183
 #: includes/api/strings.php:531
@@ -280,7 +276,7 @@ msgstr ""
 
 #: includes/api/layout.php:213
 #: includes/api/menus.php:125
-#: includes/api/post-translations.php:434
+#: includes/api/post-translations.php:411
 #: includes/api/strings.php:193
 #: includes/api/term-translations.php:150
 msgid "Could not save translation."
@@ -302,28 +298,20 @@ msgstr ""
 msgid "Unknown migration source."
 msgstr ""
 
-#: includes/api/post-translations.php:229
+#: includes/api/post-translations.php:206
 msgid "Unknown or non-translatable post type."
 msgstr ""
 
-#: includes/api/post-translations.php:407
+#: includes/api/post-translations.php:384
 msgid "Translation not found."
 msgstr ""
 
-#: includes/api/post-translations.php:694
+#: includes/api/post-translations.php:671
 msgid "Could not create shadow post."
 msgstr ""
 
-#: includes/api/post-translations.php:779
+#: includes/api/post-translations.php:756
 msgid "Could not demote translation."
-msgstr ""
-
-#: includes/api/post-translations.php:808
-msgid "country_code must be an ISO 3166-1 alpha-2 code."
-msgstr ""
-
-#: includes/api/post-translations.php:832
-msgid "Could not create country variant."
 msgstr ""
 
 #: includes/api/settings.php:99
@@ -367,7 +355,7 @@ msgid "Unknown or non-translatable taxonomy."
 msgstr ""
 
 #. translators: 1: shell command, 2: folder path.
-#: includes/assets.php:146
+#: includes/assets.php:144
 #, php-format
 msgid "Admin bundle missing. Run %1$s in %2$s to build the React UI."
 msgstr ""
@@ -501,7 +489,6 @@ msgstr ""
 #: includes/translation/classic-layout.php:162
 #: dev_gem_multilingual/containers/Posts/AdvancedEditor.jsx:271
 #: dev_gem_multilingual/containers/Posts/FieldsTab.jsx:60
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:95
 #: dev_gem_multilingual/containers/Posts/index.jsx:82
 #: dev_gem_multilingual/containers/Posts/index.jsx:90
 msgid "Title"
@@ -512,14 +499,14 @@ msgid "Display"
 msgstr ""
 
 #: includes/frontend/language-switcher-widget.php:59
-#: dev_gem_multilingual/containers/Settings/index.jsx:332
-#: dev_gem_multilingual/containers/Settings/index.jsx:417
+#: dev_gem_multilingual/containers/Settings/index.jsx:308
+#: dev_gem_multilingual/containers/Settings/index.jsx:393
 msgid "Inline list"
 msgstr ""
 
 #: includes/frontend/language-switcher-widget.php:60
-#: dev_gem_multilingual/containers/Settings/index.jsx:333
-#: dev_gem_multilingual/containers/Settings/index.jsx:418
+#: dev_gem_multilingual/containers/Settings/index.jsx:309
+#: dev_gem_multilingual/containers/Settings/index.jsx:394
 msgid "Dropdown"
 msgstr ""
 
@@ -532,17 +519,12 @@ msgid "Show English name"
 msgstr ""
 
 #: includes/frontend/language-switcher-widget.php:73
-#: dev_gem_multilingual/containers/Settings/index.jsx:348
-#: dev_gem_multilingual/containers/Settings/index.jsx:433
+#: dev_gem_multilingual/containers/Settings/index.jsx:324
+#: dev_gem_multilingual/containers/Settings/index.jsx:409
 msgid "Show native name"
 msgstr ""
 
 #: includes/frontend/language-switcher.php:242
-#: dev_gem_multilingual/containers/Assignments/index.jsx:137
-#: dev_gem_multilingual/containers/Assignments/index.jsx:145
-#: dev_gem_multilingual/containers/Assignments/index.jsx:346
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:116
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:154
 #: dev_gem_multilingual/containers/Languages/index.jsx:132
 #: dev_gem_multilingual/containers/Menus/index.jsx:92
 #: dev_gem_multilingual/containers/Patterns/CountryLayouts.jsx:83
@@ -606,7 +588,6 @@ msgstr ""
 #: includes/translation/block-units.php:73
 #: dev_gem_multilingual/containers/Posts/AdvancedEditor.jsx:272
 #: dev_gem_multilingual/containers/Posts/FieldsTab.jsx:61
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:99
 msgid "Excerpt"
 msgstr ""
 
@@ -630,12 +611,7 @@ msgid "Text"
 msgstr ""
 
 #: includes/translation/classic-layout.php:164
-#: dev_gem_multilingual/containers/Assignments/index.jsx:137
-#: dev_gem_multilingual/containers/Assignments/index.jsx:144
-#: dev_gem_multilingual/containers/Assignments/index.jsx:336
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:173
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:103
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:241
 msgid "Content"
 msgstr ""
 
@@ -655,278 +631,8 @@ msgstr ""
 msgid "Invalid post ID."
 msgstr ""
 
-#: dev_gem_multilingual/App.jsx:97
-#: dev_gem_multilingual/lib/proFeatures.js:23
-msgid "Translator roles & contributor workflow"
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:98
-msgid "Give translators scoped access to specific languages — with GemMultilingual Pro."
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:112
-#: dev_gem_multilingual/components/nav.js:111
-#: dev_gem_multilingual/containers/Assignments/index.jsx:78
-#: dev_gem_multilingual/containers/Assignments/index.jsx:137
-#: dev_gem_multilingual/containers/Assignments/index.jsx:147
-#: dev_gem_multilingual/containers/Assignments/index.jsx:356
-msgid "Contributor"
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:113
-msgid "Contributor workflow"
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:114
-msgid "Assign content to contributors, track their progress, and notify them by email — with GemMultilingual Pro."
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:130
-#: dev_gem_multilingual/components/nav.js:115
-msgid "Import & Export"
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:131
-#: dev_gem_multilingual/lib/proFeatures.js:35
-msgid "XLIFF & CSV import / export"
-msgstr ""
-
-#: dev_gem_multilingual/App.jsx:132
-msgid "Exchange translations with external translators and CAT tools — with GemMultilingual Pro."
-msgstr ""
-
-#: dev_gem_multilingual/components/HeaderNav.jsx:175
+#: dev_gem_multilingual/components/HeaderNav.jsx:154
 msgid "More"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:94
-msgid "Could not load the version history."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:108
-msgid "Something went wrong. Try again."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:117
-msgid "Enter your license key first."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:123
-msgid "License activated."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:131
-msgid "License deactivated."
-msgstr ""
-
-#. translators: %s: version number.
-#: dev_gem_multilingual/components/License.jsx:141
-#, js-format
-msgid "Version %s is available."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:142
-msgid "You are up to date."
-msgstr ""
-
-#. translators: %s: what changes.
-#: dev_gem_multilingual/components/License.jsx:150
-#, js-format
-msgid "This version has breaking changes: %s"
-msgstr ""
-
-#. translators: %s: version number.
-#: dev_gem_multilingual/components/License.jsx:152
-#, js-format
-msgid "GemMultilingual Pro will be replaced with version %s. The page reloads when it is done."
-msgstr ""
-
-#. translators: %s: version number.
-#: dev_gem_multilingual/components/License.jsx:160
-#, js-format
-msgid "Now on version %s. Reloading…"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:170
-msgid "Activate GemMultilingual Pro to manage its license here."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:215
-msgid "Updates"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:217
-msgid "Check for new releases of GemMultilingual Pro."
-msgstr ""
-
-#. translators: %s: date string.
-#: dev_gem_multilingual/components/License.jsx:223
-#, js-format
-msgid "Last checked %s"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:227
-msgid "Check for updates"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:233
-#: dev_gem_multilingual/components/License.jsx:398
-msgid "Installed"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:240
-#: dev_gem_multilingual/components/License.jsx:243
-msgid "Latest"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:247
-msgid "Update available"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:260
-#: dev_gem_multilingual/containers/Settings/index.jsx:179
-msgid "License"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:263
-msgid "Your site is activated and receiving updates."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:264
-msgid "Activate your license key to enable updates and support."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:268
-#: dev_gem_multilingual/containers/Dashboard/index.jsx:74
-#: dev_gem_multilingual/containers/Languages/index.jsx:122
-#: dev_gem_multilingual/containers/Languages/index.jsx:152
-#: dev_gem_multilingual/lib/statusLabel.js:14
-msgid "Active"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:268
-msgid "Not activated"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:275
-msgid "Key"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:280
-msgid "Sites"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:282
-msgid "Unlimited"
-msgstr ""
-
-#. translators: 1: sites in use, 2: sites allowed.
-#: dev_gem_multilingual/components/License.jsx:284
-#, js-format
-msgid "%1$s of %2$s in use"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:289
-msgid "Expires"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:289
-msgid "Never"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:290
-msgid "Automatic updates"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:291
-msgid "Enabled"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:296
-msgid "Deactivate on this site"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:305
-msgid "Manage license on store →"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:319
-msgid "License key"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:320
-msgid "Find it in your Kodezen store dashboard, under License keys."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:325
-msgid "Enter your license key to activate"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:332
-msgid "Activate license"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:341
-msgid "Manage license"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:347
-msgid "Don’t have a license key?"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:349
-msgid "Purchase one here"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:364
-msgid "Version history"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:366
-msgid "Install a release or roll back to an earlier one."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:371
-#: dev_gem_multilingual/containers/Strings/AuditModal.jsx:116
-#: dev_gem_multilingual/containers/Terms/index.jsx:174
-msgid "Loading…"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:374
-msgid "No other versions are available yet."
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:380
-msgid "Version"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:381
-#: dev_gem_multilingual/containers/Assignments/index.jsx:137
-#: dev_gem_multilingual/containers/Assignments/index.jsx:149
-#: dev_gem_multilingual/containers/Languages/index.jsx:135
-#: dev_gem_multilingual/containers/Posts/index.jsx:82
-#: dev_gem_multilingual/containers/Posts/index.jsx:91
-msgid "Status"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:382
-msgid "Released"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:392
-msgid "Current"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:400
-msgid "Rollback blocked"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:409
-msgid "Roll back"
-msgstr ""
-
-#: dev_gem_multilingual/components/License.jsx:409
-msgid "Install"
 msgstr ""
 
 #: dev_gem_multilingual/components/Modal.jsx:65
@@ -937,134 +643,130 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:49
+#: dev_gem_multilingual/components/nav.js:41
 msgid "Blog posts"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:50
+#: dev_gem_multilingual/components/nav.js:42
 msgid "Static pages"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:51
+#: dev_gem_multilingual/components/nav.js:43
 msgid "Shop products"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:54
+#: dev_gem_multilingual/components/nav.js:46
 msgid "Group your posts"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:55
+#: dev_gem_multilingual/components/nav.js:47
 msgid "Label your posts"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:56
+#: dev_gem_multilingual/components/nav.js:48
 msgid "Group your products"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:57
+#: dev_gem_multilingual/components/nav.js:49
 msgid "Label your products"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:71
-#: dev_gem_multilingual/containers/Assignments/index.jsx:317
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:132
+#: dev_gem_multilingual/components/nav.js:63
 msgid "Posts"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:72
-#: dev_gem_multilingual/containers/Assignments/index.jsx:318
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:132
+#: dev_gem_multilingual/components/nav.js:64
 msgid "Pages"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:74
+#: dev_gem_multilingual/components/nav.js:66
 msgid "Translate content"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:77
+#: dev_gem_multilingual/components/nav.js:69
 msgid "Categories"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:78
+#: dev_gem_multilingual/components/nav.js:70
 msgid "Tags"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:81
+#: dev_gem_multilingual/components/nav.js:73
 msgid "Product categories"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:82
+#: dev_gem_multilingual/components/nav.js:74
 msgid "Product tags"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:85
+#: dev_gem_multilingual/components/nav.js:77
 msgid "Translate terms"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:92
+#: dev_gem_multilingual/components/nav.js:84
 msgid "Widgets"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:92
+#: dev_gem_multilingual/components/nav.js:84
 msgid "Header & footer widgets"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:93
+#: dev_gem_multilingual/components/nav.js:85
 msgid "Theme options"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:93
+#: dev_gem_multilingual/components/nav.js:85
 msgid "Site title, tagline, footer text"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:96
+#: dev_gem_multilingual/components/nav.js:88
 msgid "Header & footer"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:96
+#: dev_gem_multilingual/components/nav.js:88
 msgid "Template parts"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:97
+#: dev_gem_multilingual/components/nav.js:89
 msgid "Synced patterns"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:98
+#: dev_gem_multilingual/components/nav.js:90
 msgid "Navigation"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:98
+#: dev_gem_multilingual/components/nav.js:90
 msgid "Menus built with blocks"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:103
-#: dev_gem_multilingual/containers/Settings/index.jsx:127
+#: dev_gem_multilingual/components/nav.js:95
+#: dev_gem_multilingual/containers/Settings/index.jsx:126
 msgid "General"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:104
+#: dev_gem_multilingual/components/nav.js:96
 #: dev_gem_multilingual/containers/Onboarding/Congratulation.jsx:11
-#: dev_gem_multilingual/containers/Settings/index.jsx:134
+#: dev_gem_multilingual/containers/Settings/index.jsx:133
 msgid "Language switcher"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:105
-#: dev_gem_multilingual/containers/Settings/index.jsx:162
+#: dev_gem_multilingual/components/nav.js:97
+#: dev_gem_multilingual/containers/Settings/index.jsx:161
 msgid "Country detection"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:106
-#: dev_gem_multilingual/containers/Settings/index.jsx:155
+#: dev_gem_multilingual/components/nav.js:98
+#: dev_gem_multilingual/containers/Settings/index.jsx:154
 msgid "Floating switcher"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:107
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:268
-#: dev_gem_multilingual/containers/Settings/index.jsx:169
+#: dev_gem_multilingual/components/nav.js:99
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:215
+#: dev_gem_multilingual/containers/Settings/index.jsx:168
 msgid "Advanced"
 msgstr ""
 
-#: dev_gem_multilingual/components/nav.js:116
+#: dev_gem_multilingual/components/nav.js:103
 #: dev_gem_multilingual/containers/Migration/index.jsx:49
 msgid "Migration"
 msgstr ""
@@ -1090,20 +792,6 @@ msgstr ""
 
 #: dev_gem_multilingual/components/Pagination.jsx:100
 msgid "Next page"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:13
-msgid "Pro"
-msgstr ""
-
-#: dev_gem_multilingual/components/ProGate.jsx:32
-msgid "This is a Pro feature"
-msgstr ""
-
-#. translators: %s: feature name.
-#: dev_gem_multilingual/components/ProGate.jsx:63
-#, js-format
-msgid "Unlock %s with GemMultilingual Pro"
 msgstr ""
 
 #: dev_gem_multilingual/components/SearchBox.jsx:48
@@ -1141,8 +829,6 @@ msgid "Confirm"
 msgstr ""
 
 #: dev_gem_multilingual/components/ui/shell.js:53
-#: dev_gem_multilingual/containers/Assignments/index.jsx:214
-#: dev_gem_multilingual/containers/Assignments/index.jsx:297
 #: dev_gem_multilingual/containers/Languages/LanguageForm.jsx:156
 #: dev_gem_multilingual/containers/Posts/ModeSwitcher.jsx:127
 msgid "Cancel"
@@ -1152,146 +838,19 @@ msgstr ""
 msgid "No Data Available!!!"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Assignments/index.jsx:44
-#: dev_gem_multilingual/containers/Assignments/index.jsx:112
-msgid "Assigned"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:45
-#: dev_gem_multilingual/containers/Assignments/index.jsx:113
-#: dev_gem_multilingual/containers/Patterns/index.jsx:92
-msgid "In progress"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:46
-#: dev_gem_multilingual/containers/Assignments/index.jsx:114
-msgid "Completed"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:47
-#: dev_gem_multilingual/containers/Assignments/index.jsx:115
-msgid "Cancelled"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:82
-#: dev_gem_multilingual/containers/Assignments/index.jsx:292
-msgid "Add New Contributor"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:88
-msgid "Assign posts to contributors and track their progress."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:89
-msgid "Translation work assigned to you. Open a post to translate it, then mark it complete."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:110
-#: dev_gem_multilingual/containers/Languages/index.jsx:121
-#: dev_gem_multilingual/containers/Patterns/index.jsx:90
-#: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:380
-#: dev_gem_multilingual/containers/Posts/BlockwiseEditor.jsx:114
-#: dev_gem_multilingual/containers/Posts/index.jsx:65
-#: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:306
-#: dev_gem_multilingual/containers/Strings/PackageList.jsx:147
-msgid "All"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:111
-#: dev_gem_multilingual/containers/Assignments/index.jsx:182
-#: dev_gem_multilingual/containers/Strings/PackageList.jsx:386
-msgid "Open"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:127
-msgid "Everyone"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:127
-msgid "Assigned by me"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:138
-msgid "No contributor work yet."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:151
-#: dev_gem_multilingual/containers/Languages/index.jsx:136
-msgid "Actions"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:192
-msgid "Start"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:201
-msgid "Marked complete."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:205
-msgid "Complete"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:210
-msgid "Assignment actions"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:220
-#: dev_gem_multilingual/containers/Languages/index.jsx:169
-msgid "Delete"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:265
-msgid "Pick a post, language and contributor."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:280
-msgid "Contributor work created and the contributor notified."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:300
-msgid "Assign & notify"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:306
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:130
-msgid "Post type"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:329
-msgid "Search content"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:333
-msgid "Filter by title…"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:338
-msgid "— Pick content —"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:348
-msgid "— Pick language —"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:362
-msgid "— Pick contributor —"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:370
-msgid "Note (optional)"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Assignments/index.jsx:375
-msgid "Instructions for the contributor…"
-msgstr ""
-
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:66
 #: dev_gem_multilingual/containers/Languages/index.jsx:151
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:220
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:176
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:155
 #: dev_gem_multilingual/lib/statusLabel.js:13
 msgid "Default"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Dashboard/index.jsx:74
+#: dev_gem_multilingual/containers/Languages/index.jsx:122
+#: dev_gem_multilingual/containers/Languages/index.jsx:152
+#: dev_gem_multilingual/lib/statusLabel.js:14
+msgid "Active"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Dashboard/index.jsx:78
@@ -1361,66 +920,6 @@ msgstr ""
 msgid "posts"
 msgstr ""
 
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:60
-msgid "Export downloaded."
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:76
-msgid "Pick a file first."
-msgstr ""
-
-#. translators: 1: saved count, 2: total units.
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:90
-#, js-format
-msgid "Imported %1$d of %2$d entries."
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:103
-msgid "Import & export"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:104
-msgid "Round-trip translations through XLIFF 2.1 or CSV for offline translators and translation services."
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:108
-msgid "Export"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:110
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:148
-msgid "What"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:112
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:150
-msgid "UI strings"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:113
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:151
-msgid "Posts / pages"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:123
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:161
-msgid "Format"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:141
-msgid "Download"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:146
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:178
-#: dev_gem_multilingual/containers/Strings/AiTranslateModal.jsx:31
-msgid "Import"
-msgstr ""
-
-#: dev_gem_multilingual/containers/ImportExport/index.jsx:167
-msgid "File"
-msgstr ""
-
 #: dev_gem_multilingual/containers/Languages/index.jsx:53
 msgid "Language updated."
 msgstr ""
@@ -1455,6 +954,16 @@ msgstr ""
 msgid "Add language"
 msgstr ""
 
+#: dev_gem_multilingual/containers/Languages/index.jsx:121
+#: dev_gem_multilingual/containers/Patterns/index.jsx:90
+#: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:380
+#: dev_gem_multilingual/containers/Posts/BlockwiseEditor.jsx:114
+#: dev_gem_multilingual/containers/Posts/index.jsx:65
+#: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:306
+#: dev_gem_multilingual/containers/Strings/PackageList.jsx:147
+msgid "All"
+msgstr ""
+
 #: dev_gem_multilingual/containers/Languages/index.jsx:126
 msgid "Search languages…"
 msgstr ""
@@ -1468,6 +977,16 @@ msgstr ""
 #: dev_gem_multilingual/containers/Languages/index.jsx:134
 #: dev_gem_multilingual/containers/Languages/LanguageForm.jsx:93
 msgid "Locale"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Languages/index.jsx:135
+#: dev_gem_multilingual/containers/Posts/index.jsx:82
+#: dev_gem_multilingual/containers/Posts/index.jsx:91
+msgid "Status"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Languages/index.jsx:136
+msgid "Actions"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Languages/index.jsx:154
@@ -1487,6 +1006,10 @@ msgstr ""
 
 #: dev_gem_multilingual/containers/Languages/index.jsx:163
 msgid "Make default"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Languages/index.jsx:169
+msgid "Delete"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Languages/index.jsx:187
@@ -1522,7 +1045,7 @@ msgid "Country code, e.g. ES, FR"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Languages/LanguageForm.jsx:105
-#: dev_gem_multilingual/containers/Settings/index.jsx:481
+#: dev_gem_multilingual/containers/Settings/index.jsx:457
 msgid "Position"
 msgstr ""
 
@@ -1587,7 +1110,6 @@ msgstr ""
 #: dev_gem_multilingual/containers/Posts/BlockwiseEditor.jsx:222
 #: dev_gem_multilingual/containers/Posts/BlockwiseEditor.jsx:223
 #: dev_gem_multilingual/containers/Posts/FieldsTab.jsx:144
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:63
 #: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:330
 #: dev_gem_multilingual/containers/Strings/PackageEditor.jsx:338
 #: dev_gem_multilingual/containers/Strings/StringsLegacy.jsx:123
@@ -1612,7 +1134,6 @@ msgstr ""
 
 #: dev_gem_multilingual/containers/Menus/index.jsx:150
 #: dev_gem_multilingual/containers/Strings/StringsLegacy.jsx:168
-#: dev_gem_multilingual/containers/Translators/index.jsx:106
 msgid "Save"
 msgstr ""
 
@@ -1919,6 +1440,10 @@ msgstr ""
 msgid "Untranslated"
 msgstr ""
 
+#: dev_gem_multilingual/containers/Patterns/index.jsx:92
+msgid "In progress"
+msgstr ""
+
 #: dev_gem_multilingual/containers/Patterns/index.jsx:93
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:382
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:464
@@ -2036,26 +1561,25 @@ msgstr ""
 #. translators: %s: pattern name.
 #. translators: %s: post title.
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:183
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:84
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:122
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:62
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:100
 #, js-format
 msgid "Translate: %s"
 msgstr ""
 
 #. translators: %s: source language code.
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:186
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:129
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:107
 #, js-format
 msgid "Source language: %s"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:218
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:174
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:153
 msgid "Country:"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Patterns/PatternEditor.jsx:232
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:195
 msgid "+ Add"
 msgstr ""
 
@@ -2346,58 +1870,6 @@ msgstr ""
 msgid "quote"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:26
-msgid "No revisions yet. Each save creates a new history entry (up to 20 per translation)."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:34
-msgid "Revert the live translation to this revision? The current version will be saved as a new revision."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:37
-msgid "Reverted."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:46
-msgid "Revisions"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:72
-msgid "Strings only — field translations"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:73
-msgid "(no title)"
-msgstr ""
-
-#. translators: %d: byte length.
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:76
-#, js-format
-msgid "%d chars"
-msgstr ""
-
-#. translators: %d: revision id.
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:83
-#, js-format
-msgid "Revision #%d"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:83
-msgid "Pick a revision"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:86
-msgid "Select a revision from the list to view its contents."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:91
-msgid "Revision not available."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/HistoryTab.jsx:108
-msgid "Revert to this revision"
-msgstr ""
-
 #: dev_gem_multilingual/containers/Posts/ImageRow.jsx:23
 msgid "The media library is not available on this screen."
 msgstr ""
@@ -2475,28 +1947,6 @@ msgstr ""
 msgid "stale"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:31
-msgid "This post has no translatable custom fields. ACF fields and any non-internal postmeta appear here automatically."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:44
-msgid "Meta fields saved."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:52
-msgid "Custom fields & ACF"
-msgstr ""
-
-#. translators: %s: field name.
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:56
-#, js-format
-msgid "%s (source)"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/MetaTab.jsx:73
-msgid "Save fields"
-msgstr ""
-
 #: dev_gem_multilingual/containers/Posts/ModeSwitcher.jsx:10
 msgid "Source with my translations"
 msgstr ""
@@ -2546,7 +1996,7 @@ msgid "Layout mode"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Posts/ModeSwitcher.jsx:111
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:391
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:327
 msgid "Open in editor →"
 msgstr ""
 
@@ -2720,415 +2170,347 @@ msgstr ""
 msgid "Nothing can be applied. Check the pasted CSV."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:12
-msgid "Meta title"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:13
-msgid "Meta description"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:14
-msgid "OpenGraph title"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:15
-msgid "OpenGraph description"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:16
-msgid "Canonical override"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:41
-msgid "SEO meta saved."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:50
-msgid "SEO meta for this translation"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/SeoTab.jsx:64
-msgid "Save SEO meta"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:64
-msgid "ISO 2-letter country code (e.g. MX)"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:71
-msgid "Country variant added."
-msgstr ""
-
 #. translators: %s: source language code.
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:89
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:67
 #, js-format
 msgid "Source language: %s. Pick a target language and edit the translation."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:100
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:135
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:78
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:113
 msgid "← Back to posts"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:107
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:85
 msgid "Add at least one non-default language to start translating posts."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:147
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:125
 msgid "Not translated yet"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:212
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:183
 msgid "Switched to custom layout. Open it in your editor to design the page."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:227
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:197
 msgid "Reverted to strings-only mode."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:242
-msgid "Custom fields"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:243
-msgid "SEO"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:244
-msgid "History"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:266
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:213
 msgid "Editor:"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:269
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:216
 msgid "Blocks"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:270
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:217
 msgid "Simple"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:371
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:307
 msgid "Setting up the custom layout… this should only take a moment."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:377
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:313
 msgid "Edit in WordPress"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:379
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:315
 msgid "This translation is a real WordPress post — edit it in Gutenberg, Elementor, Beaver, Divi, Bricks, or any builder you have installed."
 msgstr ""
 
 #. translators: %s: ISO timestamp.
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:396
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:332
 #, js-format
 msgid "Last edited %s"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:402
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:338
 msgid "Shadow post ID"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:406
+#: dev_gem_multilingual/containers/Posts/TranslationEditor.jsx:342
 msgid "Use \"Revert to strings\" in the mode switcher above to discard this layout and switch back to text-only translation."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:63
+#: dev_gem_multilingual/containers/Settings/index.jsx:62
 msgid "Add at least one active language to see the preview."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:128
+#: dev_gem_multilingual/containers/Settings/index.jsx:127
 msgid "Basic plugin settings"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:129
+#: dev_gem_multilingual/containers/Settings/index.jsx:128
 msgid "General preferences for how GemMultilingual behaves."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:135
+#: dev_gem_multilingual/containers/Settings/index.jsx:134
 msgid "Appearance and defaults"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:136
+#: dev_gem_multilingual/containers/Settings/index.jsx:135
 msgid "Defaults for the shortcode, widget and block, with a live preview."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:141
+#: dev_gem_multilingual/containers/Settings/index.jsx:140
 msgid "Footer switcher"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:142
+#: dev_gem_multilingual/containers/Settings/index.jsx:141
 msgid "Bottom-of-page switcher"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:143
+#: dev_gem_multilingual/containers/Settings/index.jsx:142
 msgid "Appearance of the footer switcher and the [gem_multilingual_language_selector_footer] shortcode."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:148
+#: dev_gem_multilingual/containers/Settings/index.jsx:147
 msgid "Shortcodes"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:149
+#: dev_gem_multilingual/containers/Settings/index.jsx:148
 msgid "Paste-ready snippets"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:150
+#: dev_gem_multilingual/containers/Settings/index.jsx:149
 msgid "Every shortcode GemMultilingual provides, with its attributes and an example."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:156
+#: dev_gem_multilingual/containers/Settings/index.jsx:155
 msgid "Button on every page"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:157
+#: dev_gem_multilingual/containers/Settings/index.jsx:156
 msgid "A fixed language button shown on every frontend page."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:163
+#: dev_gem_multilingual/containers/Settings/index.jsx:162
 msgid "Variants by location"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:164
+#: dev_gem_multilingual/containers/Settings/index.jsx:163
 msgid "Pick country variants and the default language by visitor location."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:170
+#: dev_gem_multilingual/containers/Settings/index.jsx:169
 msgid "Performance and data"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:171
+#: dev_gem_multilingual/containers/Settings/index.jsx:170
 msgid "Caching, diagnostics and what happens to your data on uninstall."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:180
-msgid "Activation and updates"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Settings/index.jsx:181
-msgid "Activate GemMultilingual Pro, check for updates and manage versions."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Settings/index.jsx:192
+#: dev_gem_multilingual/containers/Settings/index.jsx:179
 msgid "A drop-down language switcher. Takes no attributes. PHP: do_action( 'gem_multilingual_add_language_selector' )."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:201
+#: dev_gem_multilingual/containers/Settings/index.jsx:188
 msgid "A horizontal language switcher that follows the Footer switcher tab. Works even when \"Show in footer\" is off. Takes no attributes. PHP: do_action( 'gem_multilingual_footer_language_selector' )."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:210
+#: dev_gem_multilingual/containers/Settings/index.jsx:197
 msgid "Put inside a custom search form so results come back in the visitor’s language. Takes no attributes. PHP: do_action( 'gem_multilingual_add_language_form_field' )."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:219
+#: dev_gem_multilingual/containers/Settings/index.jsx:206
 msgid "Registers a fixed piece of text so it can be translated under Strings (Advanced flat view). The string appears there once a page showing it has been visited. Also available as [gem-multilingual-string]."
 msgstr ""
 
 #. translators: "context" and "name" are shortcode attributes, keep them in English.
-#: dev_gem_multilingual/containers/Settings/index.jsx:224
+#: dev_gem_multilingual/containers/Settings/index.jsx:211
 msgid "context (the string domain), name (the string name)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:229
+#: dev_gem_multilingual/containers/Settings/index.jsx:216
 msgid "The customisable switcher. Use type to pick which settings it follows."
 msgstr ""
 
 #. translators: keep the attribute names and their values in English.
-#: dev_gem_multilingual/containers/Settings/index.jsx:234
+#: dev_gem_multilingual/containers/Settings/index.jsx:221
 msgid "type (custom | footer | widget | post_translations, default custom), flags, link_current, native, translated, template (inline | dropdown)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:265
+#: dev_gem_multilingual/containers/Settings/index.jsx:252
 msgid "Settings saved."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:276
+#: dev_gem_multilingual/containers/Settings/index.jsx:262
 msgid "Save settings"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:286
+#: dev_gem_multilingual/containers/Settings/index.jsx:271
 msgid "Auto-redirect first visit by browser language"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:287
+#: dev_gem_multilingual/containers/Settings/index.jsx:272
 msgid "Matches Accept-Language against active languages; 302s once and remembers the choice in a cookie."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:295
-msgid "Translate transactional emails per recipient"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Settings/index.jsx:296
-msgid "Switches WP locale for the duration of each wp_mail() call to match the recipient's GemMultilingual preferred language."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Settings/index.jsx:304
+#: dev_gem_multilingual/containers/Settings/index.jsx:280
 msgid "Show switcher for default language"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:309
+#: dev_gem_multilingual/containers/Settings/index.jsx:285
 msgid "URL strategy"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:311
+#: dev_gem_multilingual/containers/Settings/index.jsx:287
 msgid "Subdirectory (/es/, /fr/)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:315
+#: dev_gem_multilingual/containers/Settings/index.jsx:291
 msgid "Subdirectory URLs cache cleanly with page-cache plugins. Subdomain and per-domain modes are planned for v2."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:327
-#: dev_gem_multilingual/containers/Settings/index.jsx:412
+#: dev_gem_multilingual/containers/Settings/index.jsx:303
+#: dev_gem_multilingual/containers/Settings/index.jsx:388
 msgid "Display style"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:338
-#: dev_gem_multilingual/containers/Settings/index.jsx:423
+#: dev_gem_multilingual/containers/Settings/index.jsx:314
+#: dev_gem_multilingual/containers/Settings/index.jsx:399
 msgid "Show flag emoji"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:343
-#: dev_gem_multilingual/containers/Settings/index.jsx:428
+#: dev_gem_multilingual/containers/Settings/index.jsx:319
+#: dev_gem_multilingual/containers/Settings/index.jsx:404
 msgid "Show language name (English)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:353
-#: dev_gem_multilingual/containers/Settings/index.jsx:438
+#: dev_gem_multilingual/containers/Settings/index.jsx:329
+#: dev_gem_multilingual/containers/Settings/index.jsx:414
 msgid "Show language code (en, fr…)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:358
-#: dev_gem_multilingual/containers/Settings/index.jsx:443
+#: dev_gem_multilingual/containers/Settings/index.jsx:334
+#: dev_gem_multilingual/containers/Settings/index.jsx:419
 msgid "Hide current language from the list"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:363
+#: dev_gem_multilingual/containers/Settings/index.jsx:339
 msgid "Show switcher even when only one language is active"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:364
+#: dev_gem_multilingual/containers/Settings/index.jsx:340
 msgid "These are the defaults for the shortcode, widget, and block. Each instance can override them via its own settings."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:373
+#: dev_gem_multilingual/containers/Settings/index.jsx:349
 msgid "Live preview"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:376
+#: dev_gem_multilingual/containers/Settings/index.jsx:352
 msgid "Shows how the switcher looks with the current settings. The bold item is the default language."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:385
+#: dev_gem_multilingual/containers/Settings/index.jsx:361
 msgid "Shortcode"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:391
+#: dev_gem_multilingual/containers/Settings/index.jsx:367
 msgid "Paste anywhere in a post, page, or text widget. Accepts display, show_flag, show_name, show_native, show_code, hide_current attributes to override the defaults above."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:403
+#: dev_gem_multilingual/containers/Settings/index.jsx:379
 msgid "Show language switcher in footer"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:404
+#: dev_gem_multilingual/containers/Settings/index.jsx:380
 msgid "Adds the switcher at the bottom of every page. The shortcode and PHP action work even when this is off."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:462
+#: dev_gem_multilingual/containers/Settings/index.jsx:438
 msgid "Attributes:"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:471
+#: dev_gem_multilingual/containers/Settings/index.jsx:447
 msgid "Show floating switcher on every page"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:472
+#: dev_gem_multilingual/containers/Settings/index.jsx:448
 msgid "Injects a fixed-position language button on every frontend page — no shortcode or theme edits needed. Visible to all visitors including logged-out users."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:486
+#: dev_gem_multilingual/containers/Settings/index.jsx:462
 msgid "Bottom right"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:487
+#: dev_gem_multilingual/containers/Settings/index.jsx:463
 msgid "Bottom left"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:488
+#: dev_gem_multilingual/containers/Settings/index.jsx:464
 msgid "Top right"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:489
+#: dev_gem_multilingual/containers/Settings/index.jsx:465
 msgid "Top left"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:500
+#: dev_gem_multilingual/containers/Settings/index.jsx:476
 msgid "Detect visitor country"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:501
+#: dev_gem_multilingual/containers/Settings/index.jsx:477
 msgid "When enabled, the visitor's country is detected once per session and used to pick country-specific page variants and (optionally) the default language."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:512
+#: dev_gem_multilingual/containers/Settings/index.jsx:488
 msgid "Detection source priority"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:513
+#: dev_gem_multilingual/containers/Settings/index.jsx:489
 msgid "First match wins. Comma-separated, in order. Options: cf_header, maxmind, cookie."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:538
+#: dev_gem_multilingual/containers/Settings/index.jsx:514
 msgid "MaxMind GeoLite2 DB path"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:539
+#: dev_gem_multilingual/containers/Settings/index.jsx:515
 msgid "Absolute path on the server to GeoLite2-Country.mmdb. Leave empty to skip MaxMind."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:551
+#: dev_gem_multilingual/containers/Settings/index.jsx:527
 msgid "Trust proxy headers (Cloudflare / real-IP servers)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:552
+#: dev_gem_multilingual/containers/Settings/index.jsx:528
 msgid "Turn on if the site is behind Cloudflare but the country is not detected: many servers rewrite the connecting address to the visitor's IP, so the Cloudflare country header is ignored. Only enable when the server cannot be reached directly, bypassing the proxy."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:560
+#: dev_gem_multilingual/containers/Settings/index.jsx:536
 msgid "Auto-redirect first visit to country's default language"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:565
+#: dev_gem_multilingual/containers/Settings/index.jsx:541
 msgid "Show manual country picker banner when geo source has no match"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:571
+#: dev_gem_multilingual/containers/Settings/index.jsx:547
 msgid "Country cookie TTL (days)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:572
+#: dev_gem_multilingual/containers/Settings/index.jsx:548
 msgid "How long to remember the detected country in the visitor's browser."
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:594
+#: dev_gem_multilingual/containers/Settings/index.jsx:567
 msgid "Use object cache (recommended)"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:599
+#: dev_gem_multilingual/containers/Settings/index.jsx:572
 msgid "Enable debug log"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:604
+#: dev_gem_multilingual/containers/Settings/index.jsx:577
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: dev_gem_multilingual/containers/Settings/index.jsx:605
+#: dev_gem_multilingual/containers/Settings/index.jsx:578
 msgid "When enabled, removing the plugin from WP admin drops all wp_gemml_* tables and clears GemMultilingual options."
 msgstr ""
 
@@ -3154,6 +2536,10 @@ msgstr ""
 
 #: dev_gem_multilingual/containers/Strings/AiTranslateModal.jsx:30
 msgid "AI's answer"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Strings/AiTranslateModal.jsx:31
+msgid "Import"
 msgstr ""
 
 #: dev_gem_multilingual/containers/Strings/AiTranslateModal.jsx:31
@@ -3316,6 +2702,11 @@ msgstr ""
 
 #: dev_gem_multilingual/containers/Strings/AuditModal.jsx:111
 msgid "Start translating →"
+msgstr ""
+
+#: dev_gem_multilingual/containers/Strings/AuditModal.jsx:116
+#: dev_gem_multilingual/containers/Terms/index.jsx:174
+msgid "Loading…"
 msgstr ""
 
 #. translators: 1: translation calls found, 2: files scanned.
@@ -3561,6 +2952,10 @@ msgstr ""
 msgid "Click Scan to discover strings."
 msgstr ""
 
+#: dev_gem_multilingual/containers/Strings/PackageList.jsx:386
+msgid "Open"
+msgstr ""
+
 #: dev_gem_multilingual/containers/Strings/PackageList.jsx:390
 msgid "Scan"
 msgstr ""
@@ -3670,36 +3065,6 @@ msgstr ""
 #: dev_gem_multilingual/containers/Terms/index.jsx:195
 #, js-format
 msgid "Translation — %s"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:46
-msgid "Contributor languages saved."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:56
-msgid "Users with the translate capability. Assign each user to specific languages, or leave empty for unrestricted access."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:58
-msgid "Search users…"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:64
-#: dev_gem_multilingual/containers/Translators/index.jsx:71
-msgid "User"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:64
-#: dev_gem_multilingual/containers/Translators/index.jsx:72
-msgid "Roles"
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:65
-msgid "No users with translator access. Edit users and assign them the Translator role or grant the gemml_translate_content capability."
-msgstr ""
-
-#: dev_gem_multilingual/containers/Translators/index.jsx:101
-msgid "Unrestricted"
 msgstr ""
 
 #: dev_gem_multilingual/editor/index.jsx:58
@@ -3838,94 +3203,6 @@ msgstr ""
 
 #: dev_gem_multilingual/lib/media.js:15
 msgid "Use this image"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:11
-msgid "Advanced multilingual SEO"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:12
-msgid "Rank in every language. Translate titles, meta descriptions and social cards, with Yoast and Rank Math built in."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:17
-msgid "Translated meta"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:17
-msgid "Per-language SEO titles, descriptions and Open Graph tags."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:18
-msgid "Yoast & Rank Math bridges"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:18
-msgid "Keep your SEO plugin and your translations in sync automatically."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:19
-msgid "hreflang & sitemaps"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:19
-msgid "Language alternates and per-language sitemap entries for search engines."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:24
-msgid "Bring in human translators with exactly the access they need, and track contributor work through completion."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:29
-msgid "Scoped access"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:29
-msgid "Limit each translator to specific languages."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:30
-msgid "Contributor work"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:30
-msgid "Assign content, add notes and follow progress in one place."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:31
-msgid "Email notifications"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:31
-msgid "Translators are notified when work is assigned or completed."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:36
-msgid "Work with external translators and CAT tools. Export, translate offline, and import the result back."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:41
-msgid "XLIFF 2.1"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:41
-msgid "The standard exchange format for translation tools and agencies."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:42
-msgid "CSV"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:42
-msgid "A simple spreadsheet route for strings and posts."
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:43
-msgid "Round-trip safe"
-msgstr ""
-
-#: dev_gem_multilingual/lib/proFeatures.js:43
-msgid "Import matches rows back to their source content."
 msgstr ""
 
 #: dev_gem_multilingual/lib/statusLabel.js:10

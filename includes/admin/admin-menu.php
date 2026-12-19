@@ -37,11 +37,11 @@ class AdminMenu {
 		$page = self::PAGE_SLUG;
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			// Translators only have the assignments screen.
+			// Translators only have the content screen.
 			add_submenu_page(
 				$page,
-				__( 'My assignments', 'gem-multilingual' ),
-				__( 'My assignments', 'gem-multilingual' ),
+				__( 'Posts & Pages', 'gem-multilingual' ),
+				__( 'Posts & Pages', 'gem-multilingual' ),
 				'gemml_translate_content',
 				$page,
 				[ $this, 'render_page' ]
@@ -57,7 +57,6 @@ class AdminMenu {
 			[ '/strings',      __( 'Strings', 'gem-multilingual' ) ],
 			[ '/menus',        __( 'Menus', 'gem-multilingual' ) ],
 			[ '/patterns',     __( 'Patterns', 'gem-multilingual' ) ],
-			[ '/translators',  __( 'Translators', 'gem-multilingual' ) ],
 			[ '/tools',        __( 'Tools', 'gem-multilingual' ) ],
 			[ '/settings',     __( 'Settings', 'gem-multilingual' ) ],
 		];

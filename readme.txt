@@ -31,7 +31,7 @@ GemMultilingual is a performance-minded multilingual plugin for WordPress with a
 = Content translation =
 
 * Translate posts, pages and custom post types, including block-aware translation of Gutenberg content.
-* Translate taxonomy terms, navigation menu items, custom fields (ACF aware) and theme/plugin strings.
+* Translate taxonomy terms, navigation menu items and theme/plugin strings.
 
 = Language switcher =
 
@@ -40,8 +40,8 @@ GemMultilingual is a performance-minded multilingual plugin for WordPress with a
 
 = Workflow and tools =
 
-* Import from Polylang, and import/export of translations.
-* Translator roles with per-post assignments.
+* Import from WPML, Polylang and TranslatePress.
+* Translator role with per-language access.
 
 = For developers =
 

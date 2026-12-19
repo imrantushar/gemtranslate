@@ -17,7 +17,5 @@ class API {
 		API\Settings::init();
 		API\Stats::init();
 		API\Geo::init();
-		// Pro API controllers (SEO meta, Translators, Revisions, Import/Export)
-		// are registered by gem-multilingual-pro on `gemml_init`.
 	}
 }

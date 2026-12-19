@@ -81,17 +81,6 @@ export function usePostVariants(postId, lang) {
 	});
 }
 
-export function useCreateVariant() {
-	const qc = useQueryClient();
-	return useMutation({
-		mutationFn: async ({ postId, lang, country_code }) =>
-			unwrap(await api.post(`posts/${postId}/variants/${lang}`, { country_code })),
-		onSuccess: (_d, vars) => {
-			qc.invalidateQueries({ queryKey: ['posts', pid(vars.postId)] });
-		},
-	});
-}
-
 export function usePromoteToLayout() {
 	const qc = useQueryClient();
 	return useMutation({
