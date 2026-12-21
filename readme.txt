@@ -88,7 +88,16 @@ Initial release.
 
 == External services ==
 
-When you use the "Import community translations" tool in GemMultilingual, the plugin sends the slug of the plugin or theme you chose to the WordPress.org API (`api.wordpress.org`) to check whether it is hosted there, and links to translate.wordpress.org for its translation packs. No data is sent unless an administrator starts that tool. See the WordPress.org privacy policy: https://wordpress.org/about/privacy/
+GemMultilingual contacts one external service, the WordPress.org API (`api.wordpress.org`), from the admin only.
+
+* What it is used for: on the Strings screen, to show whether a plugin or theme is hosted on WordPress.org, so the screen can link to its community translations on translate.wordpress.org.
+* What is sent: the slug (folder name) of each plugin or theme listed on the page you are viewing, as part of the request URL. No other site, user or visitor data is sent. Results are cached for 24 hours, so a package is looked up at most once a day.
+* When it is sent: only when an administrator opens the Strings screen or a package on it, or starts a scan or import for a package. Nothing is sent from the front end, on activation, or in the background.
+* How to turn it off: return `false` from the `gemml_wporg_lookup_enabled` filter. The screens keep working without the lookup, but the WordPress.org links are not shown.
+
+The data goes to WordPress.org, which is run by the WordPress Foundation. Privacy policy: https://wordpress.org/about/privacy/
+
+Community translations themselves are read from the language files already installed on your site (`wp-content/languages/plugins/`); the plugin does not download them.
 
 == Source code ==
 

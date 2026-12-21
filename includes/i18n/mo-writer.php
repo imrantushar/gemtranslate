@@ -16,7 +16,7 @@ class MoWriter {
 
 	/**
 	 * @param array<array{msgid:string,msgstr:string,context?:string}> $entries
-	 * @param string $path Absolute file path to write.
+	 * @param string $path Absolute file path to write; must be inside wp-content/languages/plugins/.
 	 * @return bool
 	 */
 	public static function write( array $entries, $path ) {
@@ -84,6 +84,7 @@ class MoWriter {
 
 		$out .= $keys_block . $values_block;
 
-		return false !== file_put_contents( $path, $out );
+		// One audited write path: destination checks, temp file and atomic replace.
+		return PackGenerator::write_file( $path, $out );
 	}
 }

@@ -54,6 +54,29 @@ class Menus extends Controller {
 		);
 	}
 
+	/**
+	 * Can the current user see the page, post or term a menu item points to?
+	 *
+	 * A menu item that links to a draft or private page would otherwise reveal
+	 * that page's title and URL to every translator. Items that do not point at
+	 * a post (custom links, terms, post-type archives) are site navigation and
+	 * stay available.
+	 *
+	 * @param int $item_id Menu item (nav_menu_item) ID.
+	 * @return bool
+	 */
+	private static function user_can_see_item_target( $item_id ) {
+		if ( 'post_type' !== get_post_meta( $item_id, '_menu_item_type', true ) ) {
+			return true;
+		}
+		$object_id = (int) get_post_meta( $item_id, '_menu_item_object_id', true );
+		$target    = $object_id ? get_post( $object_id ) : null;
+		if ( ! $target ) {
+			return true;
+		}
+		return current_user_can( 'read_post', $target->ID ) && ( '' === (string) $target->post_password || current_user_can( 'edit_post', $target->ID ) );
+	}
+
 	public function index( $request ) {
 		$menus = wp_get_nav_menus();
 		$rows  = [];
@@ -74,6 +97,16 @@ class Menus extends Controller {
 		if ( false === $items ) {
 			return $this->fail( 'gemml_not_found', __( 'Menu not found.', 'gem-multilingual' ), 404 );
 		}
+
+		// Filter before paging so totals and pages never count hidden items.
+		$items = array_values(
+			array_filter(
+				$items,
+				static function ( $item ) {
+					return self::user_can_see_item_target( (int) $item->ID );
+				}
+			)
+		);
 
 		$default     = Context::default_code();
 		$rows        = [];
@@ -118,6 +151,13 @@ class Menus extends Controller {
 		}
 		if ( 'nav_menu_item' !== get_post_type( $item_id ) ) {
 			return $this->fail( 'gemml_not_found', __( 'Menu item not found.', 'gem-multilingual' ), 404 );
+		}
+		if ( ! self::user_can_see_item_target( $item_id ) ) {
+			return new \WP_Error(
+				'gemml_forbidden_item',
+				__( 'You are not allowed to translate this item.', 'gem-multilingual' ),
+				[ 'status' => rest_authorization_required_code() ]
+			);
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$ok   = MenuTranslator::save( $item_id, $lang, $body );

@@ -50,7 +50,7 @@ class MenuTranslator {
 			if ( isset( $by_id[ (int) $item->ID ] ) ) {
 				$tr = $by_id[ (int) $item->ID ];
 				if ( '' !== (string) $tr['title'] ) {
-					$item->title = $tr['title'];
+					$item->title = Helper::kses_output( $tr['title'] );
 				}
 				if ( '' !== (string) $tr['url_override'] ) {
 					$item->url = $tr['url_override'];

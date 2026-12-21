@@ -240,12 +240,7 @@ try {
 	$check( 'S7 cookie endpoint refuses when geo disabled', ! empty( $opt0['geo_enabled'] ) || is_wp_error( $off ) );
 
 	// ---------- S8: import / export hardening ----------
-	$unit = '<unit id="string:1"><segment><source>Hi</source><target>Hola</target></segment></unit>';
-	$ok   = '<?xml version="1.0"?><xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1" srcLang="en" trgLang="es"><file id="f">' . $unit . '</file></xliff>';
-	$check( 'S8 xliff: valid document parsed', 1 === count( \GemMultilingual\Io\Xliff::parse( $ok ) ) );
-	$xxe  = '<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1"><file id="f"><unit id="string:1"><segment><source>&e;</source><target>&e;</target></segment></unit></file></xliff>';
-	$check( 'S8 xliff: DOCTYPE/entity document refused', array() === \GemMultilingual\Io\Xliff::parse( $xxe ) );
-	$check( 'S8 xliff: oversized input refused', array() === \GemMultilingual\Io\Xliff::parse( str_repeat( 'a', \GemMultilingual\Io\Xliff::MAX_BYTES + 1 ) ) );
+	// (XLIFF import/export lives in the Pro add-on; its checks are in that plugin's tests.)
 	$csv  = \GemMultilingual\Io\Csv::build( [
 		[ 'id' => 'string:1', 'source' => '=HYPERLINK("http://x","y")', 'target' => '-10% off', 'note' => '@SUM(1)' ],
 		[ 'id' => 'string:2', 'source' => 'plain', 'target' => "'quoted", 'note' => '' ],

@@ -39,30 +39,34 @@ class WporgImporter {
 	 * @return array{imported:int,locales:array<string,int>} per-locale counts.
 	 */
 	public static function import_for_package( $domain, array $locales, array $codes ) {
-		require_once ABSPATH . 'wp-includes/pomo/mo.php';
-
 		$total       = 0;
 		$per_locale  = [];
 
+		// The domain and locale become part of a file name; reject anything that
+		// could point outside wp-content/languages/plugins/.
+		if ( ! preg_match( '/^[A-Za-z0-9_\-]+$/', (string) $domain ) ) {
+			return [ 'imported' => 0, 'locales' => [] ];
+		}
+
 		foreach ( $locales as $i => $locale ) {
-			$code   = strtolower( (string) ( $codes[ $i ] ?? '' ) );
+			$code    = strtolower( (string) ( $codes[ $i ] ?? '' ) );
 			$mo_path = trailingslashit( WP_LANG_DIR ) . 'plugins/' . $domain . '-' . $locale . '.mo';
-			if ( '' === $code || ! file_exists( $mo_path ) ) {
+			if ( '' === $code || ! preg_match( '/^[a-z]{2,3}(_[A-Za-z0-9]+)*$/', (string) $locale ) || ! is_readable( $mo_path ) ) {
 				$per_locale[ $locale ] = 0;
 				continue;
 			}
 
-			$mo = new \MO();
-			if ( ! $mo->import_from_file( $mo_path ) ) {
+			$entries = self::read_mo( $mo_path );
+			if ( ! $entries ) {
 				$per_locale[ $locale ] = 0;
 				continue;
 			}
 
 			$imported = 0;
-			foreach ( $mo->entries as $entry ) {
-				$source      = (string) $entry->singular;
-				$translation = isset( $entry->translations[0] ) ? (string) $entry->translations[0] : '';
-				$context     = (string) ( $entry->context ?? '' );
+			foreach ( $entries as $entry ) {
+				$source      = $entry['source'];
+				$translation = $entry['translation'];
+				$context     = $entry['context'];
 				if ( '' === $source || '' === $translation ) {
 					continue;
 				}
@@ -89,6 +93,58 @@ class WporgImporter {
 	}
 
 	/**
+	 * Read a compiled `.mo` file with WordPress's own translation loader.
+	 *
+	 * `WP_Translation_File` (WordPress 6.5+) is part of the bootstrap, so there is
+	 * no core file to include. On older versions the legacy `MO` class is used
+	 * when WordPress has already loaded it; otherwise nothing is imported.
+	 *
+	 * @param string $path Absolute path of the .mo file.
+	 * @return array<int,array{source:string,context:string,translation:string}>
+	 */
+	private static function read_mo( $path ) {
+		$out = [];
+
+		if ( class_exists( 'WP_Translation_File', false ) ) {
+			$file = \WP_Translation_File::create( $path );
+			if ( ! $file ) {
+				return [];
+			}
+			foreach ( $file->entries() as $key => $value ) {
+				$key     = (string) $key;
+				$context = '';
+				$cut     = strpos( $key, "\x04" );
+				if ( false !== $cut ) {
+					$context = substr( $key, 0, $cut );
+					$key     = substr( $key, $cut + 1 );
+				}
+				// Plural entries are "singular\0plural" => "form0\0form1"; keep the first.
+				$out[] = [
+					'source'      => (string) strtok( $key, "\0" ),
+					'context'     => $context,
+					'translation' => (string) strtok( (string) $value, "\0" ),
+				];
+			}
+			return $out;
+		}
+
+		if ( class_exists( 'MO', false ) ) {
+			$mo = new \MO();
+			if ( ! $mo->import_from_file( $path ) ) {
+				return [];
+			}
+			foreach ( $mo->entries as $entry ) {
+				$out[] = [
+					'source'      => (string) $entry->singular,
+					'context'     => (string) ( $entry->context ?? '' ),
+					'translation' => isset( $entry->translations[0] ) ? (string) $entry->translations[0] : '',
+				];
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Returns true when a plugin is hosted on wordpress.org/plugins/{slug}/.
 	 * Cached for 24h. Themes use a separate sniff via the themes API.
 	 *
@@ -97,7 +153,7 @@ class WporgImporter {
 	 */
 	public static function is_hosted_plugin( $slug ) {
 		$slug = sanitize_key( $slug );
-		if ( '' === $slug ) {
+		if ( '' === $slug || ! self::lookups_enabled() ) {
 			return false;
 		}
 		$cached = get_transient( self::TRANSIENT_PREFIX . 'plugin_' . $slug );
@@ -113,9 +169,19 @@ class WporgImporter {
 		return $hosted;
 	}
 
+	/**
+	 * Whether the plugin may ask api.wordpress.org if a package is hosted there.
+	 * Return false from the filter to keep the Strings screen fully offline.
+	 *
+	 * @return bool
+	 */
+	private static function lookups_enabled() {
+		return (bool) apply_filters( 'gemml_wporg_lookup_enabled', true );
+	}
+
 	public static function is_hosted_theme( $slug ) {
 		$slug = sanitize_key( $slug );
-		if ( '' === $slug ) {
+		if ( '' === $slug || ! self::lookups_enabled() ) {
 			return false;
 		}
 		$cached = get_transient( self::TRANSIENT_PREFIX . 'theme_' . $slug );

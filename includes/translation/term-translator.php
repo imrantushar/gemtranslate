@@ -62,15 +62,15 @@ class TermTranslator {
 			return $name;
 		}
 		$row = self::get_for_term( (int) $term->term_id );
-		return $row && '' !== (string) $row['name'] ? $row['name'] : $name;
+		return $row && '' !== (string) $row['name'] ? Helper::kses_output( $row['name'] ) : $name;
 	}
 
 	private function apply( $term, $row ) {
 		if ( '' !== (string) $row['name'] ) {
-			$term->name = $row['name'];
+			$term->name = Helper::kses_output( $row['name'] );
 		}
 		if ( '' !== (string) $row['description'] ) {
-			$term->description = $row['description'];
+			$term->description = Helper::kses_output( $row['description'] );
 		}
 		if ( '' !== (string) $row['slug'] ) {
 			$term->slug = $row['slug'];

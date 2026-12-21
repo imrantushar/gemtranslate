@@ -110,6 +110,11 @@ class Shortcodes {
 		}
 
 		$domain = sanitize_text_field( $atts['context'] ) ?: self::STRING_DOMAIN;
+		// `gemml:*` domains are internal (post and layout strings, tied to access
+		// checks). Content authors must not register strings in them.
+		if ( 0 === strpos( $domain, 'gemml:' ) ) {
+			$domain = self::STRING_DOMAIN;
+		}
 		$name   = sanitize_text_field( $atts['name'] );
 
 		$string_id = StringTranslator::register_string( $source, $domain, $name );

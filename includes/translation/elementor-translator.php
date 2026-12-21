@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use GemMultilingual\Helper;
 use GemMultilingual\Language\Context;
 
 /**
@@ -228,7 +229,7 @@ class ElementorTranslator {
 			return $check;
 		}
 		$tree = self::get_tree( $object_id );
-		$map  = TranslationLoader::load_string_translations_for_post( $object_id, $lang );
+		$map  = array_map( [ Helper::class, 'kses_output' ], TranslationLoader::load_string_translations_for_post( $object_id, $lang ) );
 		if ( ! $tree || ! $map ) {
 			return $check;
 		}

@@ -164,6 +164,9 @@ class Strings extends Controller {
 			'domain'   => sanitize_text_field( (string) $request->get_param( 'domain' ) ),
 			'lang'     => sanitize_key( $request->get_param( 'lang' ) ),
 			'status'   => sanitize_key( $request->get_param( 'status' ) ),
+			// Strings of posts the user may not translate are filtered out in SQL,
+			// so neither rows, search hits nor totals reveal them.
+			'post_contexts' => self::readable_post_string_contexts(),
 		] );
 		return $this->ok( $result['rows'], [
 			'total'    => $result['total'],
@@ -188,6 +191,13 @@ class Strings extends Controller {
 		if ( ! StringTranslator::exists( $id ) ) {
 			return $this->fail( 'gemml_not_found', __( 'String not found.', 'gem-multilingual' ), 404 );
 		}
+		if ( ! self::user_can_access_string( $id ) ) {
+			return new \WP_Error(
+				'gemml_forbidden_string',
+				__( 'You are not allowed to translate this string.', 'gem-multilingual' ),
+				[ 'status' => rest_authorization_required_code() ]
+			);
+		}
 		$ok     = StringTranslator::save_translation( $id, $lang, $value, $status );
 		if ( ! $ok ) {
 			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
@@ -208,6 +218,10 @@ class Strings extends Controller {
 			// The route has no `:lang` segment, so permissions_translate() could
 			// not scope-check it. Check every row against the user's assignment.
 			if ( ! \GemMultilingual\Admin\LanguageScope::can_translate( $lang ) ) {
+				continue;
+			}
+			// Same object-level check as the single-string route.
+			if ( ! self::user_can_access_string( $id ) ) {
 				continue;
 			}
 			if ( StringTranslator::save_translation( $id, $lang, (string) ( $row['value'] ?? '' ), sanitize_key( $row['status'] ?? 'translated' ) ) ) {
@@ -311,6 +325,9 @@ class Strings extends Controller {
 
 		// Per-language progress is the expensive part: only compute it for the returned page.
 		foreach ( $packages as &$pkg ) {
+			// The wordpress.org lookup is a remote request, so it only runs for the
+			// rows on this page, never for every installed package.
+			$pkg['wp_org_hosted'] = $this->is_wporg_hosted( $pkg );
 			$pkg['per_lang'] = StringTranslator::translation_progress( $pkg['text_domain'], $lang_codes );
 			$pkg['audit']    = $summaries[ $pkg['slug'] ] ?? null;
 		}
@@ -340,18 +357,35 @@ class Strings extends Controller {
 				$slug = basename( $file, '.php' );
 			}
 			$domain = (string) ( $data['TextDomain'] ?: $slug );
+			// A plugin is either `dir/main.php` (scan the directory) or a single
+			// file such as `hello.php` (scan only that file, never all of
+			// plugins/). Resolve from the real file path `get_plugins()` returned.
+			$path   = '.' === dirname( $file )
+				? WP_PLUGIN_DIR . '/' . $file
+				: WP_PLUGIN_DIR . '/' . dirname( $file );
 			$rows[] = [
 				'type'         => 'plugin',
 				'slug'         => $slug,
 				'name'         => (string) $data['Name'],
 				'version'      => (string) $data['Version'],
 				'text_domain'  => $domain,
-				'path'         => WP_PLUGIN_DIR . '/' . $slug,
+				'path'         => $path,
 				'string_count' => StringTranslator::count_strings( $domain ),
-				'wp_org_hosted' => WporgImporter::is_hosted_plugin( $slug ),
 			];
 		}
 		return $rows;
+	}
+
+	/**
+	 * Is this package listed on wordpress.org? Remote lookup, cached for a day.
+	 *
+	 * @param array $pkg Row from collect_plugins() / collect_themes().
+	 * @return bool
+	 */
+	private function is_wporg_hosted( $pkg ) {
+		return 'theme' === $pkg['type']
+			? WporgImporter::is_hosted_theme( (string) $pkg['slug'] )
+			: WporgImporter::is_hosted_plugin( (string) $pkg['slug'] );
 	}
 
 	private function collect_themes() {
@@ -366,7 +400,6 @@ class Strings extends Controller {
 				'text_domain'   => $domain,
 				'path'          => $theme->get_stylesheet_directory(),
 				'string_count'  => StringTranslator::count_strings( $domain ),
-				'wp_org_hosted' => WporgImporter::is_hosted_theme( (string) $slug ),
 			];
 		}
 		return $rows;
@@ -378,6 +411,7 @@ class Strings extends Controller {
 			return $pkg;
 		}
 
+		$pkg['wp_org_hosted'] = $this->is_wporg_hosted( $pkg );
 		$scan = FileWalker::scan_directory( $pkg['path'] );
 
 		// Pull existing WP.org translations into our table for all active languages.
@@ -429,6 +463,9 @@ class Strings extends Controller {
 		$saved = 0;
 		if ( $commit ) {
 			foreach ( $result['valid'] as $id => $target ) {
+				if ( ! self::user_can_access_string( $id ) ) {
+					continue;
+				}
 				if ( StringTranslator::save_translation( $id, $lang, $target, 'translated' ) ) {
 					$saved++;
 				}
@@ -533,6 +570,25 @@ class Strings extends Controller {
 		$locale = $this->locale_for( $lang );
 		if ( '' === $locale ) {
 			return $this->fail( 'gemml_no_locale', __( 'Language has no locale configured.', 'gem-multilingual' ), 422 );
+		}
+
+		// The pack file is named after the text domain, and WordPress loads
+		// `languages/plugins/{domain}-{locale}.mo` for every plugin using that
+		// domain. If another installed package declares the same domain, this
+		// export would replace that package's language files, so refuse.
+		foreach ( array_merge( $this->collect_plugins(), $this->collect_themes() ) as $other ) {
+			if ( $other['text_domain'] === $pkg['text_domain'] && ( $other['slug'] !== $pkg['slug'] || $other['type'] !== $pkg['type'] ) ) {
+				return $this->fail(
+					'gemml_domain_conflict',
+					sprintf(
+						/* translators: 1: text domain, 2: other package name. */
+						__( 'The text domain "%1$s" is also used by "%2$s". Exporting would overwrite its language files.', 'gem-multilingual' ),
+						$pkg['text_domain'],
+						$other['name']
+					),
+					409
+				);
+			}
 		}
 
 		$body    = $request->get_json_params() ?: $request->get_params();

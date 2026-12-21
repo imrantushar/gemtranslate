@@ -17,14 +17,14 @@ class Csv {
 	 */
 	public static function build( $rows ) {
 		$buf = new \SplTempFileObject();
-		$buf->fputcsv( [ 'id', 'source', 'target', 'note' ] );
+		$buf->fputcsv( [ 'id', 'source', 'target', 'note' ], ',', '"', '\\' );
 		foreach ( $rows as $r ) {
 			$buf->fputcsv( [
 				self::neutralise( (string) ( $r['id']     ?? '' ) ),
 				self::neutralise( (string) ( $r['source'] ?? '' ) ),
 				self::neutralise( (string) ( $r['target'] ?? '' ) ),
 				self::neutralise( (string) ( $r['note']   ?? '' ) ),
-			] );
+			], ',', '"', '\\' );
 		}
 		$buf->rewind();
 		$out = '';

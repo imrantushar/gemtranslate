@@ -213,9 +213,20 @@ class PostTranslations extends Controller {
 			return $this->index_academy_hp_lessons( $request );
 		}
 
+		// Only statuses that can be listed at all; `trash`, `auto-draft`, `inherit`
+		// and custom internal statuses are never enumerable here.
+		$requested = sanitize_key( $request->get_param( 'status' ) ?: 'any' );
+		if ( ! in_array( $requested, [ 'any', 'publish', 'future', 'draft', 'pending', 'private' ], true ) ) {
+			return $this->fail( 'gemml_bad_status', __( 'Unknown post status.', 'gem-multilingual' ), 422 );
+		}
+
 		$args = [
 			'post_type'      => $post_type,
-			'post_status'    => $can_edit_type ? sanitize_key( $request->get_param( 'status' ) ?: 'any' ) : 'publish',
+			'post_status'    => $can_edit_type ? $requested : 'publish',
+			// `readable` lets WP_Query itself keep other authors' private posts
+			// away from users without `read_private_posts`, in the SQL, so
+			// search, paging and totals cannot reveal them either.
+			'perm'           => 'readable',
 			'posts_per_page' => max( 1, min( 100, (int) $request->get_param( 'per_page' ) ) ),
 			'paged'          => max( 1, (int) $request->get_param( 'page' ) ),
 			's'              => sanitize_text_field( (string) $request->get_param( 'search' ) ),
@@ -231,6 +242,10 @@ class PostTranslations extends Controller {
 		$query = new \WP_Query( $args );
 		$rows  = [];
 		foreach ( $query->posts as $post ) {
+			// Object-level check on every row, on top of the query constraints.
+			if ( ! self::user_can_translate_post( $post ) ) {
+				continue;
+			}
 			$rows[] = $this->prepare_post_row( $post );
 		}
 

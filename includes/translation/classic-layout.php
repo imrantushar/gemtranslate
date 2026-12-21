@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use GemMultilingual\Helper;
 use GemMultilingual\Language\Context;
 use GemMultilingual\Language\CountryContext;
 
@@ -256,7 +257,7 @@ class ClassicLayout {
 			}
 			$parsed = TokenExtractor::extract( (string) $f['value'] );
 			if ( ! empty( $map[ $parsed['text'] ] ) ) {
-				$translations[ $f['path'] ] = TokenExtractor::compose( $parsed['template'], $parsed['tokens'], $map[ $parsed['text'] ] );
+				$translations[ $f['path'] ] = TokenExtractor::compose( $parsed['template'], $parsed['tokens'], Helper::kses_output( $map[ $parsed['text'] ] ) );
 			}
 		}
 		return $translations ? BlockParser::apply( $content, $translations ) : $content;
@@ -281,7 +282,7 @@ class ClassicLayout {
 		}
 		$parsed = TokenExtractor::extract( $text );
 		return ! empty( $map[ $parsed['text'] ] )
-			? TokenExtractor::compose( $parsed['template'], $parsed['tokens'], $map[ $parsed['text'] ] )
+			? TokenExtractor::compose( $parsed['template'], $parsed['tokens'], Helper::kses_output( $map[ $parsed['text'] ] ) )
 			: $text;
 	}
 }

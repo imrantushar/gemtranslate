@@ -220,6 +220,126 @@ abstract class Controller {
 	}
 
 	/**
+	 * Domain under which post-derived strings (titles, excerpts, Gutenberg
+	 * blocks, Elementor widgets, classic body text) are stored. Their context is
+	 * `post:{group_id}`, which is the link back to the originating post.
+	 */
+	const POST_STRING_DOMAIN = 'gemml:post';
+
+	/**
+	 * Posts that share a translation group. A group normally belongs to one
+	 * post; a duplicated post can copy the `_gemml_group_id` meta, so this
+	 * returns every owner and callers must be allowed to translate all of them.
+	 *
+	 * @param int $group_id
+	 * @return int[]
+	 */
+	protected static function post_ids_for_group( $group_id ) {
+		global $wpdb;
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				'SELECT post_id FROM %i WHERE meta_key = %s AND meta_value = %s',
+				$wpdb->postmeta,
+				'_gemml_group_id',
+				(string) (int) $group_id
+			)
+		);
+		return array_map( 'intval', $ids ?: [] );
+	}
+
+	/**
+	 * Is the user allowed to translate every post that owns this group?
+	 * A group with no remaining owner (source deleted) is administrators-only.
+	 *
+	 * @param int  $group_id
+	 * @param bool $is_write
+	 * @return bool
+	 */
+	protected static function user_can_translate_group( $group_id, $is_write ) {
+		$post_ids = self::post_ids_for_group( $group_id );
+		if ( ! $post_ids ) {
+			return current_user_can( 'manage_options' );
+		}
+		_prime_post_caches( $post_ids, false, false );
+		foreach ( $post_ids as $post_id ) {
+			$post = get_post( $post_id );
+			if ( $post ) {
+				if ( ! self::is_translatable_post( $post, $is_write ) || ! self::user_can_translate_post( $post ) ) {
+					return false;
+				}
+				continue;
+			}
+			// Academy HP lessons live outside wp_posts but keep their group meta here.
+			$lesson = self::get_academy_hp_lesson_as_post( $post_id );
+			if ( ! $lesson || ! self::user_can_translate_lesson( $lesson ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Object-level check for one registered string.
+	 *
+	 * Strings that come from a post carry the post's translation group in their
+	 * context, so they are only available to users who may translate that post.
+	 * Strings from plugin/theme code, menus and site layout are not tied to a
+	 * single object and stay open to translators.
+	 *
+	 * @param int  $string_id
+	 * @param bool $is_write
+	 * @return bool
+	 */
+	public static function user_can_access_string( $string_id, $is_write = true ) {
+		$string = \GemMultilingual\Translation\StringTranslator::get( $string_id );
+		if ( ! $string ) {
+			return false;
+		}
+		if ( self::POST_STRING_DOMAIN !== $string['domain'] ) {
+			return true;
+		}
+		if ( ! preg_match( '/^post:(\d+)$/', (string) $string['context'], $m ) ) {
+			return current_user_can( 'manage_options' );
+		}
+		return self::user_can_translate_group( (int) $m[1], $is_write );
+	}
+
+	/**
+	 * Contexts (`post:{group_id}`) of post-derived strings the user may read, or
+	 * null when nothing needs hiding (administrators).
+	 *
+	 * @return string[]|null
+	 */
+	protected static function readable_post_string_contexts() {
+		if ( current_user_can( 'manage_options' ) ) {
+			return null;
+		}
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT post_id, meta_value FROM %i WHERE meta_key = %s',
+				$wpdb->postmeta,
+				'_gemml_group_id'
+			),
+			ARRAY_A
+		) ?: [];
+
+		$by_group = [];
+		foreach ( $rows as $row ) {
+			$by_group[ (int) $row['meta_value'] ][] = (int) $row['post_id'];
+		}
+		_prime_post_caches( array_map( 'intval', wp_list_pluck( $rows, 'post_id' ) ), false, false );
+
+		$contexts = [];
+		foreach ( array_keys( $by_group ) as $group_id ) {
+			if ( self::user_can_translate_group( $group_id, false ) ) {
+				$contexts[] = \GemMultilingual\Translation\TranslationLoader::string_context_for_group( $group_id );
+			}
+		}
+		return $contexts;
+	}
+
+	/**
 	 * Standard success response envelope.
 	 *
 	 * @param mixed $data

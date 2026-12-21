@@ -47,10 +47,10 @@ class PostTranslator {
 			return $title;
 		}
 		if ( TranslationLoader::MODE_STRING_ONLY === ( $row['translation_mode'] ?? '' ) ) {
-			return PostFieldTranslator::translated_title( $post_id, $title, Context::current() );
+			return self::safe_inline( PostFieldTranslator::translated_title( $post_id, $title, Context::current() ), $title );
 		}
 		if ( '' !== (string) $row['title'] ) {
-			return $row['title'];
+			return self::safe_inline( $row['title'], $title );
 		}
 		return $title;
 	}
@@ -68,10 +68,10 @@ class PostTranslator {
 			return $content;
 		}
 		if ( TranslationLoader::MODE_STRING_ONLY === ( $row['translation_mode'] ?? '' ) ) {
-			return PostFieldTranslator::rebuild_content( $post->ID, $content, Context::current() );
+			return self::safe_content( PostFieldTranslator::rebuild_content( $post->ID, $content, Context::current() ) );
 		}
 		if ( '' !== (string) $row['content'] ) {
-			return $row['content'];
+			return self::safe_content( $row['content'] );
 		}
 		return $content;
 	}
@@ -93,12 +93,106 @@ class PostTranslator {
 			return $excerpt;
 		}
 		if ( TranslationLoader::MODE_STRING_ONLY === ( $row['translation_mode'] ?? '' ) ) {
-			return PostFieldTranslator::translated_excerpt( $post_id, $excerpt, Context::current() );
+			return self::safe_inline( PostFieldTranslator::translated_excerpt( $post_id, $excerpt, Context::current() ), $excerpt );
 		}
 		if ( '' !== (string) $row['excerpt'] ) {
-			return $row['excerpt'];
+			return self::safe_inline( $row['excerpt'], $excerpt );
 		}
 		return $excerpt;
+	}
+
+	/**
+	 * Output guard for translated titles and excerpts.
+	 *
+	 * Core prints `the_title` / `the_excerpt` without escaping and relies on the
+	 * markup having been filtered when it was saved. Translations are filtered
+	 * on save too ({@see Helper::sanitize_markup()}); this is the second line of
+	 * defence for anything that reached the tables another way. Titles and
+	 * excerpts never need more than post-level HTML, so `wp_kses_post` loses
+	 * nothing legitimate. Plain-text uses of the title (attributes, `<title>`)
+	 * are escaped by the caller, as for any title.
+	 *
+	 * @param mixed  $translated Stored translation.
+	 * @param string $fallback   Source value, used when the translation is not a string.
+	 * @return string
+	 */
+	private static function safe_inline( $translated, $fallback ) {
+		return is_string( $translated ) ? wp_kses_post( $translated ) : $fallback;
+	}
+
+	/**
+	 * Output guard for translated body content.
+	 *
+	 * Translations are rendered from database rows, and a row can reach the
+	 * table by routes that skip the save filter (another plugin, an import, old
+	 * data, SQL injection). So the markup is filtered again on output, with the
+	 * post allowlist plus the embeds a translation may legitimately carry:
+	 * `<iframe>` from known video/map hosts. `<script>`, `on*` event attributes
+	 * and `javascript:` URLs are never allowed. Scripts belong in the source
+	 * post, which a translation does not replace. Block comments and normal
+	 * formatting survive.
+	 *
+	 * @param string $content Translated markup.
+	 * @return string
+	 */
+	private static function safe_content( $content ) {
+		/**
+		 * Filter whether translated body content is filtered on output.
+		 * Return false only for sites that fully trust every writer of the
+		 * translation tables.
+		 *
+		 * @param bool $filter Default true.
+		 */
+		if ( ! apply_filters( 'gemml_kses_translated_content', true ) ) {
+			return $content;
+		}
+
+		$allowed           = wp_kses_allowed_html( 'post' );
+		$allowed['iframe'] = [
+			'src'             => true,
+			'width'           => true,
+			'height'          => true,
+			'title'           => true,
+			'allow'           => true,
+			'allowfullscreen' => true,
+			'frameborder'     => true,
+			'loading'         => true,
+			'referrerpolicy'  => true,
+			'class'           => true,
+		];
+		$clean = wp_kses( (string) $content, $allowed, [ 'http', 'https', 'mailto', 'tel' ] );
+
+		// Keep an iframe only when it points at an allowed host.
+		return (string) preg_replace_callback(
+			'#<iframe\b[^>]*>\s*</iframe>|<iframe\b[^>]*/?>#i',
+			static function ( $m ) {
+				if ( ! preg_match( '#\ssrc=("|\')(.*?)\1#i', $m[0], $src ) ) {
+					return '';
+				}
+				$url  = wp_specialchars_decode( $src[2] );
+				$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+				$ok   = 'https' === strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) && in_array( $host, self::iframe_hosts(), true );
+				return $ok ? $m[0] : '';
+			},
+			$clean
+		);
+	}
+
+	/**
+	 * Hosts a translation may embed with an iframe.
+	 *
+	 * @return string[]
+	 */
+	private static function iframe_hosts() {
+		/**
+		 * Filter the hosts allowed for iframes inside translated content.
+		 *
+		 * @param string[] $hosts Host names.
+		 */
+		return (array) apply_filters(
+			'gemml_translated_iframe_hosts',
+			[ 'www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com', 'www.google.com', 'maps.google.com' ]
+		);
 	}
 
 	public function on_post_saved( $post_id, $post = null, $update = null ) {

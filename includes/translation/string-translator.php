@@ -77,7 +77,7 @@ class StringTranslator {
 		foreach ( $entries as $row ) {
 			// Jed keys a contextual string as "context\u0004source".
 			$key          = '' !== $row['context'] ? $row['context'] . "\x04" . $row['source'] : $row['source'];
-			$data[ $key ] = [ $row['value'] ];
+			$data[ $key ] = [ Helper::kses_output( $row['value'] ) ];
 		}
 
 		return wp_json_encode( [
@@ -165,7 +165,7 @@ class StringTranslator {
 		) ?: [];
 		foreach ( $rows as $row ) {
 			$key = self::hash( $row['source'], $row['context'], $row['domain'] );
-			self::$map[ $key ] = $row['value'];
+			self::$map[ $key ] = Helper::kses_output( $row['value'] );
 		}
 	}
 
@@ -211,6 +211,21 @@ class StringTranslator {
 			]
 		);
 		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * One registered string's identity (domain and context), or null.
+	 *
+	 * @param int $string_id
+	 * @return array{domain:string,context:string}|null
+	 */
+	public static function get( $string_id ) {
+		global $wpdb;
+		$row = $wpdb->get_row(
+			$wpdb->prepare( 'SELECT domain, context FROM %i WHERE string_id = %d', Helper::table( 'strings' ), (int) $string_id ),
+			ARRAY_A
+		);
+		return $row ?: null;
 	}
 
 	/** Is there a registered string with this ID? */
@@ -274,6 +289,19 @@ class StringTranslator {
 		if ( '' !== $domain ) {
 			$where        .= ' AND s.domain = %s ';
 			$where_params[] = $domain;
+		}
+		// Post-derived strings are limited to the posts the caller may read.
+		// `null` = no restriction.
+		if ( isset( $args['post_contexts'] ) && is_array( $args['post_contexts'] ) ) {
+			$contexts = array_values( array_map( 'strval', $args['post_contexts'] ) );
+			if ( $contexts ) {
+				$where        .= ' AND ( s.domain <> %s OR s.context IN (' . implode( ',', array_fill( 0, count( $contexts ), '%s' ) ) . ') ) ';
+				$where_params[] = 'gemml:post';
+				$where_params   = array_merge( $where_params, $contexts );
+			} else {
+				$where        .= ' AND s.domain <> %s ';
+				$where_params[] = 'gemml:post';
+			}
 		}
 
 		$select = "SELECT s.string_id, s.domain, s.context, s.source, s.file_ref";

@@ -219,6 +219,7 @@ class PackGenerator {
 		$po_path = $dir . $domain . '-' . $locale . '.po';
 		$mo_path = $dir . $domain . '-' . $locale . '.mo';
 
+		self::backup_foreign_pack( $po_path, $mo_path );
 		if ( ! self::write_po( $out_entries, $po_path, $locale ) || ! MoWriter::write( $out_entries, $mo_path ) ) {
 			return self::write_error();
 		}
@@ -237,6 +238,88 @@ class PackGenerator {
 			'domain'  => $domain,
 			'paths'   => [ $po_path, $mo_path ],
 		];
+	}
+
+	/**
+	 * Write one pack file (.po, .mo or per-script .json) safely.
+	 *
+	 * The only place the plugin writes language files, so every export goes
+	 * through the same checks:
+	 *  - the file must sit directly in `wp-content/languages/plugins/` (checked
+	 *    on the resolved path, so `..` segments and symlinked folders fail);
+	 *  - the name must be a plain `name.po|mo|json`, and an existing symlink or
+	 *    directory at the destination is refused;
+	 *  - the folder and any existing file must be writable;
+	 *  - the content goes to a temporary file in the same folder and is moved
+	 *    over the destination in one step, so a failed write never leaves a
+	 *    truncated pack that WordPress would then try to load.
+	 *
+	 * @param string $path     Absolute destination path.
+	 * @param string $contents File contents.
+	 * @return bool True when the file was written.
+	 */
+	public static function write_file( $path, $contents ) {
+		$path = wp_normalize_path( (string) $path );
+		$base = basename( $path );
+		if ( ! preg_match( '/^[A-Za-z0-9_\-]+\.(?:po|mo|json)$/', $base ) ) {
+			return false;
+		}
+
+		$real_dir  = realpath( dirname( $path ) );
+		$real_root = realpath( self::plugins_languages_dir() );
+		if ( ! $real_dir || ! $real_root || untrailingslashit( wp_normalize_path( $real_dir ) ) !== untrailingslashit( wp_normalize_path( $real_root ) ) ) {
+			return false;
+		}
+
+		$real_dir = untrailingslashit( wp_normalize_path( $real_dir ) );
+		$target   = $real_dir . '/' . $base;
+		if ( is_link( $target ) || ( file_exists( $target ) && ( ! is_file( $target ) || ! wp_is_writable( $target ) ) ) ) {
+			return false;
+		}
+		if ( ! wp_is_writable( $real_dir ) ) {
+			return false;
+		}
+
+		$tmp = $real_dir . '/.' . $base . '.' . wp_generate_password( 8, false ) . '.tmp';
+		// phpcs:disable WordPress.WP.AlternativeFunctions
+		if ( false === file_put_contents( $tmp, (string) $contents, LOCK_EX ) ) {
+			wp_delete_file( $tmp );
+			return false;
+		}
+		chmod( $tmp, defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644 );
+		if ( ! rename( $tmp, $target ) ) {
+			wp_delete_file( $tmp );
+			return false;
+		}
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+		return true;
+	}
+
+	/**
+	 * Keep a copy of a language pack this plugin did not write before replacing
+	 * it. Packs we generate carry an `X-Generator: GemMultilingual` header in
+	 * the .po; anything else (a community pack from wordpress.org, another
+	 * tool's export) is copied once to `*.gemml-backup`.
+	 *
+	 * @param string $po_path Destination .po path.
+	 * @param string $mo_path Destination .mo path.
+	 */
+	private static function backup_foreign_pack( $po_path, $mo_path ) {
+		$ours = false;
+		if ( is_readable( $po_path ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$head = (string) file_get_contents( $po_path, false, null, 0, 2048 );
+			$ours = false !== strpos( $head, 'X-Generator: GemMultilingual' );
+		}
+		if ( $ours ) {
+			return;
+		}
+		foreach ( [ $po_path, $mo_path ] as $path ) {
+			$backup = $path . '.gemml-backup';
+			if ( is_file( $path ) && ! is_link( $path ) && ! file_exists( $backup ) ) {
+				copy( $path, $backup ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy
+			}
+		}
 	}
 
 	private static function write_error() {
@@ -265,7 +348,7 @@ class PackGenerator {
 		$lines[] = 'msgstr ""';
 		$lines[] = '"Content-Type: text/plain; charset=UTF-8\\n"';
 		$lines[] = '"Language: ' . PotParser::escape( $locale ) . '\\n"';
-		$lines[] = '"X-Generator: GemMultilingual AI Pack Generator\\n"';
+		$lines[] = '"X-Generator: GemMultilingual Pack Generator\\n"';
 		$lines[] = '';
 
 		foreach ( $entries as $e ) {
@@ -279,7 +362,7 @@ class PackGenerator {
 			$lines[] = 'msgstr "' . PotParser::escape( $e['msgstr'] ) . '"';
 			$lines[] = '';
 		}
-		return wp_is_writable( dirname( $path ) ) && false !== file_put_contents( $path, implode( "\n", $lines ) );
+		return self::write_file( $path, implode( "\n", $lines ) );
 	}
 
 	private static function write_json( array $entries, $dir, $locale ) {
@@ -310,7 +393,7 @@ class PackGenerator {
 			'comment'                    => [ 'reference' => $handle ],
 		];
 		$path = $dir . $file_name;
-		if ( ! wp_is_writable( $dir ) || false === file_put_contents( $path, wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ) ) ) {
+		if ( ! self::write_file( $path, wp_json_encode( $payload, JSON_UNESCAPED_UNICODE ) ) ) {
 			return [];
 		}
 		return [ $path ];

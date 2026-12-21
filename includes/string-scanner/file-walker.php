@@ -31,7 +31,8 @@ class FileWalker {
 		$files       = self::collect_files( $dir, $skip_vendor );
 		$file_count  = 0;
 		$string_count = 0;
-		$relative_root = trailingslashit( $dir );
+		// A single-file plugin is scanned as that one file.
+		$relative_root = trailingslashit( is_file( $dir ) ? dirname( $dir ) : $dir );
 
 		foreach ( $files as $path ) {
 			if ( $file_count >= $limit ) {
@@ -64,6 +65,10 @@ class FileWalker {
 	}
 
 	public static function collect_files( $dir, $skip_vendor, $php_only = false ) {
+		// Single-file plugins (e.g. plugins/hello.php) have no directory of their own.
+		if ( is_file( $dir ) ) {
+			return self::ends_with( $dir, '.php' ) ? [ $dir ] : [];
+		}
 		if ( ! is_dir( $dir ) ) {
 			return [];
 		}

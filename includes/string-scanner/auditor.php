@@ -68,7 +68,7 @@ class Auditor {
 	public static function run_chunk( $dir, $domain, $offset = 0 ) {
 		$files  = FileWalker::collect_files( $dir, true, true );
 		$total  = count( $files );
-		$root   = trailingslashit( wp_normalize_path( $dir ) );
+		$root   = trailingslashit( wp_normalize_path( is_file( $dir ) ? dirname( $dir ) : $dir ) );
 		$start  = microtime( true );
 		$counts = [ 'missing_domain' => 0, 'wrong_domain' => 0, 'hardcoded' => 0, 'calls' => 0 ];
 		$all    = [];

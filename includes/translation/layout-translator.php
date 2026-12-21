@@ -93,7 +93,7 @@ class LayoutTranslator {
 			$parsed = TokenExtractor::extract( (string) $field['value'] );
 			$key    = $parsed['text'];
 			if ( isset( $map[ $key ] ) && '' !== $map[ $key ] ) {
-				$translations[ $field['path'] ] = TokenExtractor::compose( $parsed['template'], $parsed['tokens'], $map[ $key ] );
+				$translations[ $field['path'] ] = TokenExtractor::compose( $parsed['template'], $parsed['tokens'], Helper::kses_output( $map[ $key ] ) );
 			}
 		}
 		return BlockParser::apply_block( $parsed_block, $translations );
