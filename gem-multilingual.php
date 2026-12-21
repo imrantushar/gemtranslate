@@ -3,7 +3,7 @@
  * Plugin Name:		GemMultilingual
  * Plugin URI:		https://github.com/imrantushar/gemtranslate
  * Description:		AI-first multilingual platform for WordPress. Fast, modern, and developer-friendly.
- * Version:			1.0.0
+ * Version:			1.0.1
  * Author:			kodezen LLC
  * Author URI:		https://kodezen.com
  * License:			GPL-3.0+
@@ -41,7 +41,7 @@ final class GemMultilingual {
 	}
 
 	public function define_constants() {
-		define( 'GEMML_VERSION', '1.0.0' );
+		define( 'GEMML_VERSION', '1.0.1' );
 		define( 'GEMML_DB_VERSION', '1.4' );
 		define( 'GEMML_SETTINGS_NAME', 'gemml_settings' );
 		define( 'GEMML_PLUGIN_FILE', __FILE__ );

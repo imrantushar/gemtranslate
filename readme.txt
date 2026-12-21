@@ -4,7 +4,7 @@ Tags: multilingual, translation, language switcher, i18n, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,10 +78,22 @@ Yes. See the "Source code" section below.
 
 == Changelog ==
 
+= 1.0.1 =
+* Security: translators can only read and save strings, posts and menu items they are allowed to translate; draft, private and password-protected content is no longer exposed through the REST API.
+* Security: translated titles, excerpts, body content, terms, menus, widgets and layout text are filtered again on output.
+* Fix: activating the plugin no longer ends in a fatal error.
+* Fix: single-file plugins are scanned from their own file, not the whole plugins folder.
+* Fix: translation files (.po, .mo, .json) are written safely and an existing pack from another source is backed up first.
+* Fix: community translations are read through WordPress's own translation loader instead of including a core file.
+* New: more visible block text can be translated (home and social link labels, read-more and pagination labels, post-terms prefix and suffix).
+
 = 1.0.0 =
 * Initial release: language registry, URL routing, post/term/menu/string translation, language switcher, REST API and React admin.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Security and stability update. Recommended for all sites.
 
 = 1.0.0 =
 Initial release.
