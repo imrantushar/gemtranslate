@@ -259,6 +259,28 @@ try {
 	// Existing translations were preserved.
 	$check( 'R7 existing translation rows untouched by the checks', StringTranslator::has_translation( $sid['pub'], 'es' ) );
 
+	// ---------- W1: string-only pages keep the author's own HTML, filter only the translations ----------
+	wp_set_current_user( $admin_id );
+	$w_src = '<!-- wp:paragraph --><p>ZZW1 Source one</p><!-- /wp:paragraph -->'
+		. '<!-- wp:html --><form action="/x"><input name="a"></form><script>window.srcOk=1</script><svg><circle r="1"/></svg><!-- /wp:html -->';
+	$w_id  = wp_insert_post( [ 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'TMP w1', 'post_content' => $w_src, 'post_author' => $admin_id ] );
+	array_push( $posts, $w_id );
+	$w_bad = 'Uno<script>evil()</script><img src=x onerror=a()><b>b</b>';
+	TranslationLoader::save_string_translation( $w_id, 'es', 'blocks.0', 'ZZW1 Source one', $w_bad );
+	Context::set( 'es' );
+	wp_set_current_user( 0 );
+	$GLOBALS['post'] = get_post( $w_id );
+	$w_out = ( new \GemMultilingual\Translation\PostTranslator() )->filter_content( $GLOBALS['post']->post_content );
+	$check( 'W1 author HTML (form, script, svg) survives on the translated page', false !== strpos( $w_out, '<form' ) && false !== strpos( $w_out, 'window.srcOk=1' ) && false !== strpos( $w_out, '<svg' ) );
+	$check( 'W1 injected script/onerror in the translation is removed, text and <b> kept', false === strpos( $w_out, 'evil()' ) && false === stripos( $w_out, 'onerror' ) && false !== strpos( $w_out, 'Uno' ) && false !== strpos( $w_out, '<b>b</b>' ) );
+	Context::set( 'en' );
+	wp_set_current_user( $admin_id );
+	$rows = \GemMultilingual\Translation\PostFieldTranslator::enumerate_fields( get_post( $w_id ), 'es' );
+	$mine = wp_list_filter( $rows, [ 'source' => 'ZZW1 Source one' ] );
+	$mine = reset( $mine );
+	$check( 'W1 admin editor still sees the stored value unchanged', $mine && $w_bad === $mine['translation'] );
+	unset( $GLOBALS['post'] );
+
 	// ---------- N1: menu items pointing at unpublished pages ----------
 	wp_set_current_user( $admin_id );
 	$menu_id  = wp_create_nav_menu( 'TMP review menu ' . wp_generate_password( 4, false ) );

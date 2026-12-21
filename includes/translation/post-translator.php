@@ -68,7 +68,8 @@ class PostTranslator {
 			return $content;
 		}
 		if ( TranslationLoader::MODE_STRING_ONLY === ( $row['translation_mode'] ?? '' ) ) {
-			return self::safe_content( PostFieldTranslator::rebuild_content( $post->ID, $content, Context::current() ) );
+			// Translated values are filtered inside rebuild_content(); the source markup is the author's own and is left alone.
+			return PostFieldTranslator::rebuild_content( $post->ID, $content, Context::current() );
 		}
 		if ( '' !== (string) $row['content'] ) {
 			return self::safe_content( $row['content'] );
@@ -135,7 +136,7 @@ class PostTranslator {
 	 * @param string $content Translated markup.
 	 * @return string
 	 */
-	private static function safe_content( $content ) {
+	public static function safe_content( $content ) {
 		/**
 		 * Filter whether translated body content is filtered on output.
 		 * Return false only for sites that fully trust every writer of the
@@ -176,6 +177,19 @@ class PostTranslator {
 			},
 			$clean
 		);
+	}
+
+	/**
+	 * Filter one stored translation value before it is put into the page.
+	 * Plain text (no tag) is returned as is, so entities and symbols are not
+	 * rewritten.
+	 *
+	 * @param mixed $value Stored translation.
+	 * @return string
+	 */
+	public static function safe_value( $value ) {
+		$value = (string) $value;
+		return false === strpos( $value, '<' ) ? $value : self::safe_content( $value );
 	}
 
 	/**
