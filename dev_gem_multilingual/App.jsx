@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { applyFilters } from '@wordpress/hooks';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
@@ -39,12 +40,18 @@ function FirstRunGate() {
 	return null;
 }
 
+const addonRoutes = () =>
+	applyFilters('gemml.routes', [], { canManage }).map(({ path, element }) => (
+		<Route key={path} path={path} element={element} />
+	));
+
 function TranslatorRoutes() {
 	return (
 		<Routes>
 			<Route path="/posts" element={<Posts />} />
 			<Route path="/posts/:id" element={<TranslationEditor />} />
-			<Route path="*" element={<Navigate to="/posts" replace />} />
+			{addonRoutes()}
+			<Route path="*" element={<Navigate to={applyFilters('gemml.translatorHome', '/posts')} replace />} />
 		</Routes>
 	);
 }
@@ -87,6 +94,7 @@ function ManagerApp() {
 				<Route path="/tools" element={<Navigate to="/migration" replace />} />
 				<Route path="/migration" element={<MigrationPage />} />
 				<Route path="/settings" element={<SettingsPage />} />
+				{addonRoutes()}
 			</Routes>
 		</Layout>
 	);

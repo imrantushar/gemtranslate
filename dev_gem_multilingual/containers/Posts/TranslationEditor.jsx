@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { applyFilters } from '@wordpress/hooks';
 import { Link, useParams } from 'react-router-dom';
 import { __, sprintf } from '@wordpress/i18n';
 
@@ -25,6 +26,7 @@ export default function TranslationEditor() {
 	const demote = useDemoteToStrings();
 	const [selectedLang, setSelectedLang] = useState('');
 	const [country, setCountry] = useState('');
+	const [tab, setTab] = useState('content');
 	const [contentMode, setContentMode] = useState(null);
 	const [toast, setToast] = useState(null);
 	const variants = usePostVariants(id, selectedLang);
@@ -51,6 +53,10 @@ export default function TranslationEditor() {
 	// Elementor pages have no useful post_content, so open block-wise by default.
 	const activeContentMode = contentMode || (post.builder === 'elementor' ? 'blocks' : 'advanced');
 	const targetRow = targetLangs.find((l) => l.language.code === selectedLang);
+
+	const addonTabs = applyFilters('gemml.editor.tabs', []);
+	const activeTab = addonTabs.find((t) => t.key === tab);
+	const countryActions = applyFilters('gemml.editor.countryActions', []);
 
 	return (
 		<>
@@ -148,7 +154,7 @@ export default function TranslationEditor() {
 									))}
 								</div>
 
-								{(variants.data || []).some((v) => v.country_code) && (
+								{(countryActions.length > 0 || (variants.data || []).some((v) => v.country_code)) && (
 								<div className="gemml-flex gemml-flex-wrap gemml-items-center gemml-gap-1.5">
 									<span className="gemml-text-xs gemml-text-muted">{__('Country:', 'gem-multilingual')}</span>
 									<VariantPill active={country === ''} onClick={() => setCountry('')}>
@@ -165,6 +171,9 @@ export default function TranslationEditor() {
 												{v.country_code}
 											</VariantPill>
 										))}
+{countryActions.map((Action, i) => (
+	<Action key={i} postId={post.id} lang={selectedLang} onAdded={setCountry} onToast={setToast} />
+))}
 								</div>
 								)}
 
@@ -206,9 +215,26 @@ export default function TranslationEditor() {
 
 							{/* Tabs + editor style */}
 							<div className="gemml-flex gemml-flex-wrap gemml-items-center gemml-justify-between gemml-gap-2">
-								<span />
+								<div className="gemml-flex">
+									{addonTabs.length > 0 &&
+										[{ key: 'content', label: __('Content', 'gem-multilingual') }, ...addonTabs].map((t) => (
+											<button
+												key={t.key}
+												type="button"
+												onClick={() => setTab(t.key)}
+												className={`gemml-bare gemml-cursor-pointer gemml-border-0 gemml-border-b-2 gemml-bg-transparent gemml-px-4 gemml-py-3 gemml-text-sm ${
+													tab === t.key
+														? 'gemml-border-primary gemml-text-primary gemml-font-semibold'
+														: 'gemml-border-transparent gemml-text-muted hover:gemml-text-ink'
+												}`}
+												style={{ borderBottomStyle: 'solid' }}
+											>
+												{t.label}
+											</button>
+										))}
+								</div>
 
-								{mode === 'string_only' && (
+								{!activeTab && mode === 'string_only' && (
 									<div className="gemml-flex gemml-items-center gemml-gap-1 gemml-text-xs">
 										<span className="gemml-mr-1 gemml-text-muted">{__('Editor:', 'gem-multilingual')}</span>
 										{[
@@ -237,7 +263,9 @@ export default function TranslationEditor() {
 
 					<div className="gemml-pt-1">
 					{/* ---- Tab content ---- */}
-					{mode === 'string_only' ? (
+					{activeTab ? (
+						activeTab.render({ postId: post.id, sourceLang: defaultLang, targetLang: selectedLang, onToast: setToast })
+					) : mode === 'string_only' ? (
 						<>
 							{activeContentMode === 'blocks' ? (
 								<BlockwiseEditor

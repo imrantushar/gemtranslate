@@ -1,3 +1,4 @@
+import { applyFilters } from '@wordpress/hooks';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
@@ -232,9 +233,12 @@ export default function SettingsPage() {
 	const languages = useLanguages();
 	const save = useSaveSettings();
 	const [params, setParams] = useSearchParams();
-	const tabs = TABS();
+	const addonTabs = applyFilters('gemml.settings.tabs', []);
+	const tabs = [...TABS(), ...addonTabs];
 	const tab = tabs.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'general';
 	const current = tabs.find((t) => t.key === tab);
+	const AddonPanel = addonTabs.find((t) => t.key === tab)?.Panel;
+	const generalRows = applyFilters('gemml.settings.generalRows', []);
 	const [values, setValues] = useState(null);
 	const [toast, setToast] = useState(null);
 
@@ -257,14 +261,18 @@ export default function SettingsPage() {
 
 	return (
 		<>
-			<TopbarActions>
+			{!AddonPanel && (
+				<TopbarActions>
 					<Button onClick={submit} loading={save.isPending}>
 						{__('Save settings', 'gem-multilingual')}
 					</Button>
 				</TopbarActions>
+			)}
 
 			<SidebarLayout nav={<SidebarNav items={tabs} active={tab} onSelect={(key) => setParams({ tab: key })} />}>
 				<Panel divided title={current.label} description={current.description}>
+					{AddonPanel && <AddonPanel />}
+
 					{tab === 'general' && (
 						<>
 							<SettingRow
@@ -276,6 +284,9 @@ export default function SettingsPage() {
 								checked={!!values.auto_redirect_browser_lang}
 								onChange={(v) => set('auto_redirect_browser_lang', v)}
 							/>
+							{generalRows.map((Row, n) => (
+								<Row key={n} values={values} set={set} />
+							))}
 							<SettingRow
 								label={__('Show switcher for default language', 'gem-multilingual')}
 								checked={!!values.show_switcher_for_default}
