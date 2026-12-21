@@ -3270,3 +3270,17 @@ msgstr ""
 #: dev_gem_multilingual/lib/tokens.js:33
 msgid "Quote"
 msgstr ""
+
+#: includes/api/post-translations.php:220
+msgid "Unknown post status."
+msgstr ""
+
+#: includes/api/strings.php:197
+msgid "You are not allowed to translate this string."
+msgstr ""
+
+#. translators: 1: text domain, 2: other package name.
+#: includes/api/strings.php:585
+#, php-format
+msgid "The text domain \"%1$s\" is also used by \"%2$s\". Exporting would overwrite its language files."
+msgstr ""
