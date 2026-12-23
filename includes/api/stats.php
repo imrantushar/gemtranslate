@@ -24,7 +24,8 @@ class Stats extends Controller {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'show' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				// Site-wide totals across every post and language: admins only.
+				'permission_callback' => [ $this, 'permissions_check' ],
 			]
 		);
 	}

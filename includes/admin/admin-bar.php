@@ -72,7 +72,7 @@ class AdminBar {
 
 	public function handle_set() {
 		if ( ! is_user_logged_in() ) {
-			wp_die( 'forbidden', 403 );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'gem-multilingual' ), '', [ 'response' => 403 ] );
 		}
 		check_admin_referer( 'gemml_set_user_lang' );
 
@@ -169,11 +169,11 @@ class AdminBar {
 	 * Download and install the WP core language pack for $locale if it is
 	 * missing. Called once when the user switches their admin language, so the
 	 * slight delay (HTTP to api.wordpress.org) happens on the redirect request,
-	 * not on normal page loads.
+	 * not on normal page loads. Only for users WordPress lets install languages.
 	 */
 	private static function maybe_install_language_pack( $locale ) {
 		$mo = WP_LANG_DIR . '/' . $locale . '.mo';
-		if ( file_exists( $mo ) ) {
+		if ( file_exists( $mo ) || ! current_user_can( 'install_languages' ) ) {
 			return;
 		}
 		if ( ! function_exists( 'wp_download_language_pack' ) ) {

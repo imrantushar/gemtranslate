@@ -5,7 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemMultilingual\I18n\PackGenerator;
 use GemMultilingual\Language\Context;
 use GemMultilingual\Language\LanguageRegistry;
 use GemMultilingual\Migration\PolylangImporter;
@@ -21,7 +20,6 @@ use GemMultilingual\Translation\TranslationLoader;
  *   wp gemml languages list
  *   wp gemml languages add es --locale=es_ES --name=Spanish
  *   wp gemml languages remove es
- *   wp gemml pack generate es_ES --target-lang=es
  *   wp gemml strings scan <target> (active_theme|all_plugins|/abs/path)
  *   wp gemml migrate <source> (wpml|polylang|translatepress)
  *
@@ -123,63 +121,6 @@ class Command {
 			default:
 				\WP_CLI::error( sprintf( /* translators: %s: subcommand name. */ __( 'Unknown subcommand \'%s\'.', 'gem-multilingual' ), $sub ) );
 		}
-	}
-
-	/**
-	 * Generate / list / delete plugin translation packs.
-	 *
-	 * ## OPTIONS
-	 *
-	 * <subcommand>
-	 * : list | generate <locale> | delete <locale>
-	 *
-	 * [--target-lang=<code>]
-	 * : Language code to build the pack from. Defaults to the language
-	 *   code derived from <locale> (es_ES -> es).
-	 */
-	public function pack( $args, $assoc ) {
-		$sub = $args[0] ?? 'list';
-
-		if ( 'list' === $sub ) {
-			$rows = array_map(
-				fn( $p ) => [
-					'locale' => $p['locale'],
-					'po'     => $p['po'] ? 'yes' : '',
-					'mo'     => $p['mo'] ? 'yes' : '',
-					'json'   => $p['json'],
-				],
-				array_values( PackGenerator::status() )
-			);
-			\WP_CLI\Utils\format_items( 'table', $rows, [ 'locale', 'po', 'mo', 'json' ] );
-			return;
-		}
-
-		$locale = (string) ( $args[1] ?? '' );
-		if ( '' === $locale ) {
-			\WP_CLI::error( __( 'Missing <locale>.', 'gem-multilingual' ) );
-		}
-
-		if ( 'generate' === $sub ) {
-			$target = $assoc['target-lang'] ?? strtolower( explode( '_', $locale )[0] );
-			/* translators: %s: locale. */
-			\WP_CLI::log( sprintf( __( 'Generating %s from existing translations…', 'gem-multilingual' ), $locale ) );
-			$result = PackGenerator::generate( $target, $locale );
-			if ( is_wp_error( $result ) ) {
-				\WP_CLI::error( $result->get_error_message() );
-			}
-			/* translators: 1: translated count, 2: total count, 3: locale. */
-			\WP_CLI::success( sprintf( __( '%1$d/%2$d strings translated into %3$s.', 'gem-multilingual' ), $result['written'], $result['total'], $result['locale'] ) );
-			return;
-		}
-
-		if ( 'delete' === $sub ) {
-			$removed = PackGenerator::delete( $locale );
-			/* translators: 1: number of files, 2: locale. */
-			\WP_CLI::success( sprintf( __( 'Removed %1$d file(s) for %2$s.', 'gem-multilingual' ), $removed, $locale ) );
-			return;
-		}
-
-		\WP_CLI::error( sprintf( /* translators: %s: subcommand name. */ __( 'Unknown subcommand \'%s\'.', 'gem-multilingual' ), $sub ) );
 	}
 
 	/**

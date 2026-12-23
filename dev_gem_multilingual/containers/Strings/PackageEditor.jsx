@@ -21,6 +21,7 @@ import {
 	usePackages,
 	useScanPackage,
 } from '../../hooks/usePackages';
+import { downloadFiles } from '../../lib/download';
 import { useLanguages } from '../../hooks/useLanguages';
 import { formatErrorMessage } from '../../lib/format';
 import AiTranslateModal from './AiTranslateModal';
@@ -199,14 +200,14 @@ export default function PackageEditor() {
 	const onExport = async (opts = {}) => {
 		try {
 			const result = await exportPack.mutateAsync({ slug, lang, ...opts });
-			const where = (result?.paths || [])[0] || '';
+			downloadFiles(result?.files);
 			setToast({
 				tone: 'success',
 				message: sprintf(
-					/* translators: 1: written count, 2: file path. */
-					__('Wrote %1$d translations to %2$s', 'gem-multilingual'),
+					/* translators: 1: translated count, 2: downloaded file names. */
+					__('Exported %1$d translations: %2$s', 'gem-multilingual'),
 					result?.written ?? 0,
-					where
+					(result?.files || []).map((file) => file.name).join(', ')
 				),
 			});
 		} catch (err) {
@@ -395,7 +396,7 @@ export default function PackageEditor() {
 					pkg={pkg}
 					lang={lang}
 					langRow={langRow}
-					sourceName={(languages.data || []).find((l) => l.is_default)?.name || 'English'}
+					sourceName={(languages.data || []).find((l) => l.is_default)?.name || __('English', 'gem-multilingual')}
 					onClose={() => setAiOpen(false)}
 					onNotify={setToast}
 				/>
@@ -506,11 +507,11 @@ function ExportMenu({ onExport, loading, pkg, lang, wpOrgProjectUrl }) {
 						onClick={() => { close(); onExport({ exclude_status: '' }); }}
 						className="gemml-bare gemml-block gemml-w-full gemml-px-3 gemml-py-2 gemml-text-left gemml-text-sm hover:gemml-bg-body"
 					>
-						<div className="gemml-font-medium">{__('Generate PO/MO', 'gem-multilingual')}</div>
+						<div className="gemml-font-medium">{__('Download PO/MO', 'gem-multilingual')}</div>
 						<div className="gemml-text-xs gemml-text-muted">
 							{sprintf(
-								/* translators: %s: file path. */
-								__('Writes to wp-content/languages/plugins/%s-{locale}.mo', 'gem-multilingual'),
+								/* translators: %s: text domain. */
+								__('Downloads %s-{locale}.po and .mo to your computer.', 'gem-multilingual'),
 								pkg.text_domain
 							)}
 						</div>

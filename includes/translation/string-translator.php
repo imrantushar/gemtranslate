@@ -27,6 +27,7 @@ class StringTranslator {
 		add_filter( 'gettext', [ $self, 'filter_gettext' ], 10, 3 );
 		add_filter( 'gettext_with_context', [ $self, 'filter_gettext_with_context' ], 10, 4 );
 		add_filter( 'ngettext', [ $self, 'filter_ngettext' ], 10, 5 );
+		add_filter( 'ngettext_with_context', [ $self, 'filter_ngettext_with_context' ], 10, 6 );
 		add_filter( 'pre_load_script_translations', [ $self, 'filter_script_translations' ], 10, 4 );
 	}
 
@@ -132,6 +133,15 @@ class StringTranslator {
 		}
 		$text  = $number == 1 ? $single : $plural;
 		$value = $this->lookup( $text, '', $domain );
+		return null !== $value ? $value : $translation;
+	}
+
+	public function filter_ngettext_with_context( $translation, $single, $plural, $number, $context, $domain ) {
+		if ( Context::is_default() ) {
+			return $translation;
+		}
+		$text  = $number == 1 ? $single : $plural;
+		$value = $this->lookup( $text, $context, $domain );
 		return null !== $value ? $value : $translation;
 	}
 

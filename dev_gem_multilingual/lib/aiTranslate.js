@@ -78,6 +78,7 @@ export function buildPagePrompt({ sourceName, targetName, targetCode, pageTitle 
 		__('2. Return exactly one row for every input row, in the same order. Never add, remove, merge or reorder rows.', 'gem-multilingual'),
 		__('3. Do not change the "id", "source" or "context" columns.', 'gem-multilingual'),
 		__('4. Numbered placeholders such as {1}, {2} stand for bold text, links and other markup. Keep every one of them exactly once, and move them to where the target language needs them. Never translate or renumber them.', 'gem-multilingual'),
+		// translators: %s, %d, {name} and [shortcode] are literal examples; keep them unchanged.
 		__('5. Also keep %s, %d, {name}, [shortcode] and any HTML tag exactly as they are.', 'gem-multilingual'),
 		__('6. Do not translate brand names, product names, code, URLs or email addresses.', 'gem-multilingual'),
 		__('7. Use "context" (the kind of element, such as a heading or a button) to choose the right register: headings short, buttons imperative, body text natural.', 'gem-multilingual'),

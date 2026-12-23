@@ -156,7 +156,8 @@ class Layout extends Controller {
 	public function items() {
 		$codes = [];
 		foreach ( Context::active_languages() as $code => $lang ) {
-			if ( Context::default_code() !== $code ) {
+			// Translators only receive the languages assigned to them.
+			if ( Context::default_code() !== $code && \GemMultilingual\Admin\LanguageScope::can_translate( $code ) ) {
 				$codes[] = $code;
 			}
 		}

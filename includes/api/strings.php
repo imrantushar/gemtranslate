@@ -572,32 +572,10 @@ class Strings extends Controller {
 			return $this->fail( 'gemml_no_locale', __( 'Language has no locale configured.', 'gem-multilingual' ), 422 );
 		}
 
-		// The pack file is named after the text domain, and WordPress loads
-		// `languages/plugins/{domain}-{locale}.mo` for every plugin using that
-		// domain. If another installed package declares the same domain, this
-		// export would replace that package's language files, so refuse.
-		foreach ( array_merge( $this->collect_plugins(), $this->collect_themes() ) as $other ) {
-			if ( $other['text_domain'] === $pkg['text_domain'] && ( $other['slug'] !== $pkg['slug'] || $other['type'] !== $pkg['type'] ) ) {
-				return $this->fail(
-					'gemml_domain_conflict',
-					sprintf(
-						/* translators: 1: text domain, 2: other package name. */
-						__( 'The text domain "%1$s" is also used by "%2$s". Exporting would overwrite its language files.', 'gem-multilingual' ),
-						$pkg['text_domain'],
-						$other['name']
-					),
-					409
-				);
-			}
-		}
-
 		$body    = $request->get_json_params() ?: $request->get_params();
 		$exclude = sanitize_key( $body['exclude_status'] ?? '' );
 
-		$result = PackGenerator::generate( $lang, $locale, [
-			'domain'         => $pkg['text_domain'],
-			'exclude_status' => $exclude,
-		] );
+		$result = PackGenerator::generate( $lang, $locale, $pkg['text_domain'], $exclude );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}

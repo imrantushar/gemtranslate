@@ -42,31 +42,6 @@ wp ztrans languages remove fr
 
 ---
 
-## `wp ztrans pack`
-
-Manage the plugin's own translation packs (PO / MO / JSON in `languages/`).
-
-```bash
-wp ztrans pack list
-wp ztrans pack generate <locale> [--target-lang=<code>]
-wp ztrans pack delete <locale>
-```
-
-**Examples:**
-
-```bash
-# Auto-translate the Zentranslate admin into Spanish using your AI provider.
-wp ztrans pack generate es_ES
-wp ztrans pack generate pt_BR --target-lang=pt-br
-wp ztrans pack list
-wp ztrans pack delete fr_FR
-```
-
-`--target-lang` overrides the language code passed to the AI translator
-(defaults to the part before `_` in the locale).
-
----
-
 ## `wp ztrans translate-all`
 
 Queue async AI translation jobs for every published post in a language.
@@ -172,9 +147,3 @@ done
 echo "All jobs complete."
 ```
 
-```bash
-# Build the plugin's own admin in five languages in one go.
-for locale in es_ES fr_FR de_DE it_IT pt_BR; do
-  wp ztrans pack generate "$locale"
-done
-```

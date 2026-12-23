@@ -2,7 +2,7 @@
 /**
  * Regression checks for the WordPress.org review fixes: REST authorisation of
  * strings and post listings, output hardening, single-file plugin scanning,
- * safe PO/MO export and the MO importer.
+ * PO/MO download export, translator scoping and the MO importer.
  *
  * Run against a development site that has GemMultilingual active:
  *
@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use GemMultilingual\Admin\LanguageScope;
 use GemMultilingual\I18n\MoWriter;
-use GemMultilingual\I18n\PackGenerator;
 use GemMultilingual\I18n\WporgImporter;
 use GemMultilingual\Language\Context;
 use GemMultilingual\Translation\StringTranslator;
@@ -467,74 +466,69 @@ try {
 	$check( 'X1 opt-out filter: package list works with zero remote requests', 200 === $res->get_status() && 0 === count( $http ) );
 	remove_filter( 'pre_http_request', $spy, 10 );
 
-	// ---------- E1: PO/MO export ----------
+	// ---------- E1: PO/MO export is a download, nothing is written ----------
 	$single_id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT string_id FROM %i WHERE source = %s AND domain = %s', \GemMultilingual\Helper::table( 'strings' ), 'ZZSINGLE hello', 'tmp-single-dom' ) );
 	StringTranslator::save_translation( $single_id, 'es', 'ZZSINGLE hola', 'translated' );
-	$po = $lang_dir . 'tmp-single-dom-es_ES.po';
-	$mo = $lang_dir . 'tmp-single-dom-es_ES.mo';
-	array_push( $files, $po, $mo, $po . '.gemml-backup', $mo . '.gemml-backup' );
-	file_put_contents( $po, "# foreign pack\nmsgid \"\"\nmsgstr \"\"\n\"Language: es_ES\\n\"\n" );
-	file_put_contents( $mo, 'FOREIGN-MO' );
-	$res = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [] );
-	$check( 'E1 export succeeds (' . $res->get_status() . ')', 200 === $res->get_status() );
-	$mo_ok = false;
-	if ( class_exists( 'WP_Translation_File', false ) && is_file( $mo ) ) {
-		$f     = \WP_Translation_File::create( $mo );
-		$mo_ok = $f && 'ZZSINGLE hola' === (string) ( $f->entries()['ZZSINGLE hello'] ?? '' );
+	$before = glob( $lang_dir . '*' );
+	$res    = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [] );
+	$out    = [];
+	foreach ( (array) ( $res->get_data()['data']['files'] ?? [] ) as $file ) {
+		$out[ $file['name'] ] = base64_decode( $file['content'] );
 	}
-	$check( 'E1 exported .mo parses and holds the translation', $mo_ok );
-	$check( 'E1 exported .po holds msgid/msgstr and generator header', false !== strpos( (string) file_get_contents( $po ), 'msgstr "ZZSINGLE hola"' ) && false !== strpos( (string) file_get_contents( $po ), 'X-Generator: GemMultilingual' ) );
-	$check( 'E1 foreign pack backed up before replacement', 'FOREIGN-MO' === (string) @file_get_contents( $mo . '.gemml-backup' ) && false !== strpos( (string) @file_get_contents( $po . '.gemml-backup' ), 'foreign pack' ) );
-	$check( 'E1 no temp files left behind', array() === glob( $lang_dir . '.*.tmp' ) );
+	$check( 'E1 export returns .po and .mo (' . $res->get_status() . ')', 200 === $res->get_status() && [ 'tmp-single-dom-es_ES.po', 'tmp-single-dom-es_ES.mo' ] === array_keys( $out ) );
+	$po = (string) ( $out['tmp-single-dom-es_ES.po'] ?? '' );
+	$check( 'E1 .po holds msgid/msgstr and generator header', false !== strpos( $po, 'msgstr "ZZSINGLE hola"' ) && false !== strpos( $po, 'X-Generator: GemMultilingual' ) );
+	require_once ABSPATH . 'wp-includes/pomo/mo.php';
+	$tmp_mo = get_temp_dir() . 'tmp-review-export.mo';
+	$files[] = $tmp_mo;
+	file_put_contents( $tmp_mo, (string) ( $out['tmp-single-dom-es_ES.mo'] ?? '' ) );
+	$mo_reader = new \MO();
+	$check( 'E1 .mo parses and holds the translation', $mo_reader->import_from_file( $tmp_mo ) && 'ZZSINGLE hola' === $mo_reader->translate( 'ZZSINGLE hello' ) );
+	$check( 'E1 nothing written to wp-content/languages/plugins', glob( $lang_dir . '*' ) === $before );
+	$res = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [ 'exclude_status' => 'wp_org' ] );
+	$check( 'E1 WordPress.org export returns the .po only', 1 === count( (array) ( $res->get_data()['data']['files'] ?? [] ) ) );
+	wp_set_current_user( $tid );
 	$res = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [] );
-	$check( 'E1 second export (our own pack) does not re-backup over the first', 'FOREIGN-MO' === (string) @file_get_contents( $mo . '.gemml-backup' ) );
+	$check( 'E1 translator cannot export (' . $res->get_status() . ')', 403 === $res->get_status() );
 
-	// Export must not overwrite another package's language files.
-	$twin = WP_PLUGIN_DIR . '/tmp-twin-review.php';
-	file_put_contents( $twin, "<?php\n/*\nPlugin Name: Tmp Twin Review\nText Domain: tmp-single-dom\n*/\n" );
-	$files[] = $twin;
-	wp_clean_plugins_cache( false );
-	$mo_before = (string) file_get_contents( $mo );
-	$res       = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [] );
-	$check( 'E1 export refused when another plugin shares the text domain (' . $res->get_status() . ')', 409 === $res->get_status() && 'gemml_domain_conflict' === ( $res->get_data()['code'] ?? '' ) && $mo_before === (string) file_get_contents( $mo ) );
-	wp_delete_file( $twin );
-	wp_clean_plugins_cache( false );
+	// ---------- S1: totals and progress are scoped ----------
+	$res = $rest( 'GET', '/stats' );
+	$check( 'S1 translator cannot read site totals (' . $res->get_status() . ')', 403 === $res->get_status() );
+	$res = $rest( 'GET', '/layout/items' );
+	$check( 'S1 layout items list only assigned languages', [ 'es' ] === ( $res->get_data()['meta']['languages'] ?? null ) );
+	TranslationLoader::save_string_translation( $pub, 'fr', 'title', 'ZZTITLE pub', 'Titre' );
+	$res = $rest( 'GET', '/posts', [ 'search' => 'TMP pub' ] );
+	$map = (array) ( $res->get_data()['data'][0]['translations_status'] ?? [] );
+	$check( 'S1 post list hides unassigned language status', isset( $map['es'] ) && ! isset( $map['fr'] ) );
+	wp_set_current_user( $admin_id );
+	$check( 'S1 admin still reads site totals', 200 === $rest( 'GET', '/stats' )->get_status() );
 
-	// ---------- E2: write_file guards (path traversal, symlinks, bad names) ----------
-	$outside = trailingslashit( WP_CONTENT_DIR ) . 'tmp-review-outside.mo';
-	array_push( $files, $outside );
-	$check( 'E2 write outside languages/plugins refused', false === PackGenerator::write_file( $outside, 'x' ) && ! file_exists( $outside ) );
-	$trav = $lang_dir . '../tmp-review-trav.mo';
-	array_push( $files, trailingslashit( WP_LANG_DIR ) . 'tmp-review-trav.mo' );
-	$check( 'E2 ../ traversal refused', false === PackGenerator::write_file( $trav, 'x' ) && ! file_exists( trailingslashit( WP_LANG_DIR ) . 'tmp-review-trav.mo' ) );
-	$check( 'E2 sub-directory destination refused', false === PackGenerator::write_file( $lang_dir . 'sub/dir.mo', 'x' ) );
-	$check( 'E2 bad extension refused', false === PackGenerator::write_file( $lang_dir . 'evil.php', 'x' ) && ! file_exists( $lang_dir . 'evil.php' ) );
-	$check( 'E2 hidden/odd file name refused', false === PackGenerator::write_file( $lang_dir . '.htaccess', 'x' ) );
-	$check( 'E2 non-existent directory refused', false === PackGenerator::write_file( '/nonexistent-dir-xyz/a.mo', 'x' ) );
-	$victim = trailingslashit( WP_CONTENT_DIR ) . 'tmp-review-victim.txt';
-	file_put_contents( $victim, 'KEEP' );
-	$link = $lang_dir . 'tmp-review-link.mo';
-	array_push( $files, $victim, $link );
-	@symlink( $victim, $link );
-	$check( 'E2 existing symlink at destination refused, target untouched', is_link( $link ) && false === PackGenerator::write_file( $link, 'OVERWRITTEN' ) && 'KEEP' === file_get_contents( $victim ) );
-	$check( 'E2 MoWriter uses the same guard', false === MoWriter::write( [ [ 'msgid' => 'a', 'msgstr' => 'b' ] ], $outside ) && ! file_exists( $outside ) );
-	$check( 'E2 unsafe locale/domain rejected by generate()', is_wp_error( PackGenerator::generate( 'es', '../../x' ) ) && is_wp_error( PackGenerator::generate( 'es', 'es_ES', [ 'domain' => '../x' ] ) ) );
+	// ---------- L1: language pack download needs install_languages ----------
+	$http = [];
+	add_filter( 'pre_http_request', $spy, 10, 3 );
+	$install = new \ReflectionMethod( \GemMultilingual\Admin\AdminBar::class, 'maybe_install_language_pack' );
+	$install->setAccessible( true );
+	wp_set_current_user( $mkuser( 'subscriber' ) );
+	$install->invoke( null, 'xx_XX' );
+	$check( 'L1 subscriber triggers no download (' . count( $http ) . ' requests)', 0 === count( $http ) );
+	remove_filter( 'pre_http_request', $spy, 10 );
+	wp_set_current_user( $admin_id );
 
-	// ---------- E3: write failure is handled, nothing half-written ----------
-	chmod( $lang_dir, 0555 );
-	clearstatcache();
-	$mo_before = (string) file_get_contents( $mo );
-	$res       = $rest( 'POST', '/strings/packages/tmp-single-review/es/export', [ 'slug' => 'tmp-single-review', 'lang' => 'es' ], [] );
-	chmod( $lang_dir, 0755 );
-	$check( 'E3 read-only folder: graceful error, no fatal (' . $res->get_status() . ' ' . ( $res->get_data()['code'] ?? '' ) . ')', 'gemml_write_failed' === ( $res->get_data()['code'] ?? '' ) && $mo_before === (string) file_get_contents( $mo ) );
+	// ---------- G1: plural strings with context are served ----------
+	$pl_id = StringTranslator::register_string( 'ZZPLURAL item', 'tmp-plural-dom', 'ctx' );
+	StringTranslator::save_translation( $pl_id, 'es', 'ZZPLURAL articulo', 'translated' );
+	Context::set( 'es' );
+	StringTranslator::flush_runtime_cache();
+	$check( 'G1 _nx() returns the saved translation', 'ZZPLURAL articulo' === _nx( 'ZZPLURAL item', 'ZZPLURAL items', 1, 'ctx', 'tmp-plural-dom' ) );
+	Context::set( 'en' );
 
 	// ---------- M1: MO importer without a core include ----------
 	$imp_mo = $lang_dir . 'tmp-imp-dom-es_ES.mo';
 	$files[] = $imp_mo;
-	MoWriter::write( [
+	file_put_contents( $imp_mo, MoWriter::build( [
 		[ 'msgid' => 'ZZIMP one', 'msgstr' => 'uno', 'context' => '' ],
 		[ 'msgid' => 'ZZIMP two', 'msgstr' => 'dos', 'context' => 'ctx' ],
-	], $imp_mo );
+	] ) );
 	$r = WporgImporter::import_for_package( 'tmp-imp-dom', [ 'es_ES' ], [ 'es' ] );
 	$check( 'M1 importer reads a .mo (imported ' . $r['imported'] . ')', 2 === $r['imported'] );
 	$imp_id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT string_id FROM %i WHERE source = %s AND domain = %s AND context = %s', \GemMultilingual\Helper::table( 'strings' ), 'ZZIMP two', 'tmp-imp-dom', 'ctx' ) );
@@ -554,7 +548,6 @@ try {
 } catch ( \Throwable $e ) {
 	$results[] = [ 'EXCEPTION ' . $e->getMessage() . ' @ ' . basename( $e->getFile() ) . ':' . $e->getLine(), false ];
 } finally {
-	@chmod( $lang_dir, 0755 );
 	Context::set( 'en' );
 	wp_set_current_user( 0 );
 	global $wpdb;

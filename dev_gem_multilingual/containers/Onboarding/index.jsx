@@ -16,19 +16,19 @@ import Welcome from './Welcome';
 import Congratulation from './Congratulation';
 
 const QUICK_LANGS = [
-	{ code: 'es', locale: 'es_ES', name: 'Spanish', native_name: 'Español' },
-	{ code: 'fr', locale: 'fr_FR', name: 'French', native_name: 'Français' },
-	{ code: 'de', locale: 'de_DE', name: 'German', native_name: 'Deutsch' },
-	{ code: 'it', locale: 'it_IT', name: 'Italian', native_name: 'Italiano' },
-	{ code: 'pt-br', locale: 'pt_BR', name: 'Portuguese (Brazil)', native_name: 'Português' },
-	{ code: 'ja', locale: 'ja', name: 'Japanese', native_name: '日本語' },
-	{ code: 'zh-cn', locale: 'zh_CN', name: 'Chinese (Simplified)', native_name: '简体中文' },
-	{ code: 'ar', locale: 'ar', name: 'Arabic', native_name: 'العربية', is_rtl: true },
-	{ code: 'hi', locale: 'hi_IN', name: 'Hindi', native_name: 'हिन्दी' },
-	{ code: 'ko', locale: 'ko_KR', name: 'Korean', native_name: '한국어' },
-	{ code: 'tr', locale: 'tr_TR', name: 'Turkish', native_name: 'Türkçe' },
-	{ code: 'nl', locale: 'nl_NL', name: 'Dutch', native_name: 'Nederlands' },
-	{ code: 'pl', locale: 'pl_PL', name: 'Polish', native_name: 'Polski' },
+	{ code: 'es', locale: 'es_ES', name: 'Spanish', label: __('Spanish', 'gem-multilingual'), native_name: 'Español' },
+	{ code: 'fr', locale: 'fr_FR', name: 'French', label: __('French', 'gem-multilingual'), native_name: 'Français' },
+	{ code: 'de', locale: 'de_DE', name: 'German', label: __('German', 'gem-multilingual'), native_name: 'Deutsch' },
+	{ code: 'it', locale: 'it_IT', name: 'Italian', label: __('Italian', 'gem-multilingual'), native_name: 'Italiano' },
+	{ code: 'pt-br', locale: 'pt_BR', name: 'Portuguese (Brazil)', label: __('Portuguese (Brazil)', 'gem-multilingual'), native_name: 'Português' },
+	{ code: 'ja', locale: 'ja', name: 'Japanese', label: __('Japanese', 'gem-multilingual'), native_name: '日本語' },
+	{ code: 'zh-cn', locale: 'zh_CN', name: 'Chinese (Simplified)', label: __('Chinese (Simplified)', 'gem-multilingual'), native_name: '简体中文' },
+	{ code: 'ar', locale: 'ar', name: 'Arabic', label: __('Arabic', 'gem-multilingual'), native_name: 'العربية', label: __('العربية', 'gem-multilingual'), is_rtl: true },
+	{ code: 'hi', locale: 'hi_IN', name: 'Hindi', label: __('Hindi', 'gem-multilingual'), native_name: 'हिन्दी' },
+	{ code: 'ko', locale: 'ko_KR', name: 'Korean', label: __('Korean', 'gem-multilingual'), native_name: '한국어' },
+	{ code: 'tr', locale: 'tr_TR', name: 'Turkish', label: __('Turkish', 'gem-multilingual'), native_name: 'Türkçe' },
+	{ code: 'nl', locale: 'nl_NL', name: 'Dutch', label: __('Dutch', 'gem-multilingual'), native_name: 'Nederlands' },
+	{ code: 'pl', locale: 'pl_PL', name: 'Polish', label: __('Polish', 'gem-multilingual'), native_name: 'Polski' },
 ];
 
 const STEPS = [
@@ -119,7 +119,7 @@ function LanguageCard({ lang, already, picked, onToggle }) {
 						: 'gemml-cursor-pointer gemml-border-line gemml-bg-surface hover:gemml-border-primary'
 			)}
 		>
-			<span className="gemml-text-sm gemml-font-semibold gemml-leading-tight gemml-text-ink">{lang.name}</span>
+			<span className="gemml-text-sm gemml-font-semibold gemml-leading-tight gemml-text-ink">{lang.label || lang.name}</span>
 			<span className="gemml-text-xs gemml-text-description">{lang.native_name} · {lang.code}</span>
 			{already && <span className="gemml-text-[11px] gemml-font-semibold gemml-text-success">{__('Already added', 'gem-multilingual')}</span>}
 			{picked && !already && (

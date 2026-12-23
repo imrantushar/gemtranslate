@@ -319,7 +319,7 @@ class PostTranslations extends Controller {
 				'status'              => $row['lesson_status'],
 				'type'                => 'academy_lessons',
 				'modified'            => $row['lesson_modified_gmt'],
-				'translations_status' => TranslationLoader::status_map( $id ),
+				'translations_status' => $this->scoped_status_map( $id ),
 			];
 		}
 
@@ -801,6 +801,15 @@ class PostTranslations extends Controller {
 		return preg_match( '/^[A-Z]{2}$/', $raw ) ? $raw : '';
 	}
 
+	/** Translation status per language, limited to the user's assigned languages. */
+	private function scoped_status_map( $post_id ) {
+		return array_filter(
+			TranslationLoader::status_map( $post_id ),
+			[ LanguageScope::class, 'can_translate' ],
+			ARRAY_FILTER_USE_KEY
+		);
+	}
+
 	private function prepare_post_row( $post, $full = false ) {
 		$out = [
 			'id'                  => (int) $post->ID,
@@ -809,7 +818,7 @@ class PostTranslations extends Controller {
 			'status'              => $post->post_status,
 			'type'                => $post->post_type,
 			'modified'            => $post->post_modified_gmt,
-			'translations_status' => TranslationLoader::status_map( $post->ID ),
+			'translations_status' => $this->scoped_status_map( $post->ID ),
 		];
 
 		if ( $full ) {

@@ -5,16 +5,16 @@ import Button from '../../components/Button';
 import { Field, TextInput, Checkbox } from '../../components/Input';
 
 const PRESETS = [
-	{ code: 'es', locale: 'es_ES', name: 'Spanish', native_name: 'Español' },
-	{ code: 'fr', locale: 'fr_FR', name: 'French', native_name: 'Français' },
-	{ code: 'de', locale: 'de_DE', name: 'German', native_name: 'Deutsch' },
-	{ code: 'it', locale: 'it_IT', name: 'Italian', native_name: 'Italiano' },
-	{ code: 'pt-br', locale: 'pt_BR', name: 'Portuguese (Brazil)', native_name: 'Português' },
-	{ code: 'ja', locale: 'ja', name: 'Japanese', native_name: '日本語' },
-	{ code: 'zh-cn', locale: 'zh_CN', name: 'Chinese (Simplified)', native_name: '简体中文' },
-	{ code: 'ar', locale: 'ar', name: 'Arabic', native_name: 'العربية', is_rtl: true },
-	{ code: 'hi', locale: 'hi_IN', name: 'Hindi', native_name: 'हिन्दी' },
-	{ code: 'bn', locale: 'bn_BD', name: 'Bengali', native_name: 'বাংলা' },
+	{ code: 'es', locale: 'es_ES', name: 'Spanish', label: __('Spanish', 'gem-multilingual'), native_name: 'Español' },
+	{ code: 'fr', locale: 'fr_FR', name: 'French', label: __('French', 'gem-multilingual'), native_name: 'Français' },
+	{ code: 'de', locale: 'de_DE', name: 'German', label: __('German', 'gem-multilingual'), native_name: 'Deutsch' },
+	{ code: 'it', locale: 'it_IT', name: 'Italian', label: __('Italian', 'gem-multilingual'), native_name: 'Italiano' },
+	{ code: 'pt-br', locale: 'pt_BR', name: 'Portuguese (Brazil)', label: __('Portuguese (Brazil)', 'gem-multilingual'), native_name: 'Português' },
+	{ code: 'ja', locale: 'ja', name: 'Japanese', label: __('Japanese', 'gem-multilingual'), native_name: '日本語' },
+	{ code: 'zh-cn', locale: 'zh_CN', name: 'Chinese (Simplified)', label: __('Chinese (Simplified)', 'gem-multilingual'), native_name: '简体中文' },
+	{ code: 'ar', locale: 'ar', name: 'Arabic', label: __('Arabic', 'gem-multilingual'), native_name: 'العربية', label: __('العربية', 'gem-multilingual'), is_rtl: true },
+	{ code: 'hi', locale: 'hi_IN', name: 'Hindi', label: __('Hindi', 'gem-multilingual'), native_name: 'हिन्दी' },
+	{ code: 'bn', locale: 'bn_BD', name: 'Bengali', label: __('Bengali', 'gem-multilingual'), native_name: 'বাংলা' },
 ];
 
 export default function LanguageForm({ initial, onSubmit, onCancel, busy }) {
@@ -79,7 +79,7 @@ export default function LanguageForm({ initial, onSubmit, onCancel, busy }) {
 								onClick={() => applyPreset(p)}
 								className="gemml-rounded-full"
 							>
-								{p.name}
+								{p.label}
 							</Button>
 						))}
 					</div>
