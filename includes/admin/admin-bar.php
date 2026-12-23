@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\Admin;
+namespace GemMultilingual\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
  * Adds a "Language" item to the WP admin bar that quick-switches the
@@ -18,8 +18,8 @@ class AdminBar {
 	public static function init() {
 		$self = new self();
 		add_action( 'admin_bar_menu', [ $self, 'register' ], 100 );
-		add_action( 'admin_post_gtrans_set_user_lang', [ $self, 'handle_set' ] );
-		add_action( 'admin_post_nopriv_gtrans_set_user_lang', [ $self, 'handle_set' ] );
+		add_action( 'admin_post_gemml_set_user_lang', [ $self, 'handle_set' ] );
+		add_action( 'admin_post_nopriv_gemml_set_user_lang', [ $self, 'handle_set' ] );
 	}
 
 	public function register( $bar ) {
@@ -43,13 +43,13 @@ class AdminBar {
 				$user_pref = Context::default_code();
 			}
 			if ( $user_pref !== $current ) {
-				$prefix = esc_html__( 'Preview', 'gemtranslate' ) . ' · ';
+				$prefix = esc_html__( 'Preview', 'gem-multilingual' ) . ' · ';
 			}
 		}
 
 		$bar->add_node(
 			[
-				'id'    => 'gtrans-language',
+				'id'    => 'gemml-language',
 				'title' => '<span class="ab-icon" style="margin-right:6px">🌐</span><span>' . $prefix . esc_html( $label ) . '</span>',
 				'href'  => '#',
 			]
@@ -58,12 +58,12 @@ class AdminBar {
 		foreach ( $languages as $code => $lang ) {
 			$bar->add_node(
 				[
-					'id'     => 'gtrans-language-' . $code,
-					'parent' => 'gtrans-language',
+					'id'     => 'gemml-language-' . $code,
+					'parent' => 'gemml-language',
 					'title'  => esc_html( $lang['name'] ) . ( $code === $current ? ' ✓' : '' ),
 					'href'   => wp_nonce_url(
-						admin_url( 'admin-post.php?action=gtrans_set_user_lang&lang=' . rawurlencode( $code ) ),
-						'gtrans_set_user_lang'
+						admin_url( 'admin-post.php?action=gemml_set_user_lang&lang=' . rawurlencode( $code ) ),
+						'gemml_set_user_lang'
 					),
 				]
 			);
@@ -72,9 +72,9 @@ class AdminBar {
 
 	public function handle_set() {
 		if ( ! is_user_logged_in() ) {
-			wp_die( 'forbidden', 403 );
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'gem-multilingual' ), '', [ 'response' => 403 ] );
 		}
-		check_admin_referer( 'gtrans_set_user_lang' );
+		check_admin_referer( 'gemml_set_user_lang' );
 
 		$lang     = isset( $_GET['lang'] ) ? sanitize_key( wp_unslash( $_GET['lang'] ) ) : '';
 		$user_id  = get_current_user_id();
@@ -97,7 +97,7 @@ class AdminBar {
 			$this->clear_frontend_cookie();
 		}
 
-		$redirect = remove_query_arg( [ 'gtrans_lang' ], $referer );
+		$redirect = remove_query_arg( [ 'gemml_lang' ], $referer );
 		if ( $lang && ! $came_from_admin ) {
 			$redirect = $this->frontend_url_for_lang( $redirect, $lang );
 		}
@@ -144,7 +144,7 @@ class AdminBar {
 			return;
 		}
 		setcookie(
-			\GemTranslate\Routing\BrowserRedirect::COOKIE,
+			\GemMultilingual\Routing\BrowserRedirect::COOKIE,
 			sanitize_key( $lang ),
 			time() + ( 30 * DAY_IN_SECONDS ),
 			COOKIEPATH ?: '/',
@@ -157,7 +157,7 @@ class AdminBar {
 			return;
 		}
 		setcookie(
-			\GemTranslate\Routing\BrowserRedirect::COOKIE,
+			\GemMultilingual\Routing\BrowserRedirect::COOKIE,
 			'',
 			time() - 3600,
 			COOKIEPATH ?: '/',
@@ -169,11 +169,11 @@ class AdminBar {
 	 * Download and install the WP core language pack for $locale if it is
 	 * missing. Called once when the user switches their admin language, so the
 	 * slight delay (HTTP to api.wordpress.org) happens on the redirect request,
-	 * not on normal page loads.
+	 * not on normal page loads. Only for users WordPress lets install languages.
 	 */
 	private static function maybe_install_language_pack( $locale ) {
 		$mo = WP_LANG_DIR . '/' . $locale . '.mo';
-		if ( file_exists( $mo ) ) {
+		if ( file_exists( $mo ) || ! current_user_can( 'install_languages' ) ) {
 			return;
 		}
 		if ( ! function_exists( 'wp_download_language_pack' ) ) {

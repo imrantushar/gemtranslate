@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\SEO;
+namespace GemMultilingual\SEO;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Routing\UrlRewriter;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Routing\UrlRewriter;
 
 /**
  * Emits <link rel="alternate" hreflang> tags + x-default in wp_head.
@@ -48,7 +48,16 @@ class HreflangOutput {
 			esc_url( $rewriter->current_url_for_language( $default ) )
 		);
 
-		echo "\n" . implode( "\n", $tags ) . "\n";
+		echo "\n" . wp_kses(
+			implode( "\n", $tags ),
+			[
+				'link' => [
+					'rel'      => true,
+					'hreflang' => true,
+					'href'     => true,
+				],
+			]
+		) . "\n";
 	}
 
 	private function build_hreflang( $code, $lang ) {

@@ -1,11 +1,11 @@
 <?php
-namespace GemTranslate\Routing;
+namespace GemMultilingual\Routing;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
  * Detects the requested language from the URL prefix and rewrites the
@@ -74,7 +74,7 @@ class RequestParser {
 
 		// --- Frontend language detection from REQUEST_URI ---
 
-		$uri  = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = (string) ( wp_parse_url( $uri, PHP_URL_PATH ) ?: '' );
 
 		if ( '' === $path ) {
@@ -111,7 +111,7 @@ class RequestParser {
 			// WordPress reads it at WP::parse_request() line 174.
 			$new_path = $home_path_trimmed . $stripped_relative;
 			$query    = wp_parse_url( $uri, PHP_URL_QUERY );
-			$_SERVER['REQUEST_URI'] = $new_path . ( $query ? '?' . $query : '' );
+			$_SERVER['REQUEST_URI'] = wp_slash( $new_path . ( $query ? '?' . $query : '' ) );
 
 			return $do_parse;
 		}
@@ -146,7 +146,7 @@ class RequestParser {
 	 */
 	private function detect_admin_language() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$override = isset( $_GET['gtrans_lang'] ) ? sanitize_key( wp_unslash( $_GET['gtrans_lang'] ) ) : '';
+		$override = isset( $_GET['gemml_lang'] ) ? sanitize_key( wp_unslash( $_GET['gemml_lang'] ) ) : '';
 		if ( $override && Context::is_active( $override ) ) {
 			Context::set( $override );
 			return;
@@ -154,7 +154,7 @@ class RequestParser {
 
 		$user_id = get_current_user_id();
 		if ( $user_id ) {
-			$pref = (string) get_user_meta( $user_id, 'gtrans_preferred_language', true );
+			$pref = (string) get_user_meta( $user_id, 'gemml_preferred_language', true );
 			if ( $pref && Context::is_active( $pref ) ) {
 				Context::set( $pref );
 				return;

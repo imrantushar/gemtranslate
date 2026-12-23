@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Cache;
+namespace GemMultilingual\Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

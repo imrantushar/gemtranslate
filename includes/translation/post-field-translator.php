@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -33,6 +33,9 @@ class PostFieldTranslator {
 	/** @var array<string,array<string,string>> Memo of source→translation maps per "{post_id}:{lang}". */
 	private static $map_memo = [];
 
+	/** @var array<string,array<string,string>> Output-filtered copy of the map, for rendering. */
+	private static $render_memo = [];
+
 	/**
 	 * Rebuild a post's content for the given language by re-walking the source
 	 * blocks and applying any stored string translations (matched by tokenised
@@ -48,7 +51,7 @@ class PostFieldTranslator {
 		}
 
 		$source = (string) $source_content;
-		$map    = self::load_map( $post_id, $language );
+		$map    = self::render_map( $post_id, $language );
 
 		if ( BlockParser::is_block_content( $source ) ) {
 			$translations = [];
@@ -81,7 +84,7 @@ class PostFieldTranslator {
 	}
 
 	public static function translated_title( $post_id, $source_title, $language ) {
-		$map    = self::load_map( (int) $post_id, strtolower( (string) $language ) );
+		$map    = self::render_map( (int) $post_id, strtolower( (string) $language ) );
 		$parsed = TokenExtractor::extract( (string) $source_title );
 		$value  = $map[ $parsed['text'] ] ?? '';
 		if ( '' === $value ) {
@@ -91,7 +94,7 @@ class PostFieldTranslator {
 	}
 
 	public static function translated_excerpt( $post_id, $source_excerpt, $language ) {
-		$map    = self::load_map( (int) $post_id, strtolower( (string) $language ) );
+		$map    = self::render_map( (int) $post_id, strtolower( (string) $language ) );
 		$parsed = TokenExtractor::extract( (string) $source_excerpt );
 		$value  = $map[ $parsed['text'] ] ?? '';
 		if ( '' === $value ) {
@@ -160,6 +163,23 @@ class PostFieldTranslator {
 	public static function flush_memo() {
 		self::$content_memo = [];
 		self::$map_memo     = [];
+		self::$render_memo  = [];
+	}
+
+	/**
+	 * Translations as they are printed on the page: every value goes through
+	 * the output filter, because a row can reach the table by a route that
+	 * skips the save filter. The admin editor reads load_map() instead, so an
+	 * author still sees (and re-saves) exactly what is stored.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function render_map( $post_id, $language ) {
+		$memo_key = $post_id . ':' . $language;
+		if ( ! array_key_exists( $memo_key, self::$render_memo ) ) {
+			self::$render_memo[ $memo_key ] = array_map( [ PostTranslator::class, 'safe_value' ], self::load_map( $post_id, $language ) );
+		}
+		return self::$render_memo[ $memo_key ];
 	}
 
 	private static function load_map( $post_id, $language ) {

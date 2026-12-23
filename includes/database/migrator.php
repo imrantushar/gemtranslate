@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Database;
+namespace GemMultilingual\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,7 +17,7 @@ class Migrator {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		global $wpdb;
-		$prefix          = $wpdb->prefix . GTRANS_DB_PREFIX;
+		$prefix          = $wpdb->prefix . GEMML_DB_PREFIX;
 		$charset_collate = $wpdb->get_charset_collate();
 
 		// dbDelta can add columns and indexes but cannot drop or replace a
@@ -29,7 +29,7 @@ class Migrator {
 		self::ensure_post_translations_pk( $prefix );
 
 		// Free-tier tables. Pro tables (seo_meta, post_meta_translations, post_translation_revisions) are
-		// created by gemtranslate-pro's own migrator.
+		// created by gem-multilingual-pro's own migrator.
 		CreateLanguagesTable::up( $prefix, $charset_collate );
 		CreateTranslationGroupsTable::up( $prefix, $charset_collate );
 		CreatePostTranslationsTable::up( $prefix, $charset_collate );
@@ -39,7 +39,7 @@ class Migrator {
 		CreateStringTranslationsTable::up( $prefix, $charset_collate );
 		CreateSlugsTable::up( $prefix, $charset_collate );
 
-		update_option( 'gtrans_db_version', GTRANS_DB_VERSION );
+		update_option( 'gemml_db_version', GEMML_DB_VERSION );
 	}
 
 	private static function ensure_country_code_column( $prefix ) {
@@ -68,8 +68,8 @@ class Migrator {
 	 * Run schema upgrades on `init` if the stored db version is behind.
 	 */
 	public static function maybe_upgrade() {
-		$current = get_option( 'gtrans_db_version' );
-		if ( $current === GTRANS_DB_VERSION ) {
+		$current = get_option( 'gemml_db_version' );
+		if ( $current === GEMML_DB_VERSION ) {
 			return;
 		}
 		self::install();

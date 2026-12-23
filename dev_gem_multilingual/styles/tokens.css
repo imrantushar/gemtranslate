@@ -1,0 +1,93 @@
+/**
+ * Design tokens — color, type and shadow values copied 1:1 from GemCRM's
+ * palette (gemcrm/assets/scss/Common/_global.scss) so both admin UIs read as
+ * one product family. Keep this file as the single source of truth for
+ * color/shadow values; components should reference the Tailwind tokens in
+ * tailwind.config.js (which read these vars), not raw hex codes.
+ */
+/* Also on :root so body-portaled UI (react-select menus, modals) resolves tokens. */
+:root,
+#gem-multilingual-admin-root {
+	--gemml-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+	--gemml-primary-color: #006bff;
+	--gemml-primary-light: #e3e7ff;
+	--gemml-border-color: #dfe1e5;
+	--gemml-body-background: #f6f7f8;
+	--gemml-background: #ffffff;
+	--gemml-font-color: #131d2b;
+	--gemml-secondary-color: #f6f7f8;
+	--gemml-warn-muted: #575e6c;
+	--gemml-error: #e2483d;
+	--gemml-error-light: #fde8e7;
+	--gemml-placeholder: #a2adb9;
+	--gemml-shadow: none;
+	--gemml-success: #00ad6b;
+	--gemml-success-light: rgba(0, 173, 107, 0.1);
+	--gemml-warning: #fdb022;
+	--gemml-warning-light: rgba(253, 176, 34, 0.12);
+
+	/* Typography palette */
+	--gemml-heading-color: #131d2b;
+	--gemml-label-color: #374151;
+	--gemml-description-color: #575e6c;
+	--gemml-accent: var(--gemml-primary-color);
+	--gemml-border: var(--gemml-border-color);
+	--gemml-divider: #f3f4f6;
+	--gemml-nav-active-bg: var(--gemml-primary-light);
+}
+
+/* Dark mode — toggled by lib/theme.js via html[data-gemml-theme="dark"]. */
+html[data-gemml-theme='dark'],
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
+	--gemml-primary-color: #3b8cff;
+	--gemml-primary-light: rgba(59, 140, 255, 0.16);
+	--gemml-border-color: #2b3441;
+	--gemml-body-background: #0f141b;
+	--gemml-background: #171d26;
+	--gemml-font-color: #e6e9ee;
+	--gemml-secondary-color: #0f141b;
+	--gemml-warn-muted: #8b97a6;
+	--gemml-error: #f87171;
+	--gemml-error-light: rgba(248, 113, 113, 0.16);
+	--gemml-placeholder: #66717f;
+	--gemml-success: #34d399;
+	--gemml-success-light: rgba(52, 211, 153, 0.16);
+	--gemml-warning: #fbbf24;
+	--gemml-warning-light: rgba(251, 191, 36, 0.16);
+	--gemml-heading-color: #f1f3f6;
+	--gemml-label-color: #c4cbd5;
+	--gemml-description-color: #8b97a6;
+	--gemml-divider: #222b37;
+}
+
+/* Tint wp-admin chrome so no bright gutter shows around the app. */
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpwrap,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpcontent,
+html[data-gemml-theme='dark'] body.toplevel_page_gem-multilingual #wpbody {
+	background: #0f141b;
+}
+
+/* Hard-coded Tailwind palette colours used by a few screens. */
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-bg-amber-50, .gemml-bg-amber-100, .gemml-bg-blue-50, .gemml-bg-blue-100, .gemml-bg-green-50, .gemml-bg-green-100, .gemml-bg-gray-100) {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-text-amber-700, .gemml-text-amber-800) {
+	color: #fbbf24;
+}
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root :is(.gemml-text-blue-800, .gemml-text-gray-700) {
+	color: #93c5fd;
+}
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-text-green-700 {
+	color: #34d399;
+}
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-text-red-600 {
+	color: #f87171;
+}
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root .gemml-border-amber-200 {
+	border-color: rgba(251, 191, 36, 0.3);
+}
+
+html[data-gemml-theme='dark'] #gem-multilingual-admin-root {
+	color-scheme: dark;
+}

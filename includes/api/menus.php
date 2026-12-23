@@ -1,12 +1,13 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\MenuTranslator;
+use GemMultilingual\Admin\LanguageScope;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\MenuTranslator;
 
 class Menus extends Controller {
 
@@ -53,6 +54,29 @@ class Menus extends Controller {
 		);
 	}
 
+	/**
+	 * Can the current user see the page, post or term a menu item points to?
+	 *
+	 * A menu item that links to a draft or private page would otherwise reveal
+	 * that page's title and URL to every translator. Items that do not point at
+	 * a post (custom links, terms, post-type archives) are site navigation and
+	 * stay available.
+	 *
+	 * @param int $item_id Menu item (nav_menu_item) ID.
+	 * @return bool
+	 */
+	private static function user_can_see_item_target( $item_id ) {
+		if ( 'post_type' !== get_post_meta( $item_id, '_menu_item_type', true ) ) {
+			return true;
+		}
+		$object_id = (int) get_post_meta( $item_id, '_menu_item_object_id', true );
+		$target    = $object_id ? get_post( $object_id ) : null;
+		if ( ! $target ) {
+			return true;
+		}
+		return current_user_can( 'read_post', $target->ID ) && ( '' === (string) $target->post_password || current_user_can( 'edit_post', $target->ID ) );
+	}
+
 	public function index( $request ) {
 		$menus = wp_get_nav_menus();
 		$rows  = [];
@@ -71,8 +95,18 @@ class Menus extends Controller {
 		$menu_id = (int) $request['id'];
 		$items   = wp_get_nav_menu_items( $menu_id );
 		if ( false === $items ) {
-			return $this->fail( 'gtrans_not_found', __( 'Menu not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Menu not found.', 'gem-multilingual' ), 404 );
 		}
+
+		// Filter before paging so totals and pages never count hidden items.
+		$items = array_values(
+			array_filter(
+				$items,
+				static function ( $item ) {
+					return self::user_can_see_item_target( (int) $item->ID );
+				}
+			)
+		);
 
 		$default     = Context::default_code();
 		$rows        = [];
@@ -85,7 +119,9 @@ class Menus extends Controller {
 			$translations = MenuTranslator::all_for_item( $item->ID );
 			$by_lang      = [];
 			foreach ( $translations as $row ) {
-				$by_lang[ $row['language_code'] ] = $row;
+				if ( LanguageScope::can_translate( $row['language_code'] ) ) {
+					$by_lang[ $row['language_code'] ] = $row;
+				}
 			}
 			$rows[] = [
 				'id'           => (int) $item->ID,
@@ -111,12 +147,22 @@ class Menus extends Controller {
 		$item_id = (int) $request['item_id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
+		}
+		if ( 'nav_menu_item' !== get_post_type( $item_id ) ) {
+			return $this->fail( 'gemml_not_found', __( 'Menu item not found.', 'gem-multilingual' ), 404 );
+		}
+		if ( ! self::user_can_see_item_target( $item_id ) ) {
+			return new \WP_Error(
+				'gemml_forbidden_item',
+				__( 'You are not allowed to translate this item.', 'gem-multilingual' ),
+				[ 'status' => rest_authorization_required_code() ]
+			);
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$ok   = MenuTranslator::save( $item_id, $lang, $body );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 		}
 		return $this->ok( [ 'saved' => true, 'menu_item_id' => $item_id, 'language_code' => $lang ] );
 	}

@@ -1,12 +1,13 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Translation\TermTranslator;
+use GemMultilingual\Admin\LanguageScope;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Translation\TermTranslator;
 
 class TermTranslations extends Controller {
 
@@ -40,7 +41,7 @@ class TermTranslations extends Controller {
 			[
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => [ $this, 'get_translations' ],
-				'permission_callback' => [ $this, 'permissions_translate' ],
+				'permission_callback' => [ $this, 'permissions_translate_term' ],
 			]
 		);
 
@@ -51,29 +52,33 @@ class TermTranslations extends Controller {
 				[
 					'methods'             => 'PUT',
 					'callback'            => [ $this, 'save' ],
-					'permission_callback' => [ $this, 'permissions_translate' ],
+					'permission_callback' => [ $this, 'permissions_translate_term' ],
 				],
 				[
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => [ $this, 'delete' ],
-					'permission_callback' => [ $this, 'permissions_translate' ],
+					'permission_callback' => [ $this, 'permissions_translate_term' ],
 				],
 			]
 		);
 	}
 
 	public function index( $request ) {
-		$taxonomy = $request->get_param( 'taxonomy' ) ?: 'category';
-		$args     = [
+		$taxonomy        = sanitize_key( $request->get_param( 'taxonomy' ) ?: 'category' );
+		$taxonomy_object = get_taxonomy( $taxonomy );
+		if ( ! $taxonomy_object || ( ! $taxonomy_object->public && ! current_user_can( $taxonomy_object->cap->manage_terms ) ) ) {
+			return $this->fail( 'gemml_bad_taxonomy', __( 'Unknown or non-translatable taxonomy.', 'gem-multilingual' ), 422 );
+		}
+		$args = [
 			'taxonomy'   => $taxonomy,
 			'number'     => max( 1, min( 200, (int) $request->get_param( 'per_page' ) ) ),
 			'offset'     => ( max( 1, (int) $request->get_param( 'page' ) ) - 1 ) * (int) $request->get_param( 'per_page' ),
 			'hide_empty' => false,
-			'search'     => (string) $request->get_param( 'search' ),
+			'search'     => sanitize_text_field( (string) $request->get_param( 'search' ) ),
 		];
 		$terms = get_terms( $args );
 		if ( is_wp_error( $terms ) ) {
-			return $this->fail( 'gtrans_bad_taxonomy', $terms->get_error_message(), 400 );
+			return $this->fail( 'gemml_bad_taxonomy', $terms->get_error_message(), 400 );
 		}
 
 		$rows = [];
@@ -81,7 +86,9 @@ class TermTranslations extends Controller {
 			$translations = TermTranslator::all_for_term( $term->term_id );
 			$status_by_lang = [];
 			foreach ( $translations as $t ) {
-				$status_by_lang[ $t['language_code'] ] = 'translated';
+				if ( LanguageScope::can_translate( $t['language_code'] ) ) {
+					$status_by_lang[ $t['language_code'] ] = 'translated';
+				}
 			}
 			$rows[] = [
 				'id'                  => (int) $term->term_id,
@@ -99,7 +106,7 @@ class TermTranslations extends Controller {
 		$term_id = (int) $request['id'];
 		$term    = get_term( $term_id );
 		if ( ! $term || is_wp_error( $term ) ) {
-			return $this->fail( 'gtrans_not_found', __( 'Term not found.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_not_found', __( 'Term not found.', 'gem-multilingual' ), 404 );
 		}
 
 		$existing = [];
@@ -120,7 +127,7 @@ class TermTranslations extends Controller {
 			'translations' => [],
 		];
 		foreach ( Context::active_languages() as $code => $lang ) {
-			if ( $code === $default ) {
+			if ( $code === $default || ! LanguageScope::can_translate( $code ) ) {
 				continue;
 			}
 			$out['translations'][] = [
@@ -135,12 +142,12 @@ class TermTranslations extends Controller {
 		$term_id = (int) $request['id'];
 		$lang    = strtolower( $request['lang'] );
 		if ( ! Context::is_active( $lang ) ) {
-			return $this->fail( 'gtrans_invalid_lang', __( 'Language is not active.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_lang', __( 'Language is not active.', 'gem-multilingual' ), 422 );
 		}
 		$body = $request->get_json_params() ?: $request->get_params();
 		$ok   = TermTranslator::save( $term_id, $lang, $body );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_save_failed', __( 'Could not save translation.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_save_failed', __( 'Could not save translation.', 'gem-multilingual' ), 500 );
 		}
 		return $this->get_translations( $request );
 	}

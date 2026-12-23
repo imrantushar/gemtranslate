@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,7 +17,5 @@ class API {
 		API\Settings::init();
 		API\Stats::init();
 		API\Geo::init();
-		// Pro API controllers (SEO meta, Translators, Revisions, Import/Export)
-		// are registered by gemtranslate-pro on `gtrans_init`.
 	}
 }

@@ -1,16 +1,16 @@
 <?php
-namespace GemTranslate\Routing;
+namespace GemMultilingual\Routing;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
+use GemMultilingual\Language\Context;
 
 /**
  * First-visit redirect based on `Accept-Language`.
  *
- * On the very first hit (no `gtrans_user_lang` cookie set) and ONLY on
+ * On the very first hit (no `gemml_user_lang` cookie set) and ONLY on
  * default-language URLs, we match the visitor's preferred languages
  * against active site languages and 302 to the matched language root.
  *
@@ -19,10 +19,10 @@ use GemTranslate\Language\Context;
  */
 class BrowserRedirect {
 
-	const COOKIE = 'gtrans_user_lang';
+	const COOKIE = 'gemml_user_lang';
 
 	/** Query arg the switchers add to the default-language link. */
-	const CHOICE_PARAM = 'gtrans_lang';
+	const CHOICE_PARAM = 'gemml_lang';
 
 	public static function init() {
 		// Before the country/browser redirects, so an explicit choice always wins.
@@ -34,7 +34,7 @@ class BrowserRedirect {
 	}
 
 	public static function enabled() {
-		$raw = get_option( GTRANS_SETTINGS_NAME, '{}' );
+		$raw = get_option( GEMML_SETTINGS_NAME, '{}' );
 		$cfg = json_decode( $raw, true ) ?: [];
 		return ! empty( $cfg['auto_redirect_browser_lang'] );
 	}
@@ -56,7 +56,7 @@ class BrowserRedirect {
 			return;
 		}
 		self::write_cookie( $lang );
-		\GemTranslate\Cache\NoCache::send();
+		\GemMultilingual\Cache\NoCache::send();
 		wp_safe_redirect( remove_query_arg( self::CHOICE_PARAM ), 302 );
 		exit;
 	}
@@ -79,7 +79,7 @@ class BrowserRedirect {
 		}
 		// Cookie set? Respect it and redirect if mismatched.
 		if ( isset( $_COOKIE[ self::COOKIE ] ) ) {
-			$pref = sanitize_key( $_COOKIE[ self::COOKIE ] );
+			$pref = sanitize_key( wp_unslash( $_COOKIE[ self::COOKIE ] ) );
 			if ( $pref && Context::is_active( $pref ) && $pref !== Context::default_code() ) {
 				self::redirect_to( $pref );
 			}
@@ -99,7 +99,7 @@ class BrowserRedirect {
 	}
 
 	private static function redirect_to( $lang ) {
-		$path     = $_SERVER['REQUEST_URI'] ?? '/';
+		$path     = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
 		$home_path = (string) ( wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?: '/' );
 		$relative = preg_replace( '#^' . preg_quote( $home_path, '#' ) . '#', '/', (string) $path );
 		// Ensure single leading slash.
@@ -108,7 +108,7 @@ class BrowserRedirect {
 		self::write_cookie( $lang );
 		// The target depends on this visitor's headers, so a shared cache must
 		// not remember the redirect for the next visitor.
-		\GemTranslate\Cache\NoCache::send();
+		\GemMultilingual\Cache\NoCache::send();
 		wp_safe_redirect( $target, 302 );
 		exit;
 	}
@@ -131,7 +131,7 @@ class BrowserRedirect {
 	}
 
 	private static function best_match_from_accept_language() {
-		$header = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
+		$header = isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ) : '';
 		if ( '' === $header ) {
 			return '';
 		}
@@ -170,7 +170,7 @@ class BrowserRedirect {
 	}
 
 	private static function is_bot() {
-		$ua = strtolower( (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) );
+		$ua = strtolower( isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '' );
 		if ( '' === $ua ) {
 			return false;
 		}

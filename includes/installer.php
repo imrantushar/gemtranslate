@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate;
+namespace GemMultilingual;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -18,10 +18,10 @@ class Installer {
 
 	/**
 	 * Grant translator capability to admin and editor roles, and create a
-	 * dedicated `gtrans_translator` role. Idempotent.
+	 * dedicated `gemml_translator` role. Idempotent.
 	 */
 	public function add_capabilities() {
-		$cap = 'gtrans_translate_content';
+		$cap = 'gemml_translate_content';
 		foreach ( [ 'administrator', 'editor' ] as $role_name ) {
 			$role = get_role( $role_name );
 			if ( $role && ! $role->has_cap( $cap ) ) {
@@ -29,13 +29,13 @@ class Installer {
 			}
 		}
 		// Dedicated translator role.
-		if ( ! get_role( 'gtrans_translator' ) ) {
+		if ( ! get_role( 'gemml_translator' ) ) {
 			add_role(
-				'gtrans_translator',
-				__( 'Translator', 'gemtranslate' ),
+				'gemml_translator',
+				__( 'Translator', 'gem-multilingual' ),
 				[
 					'read'                     => true,
-					'gtrans_translate_content' => true,
+					'gemml_translate_content' => true,
 				]
 			);
 		}
@@ -74,14 +74,14 @@ class Installer {
 
 	public function save_option() {
 		// Rarely-read bookkeeping options — keep them off the autoload cache.
-		if ( ! get_option( 'gtrans_version' ) ) {
-			add_option( 'gtrans_version', GTRANS_VERSION, '', false );
+		if ( ! get_option( 'gemml_version' ) ) {
+			add_option( 'gemml_version', GEMML_VERSION, '', false );
 		}
-		if ( ! get_option( 'gtrans_db_version' ) ) {
-			add_option( 'gtrans_db_version', GTRANS_DB_VERSION, '', false );
+		if ( ! get_option( 'gemml_db_version' ) ) {
+			add_option( 'gemml_db_version', GEMML_DB_VERSION, '', false );
 		}
-		if ( ! get_option( 'gtrans_first_install_time' ) ) {
-			add_option( 'gtrans_first_install_time', Helper::get_time(), '', false );
+		if ( ! get_option( 'gemml_first_install_time' ) ) {
+			add_option( 'gemml_first_install_time', Helper::get_time(), '', false );
 		}
 	}
 

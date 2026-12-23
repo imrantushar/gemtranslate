@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\I18n;
+namespace GemMultilingual\I18n;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 /**
- * Writes a compiled `.mo` file from an array of translation pairs.
+ * Compiles the contents of a `.mo` file from an array of translation pairs.
  *
  * Reference: https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html
  */
@@ -16,10 +16,9 @@ class MoWriter {
 
 	/**
 	 * @param array<array{msgid:string,msgstr:string,context?:string}> $entries
-	 * @param string $path Absolute file path to write.
-	 * @return bool
+	 * @return string Binary MO data.
 	 */
-	public static function write( array $entries, $path ) {
+	public static function build( array $entries ) {
 		// Skip empty translations.
 		$pairs = [];
 		foreach ( $entries as $entry ) {
@@ -73,7 +72,8 @@ class MoWriter {
 		$out .= pack( 'V', $header_size );                                  // offset of msgid table
 		$out .= pack( 'V', $header_size + $index_table_size );              // offset of msgstr table
 		$out .= pack( 'V', 0 );           // hash table size
-		$out .= pack( 'V', 0 );           // hash table offset
+		// No hash table, but readers derive the msgstr table length from this offset.
+		$out .= pack( 'V', $keys_block_offset ); // hash table offset
 
 		foreach ( $keys_offsets as $o ) {
 			$out .= pack( 'V', $o[0] ) . pack( 'V', $o[1] );
@@ -84,6 +84,6 @@ class MoWriter {
 
 		$out .= $keys_block . $values_block;
 
-		return false !== file_put_contents( $path, $out );
+		return $out;
 	}
 }

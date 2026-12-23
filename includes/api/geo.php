@@ -1,18 +1,18 @@
 <?php
-namespace GemTranslate\API;
+namespace GemMultilingual\API;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Language\CountryContext;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Language\CountryContext;
 
 /**
  * Geo / country detection REST endpoints.
  *
- * - GET  /gtrans/v1/geo/detect  → run the detector chain, return what was found
- * - POST /gtrans/v1/geo/cookie  → manually set the country cookie (picker UI)
+ * - GET  /gemml/v1/geo/detect  → run the detector chain, return what was found
+ * - POST /gemml/v1/geo/cookie  → manually set the country cookie (picker UI)
  *
  * Both endpoints are public — they only echo geo state and don't mutate
  * server-side data.
@@ -81,8 +81,8 @@ class Geo extends Controller {
 	 */
 	public function diagnose( $request ) {
 		$settings = CountryContext::settings();
-		$peer     = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
-		$cf       = strtoupper( trim( (string) ( $_SERVER['HTTP_CF_IPCOUNTRY'] ?? '' ) ) );
+		$peer     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$cf       = strtoupper( isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) : '' );
 		$db_path  = (string) ( $settings['geo_maxmind_db_path'] ?? '' );
 
 		$detectors = [];
@@ -103,22 +103,26 @@ class Geo extends Controller {
 
 		$hints = [];
 		if ( ! CountryContext::enabled() ) {
-			$hints[] = 'Country detection is disabled (geo_enabled).';
+			$hints[] = __( 'Country detection is disabled (geo_enabled).', 'gem-multilingual' );
 		}
 		if ( '' === $cf ) {
-			$hints[] = 'No CF-IPCountry header reached PHP. Not behind Cloudflare, or IP Geolocation is off in Cloudflare → Network.';
-		} elseif ( ! \GemTranslate\Geo\TrustedProxy::is_trusted_peer() ) {
-			$hints[] = 'CF-IPCountry is present but REMOTE_ADDR (' . $peer . ') is not a trusted proxy, so it is ignored. If the server rewrites REMOTE_ADDR to the visitor IP, enable "Trust proxy headers"; otherwise add the proxy to geo_trusted_proxies.';
+			$hints[] = __( 'No CF-IPCountry header reached PHP. Not behind Cloudflare, or IP Geolocation is off in Cloudflare → Network.', 'gem-multilingual' );
+		} elseif ( ! \GemMultilingual\Geo\TrustedProxy::is_trusted_peer() ) {
+			$hints[] = sprintf(
+				/* translators: %s: IP address of the connecting server. */
+				__( 'CF-IPCountry is present but REMOTE_ADDR (%s) is not a trusted proxy, so it is ignored. If the server rewrites REMOTE_ADDR to the visitor IP, enable "Trust proxy headers"; otherwise add the proxy to geo_trusted_proxies.', 'gem-multilingual' ),
+				$peer
+			);
 		}
 		if ( '' === $db_path ) {
-			$hints[] = 'MaxMind database path is not set.';
+			$hints[] = __( 'MaxMind database path is not set.', 'gem-multilingual' );
 		} elseif ( ! is_readable( $db_path ) ) {
-			$hints[] = 'MaxMind database file is not readable at the configured path.';
+			$hints[] = __( 'MaxMind database file is not readable at the configured path.', 'gem-multilingual' );
 		} elseif ( ! class_exists( '\\GeoIp2\\Database\\Reader' ) && ! class_exists( '\\MaxMind\\Db\\Reader' ) ) {
-			$hints[] = 'MaxMind reader library (geoip2/geoip2 or maxmind-db/reader) is not installed.';
+			$hints[] = __( 'MaxMind reader library (geoip2/geoip2 or maxmind-db/reader) is not installed.', 'gem-multilingual' );
 		}
 		if ( ! array_filter( $languages ) ) {
-			$hints[] = 'No language has country codes, so the country → language redirect can never match.';
+			$hints[] = __( 'No language has country codes, so the country → language redirect can never match.', 'gem-multilingual' );
 		}
 
 		return $this->ok(
@@ -128,11 +132,11 @@ class Geo extends Controller {
 				'sources'          => CountryContext::sources(),
 				'detectors'        => $detectors,
 				'remote_addr'      => $peer,
-				'peer_trusted'     => \GemTranslate\Geo\TrustedProxy::is_trusted_peer(),
+				'peer_trusted'     => \GemMultilingual\Geo\TrustedProxy::is_trusted_peer(),
 				'trust_headers'    => ! empty( $settings['geo_trust_proxy_headers'] ),
 				'cf_ipcountry'     => $cf,
-				'cf_connecting_ip' => (string) ( $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '' ),
-				'client_ip'        => \GemTranslate\Geo\TrustedProxy::client_ip(),
+				'cf_connecting_ip' => isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '',
+				'client_ip'        => \GemMultilingual\Geo\TrustedProxy::client_ip(),
 				'maxmind_path_set' => '' !== $db_path,
 				'languages'        => $languages,
 				'hints'            => $hints,
@@ -146,19 +150,19 @@ class Geo extends Controller {
 
 	public function set_cookie( $request ) {
 		if ( ! CountryContext::enabled() ) {
-			return $this->fail( 'gtrans_geo_disabled', __( 'Country detection is not enabled.', 'gemtranslate' ), 404 );
+			return $this->fail( 'gemml_geo_disabled', __( 'Country detection is not enabled.', 'gem-multilingual' ), 404 );
 		}
 		if ( $this->rate_limited() ) {
-			return $this->fail( 'gtrans_rate_limited', __( 'Too many requests. Try again in a minute.', 'gemtranslate' ), 429 );
+			return $this->fail( 'gemml_rate_limited', __( 'Too many requests. Try again in a minute.', 'gem-multilingual' ), 429 );
 		}
 		$body    = $request->get_json_params() ?: $request->get_params();
 		$country = strtoupper( (string) ( $body['country'] ?? '' ) );
 		if ( ! preg_match( '/^[A-Z]{2}$/', $country ) ) {
-			return $this->fail( 'gtrans_invalid_country', __( 'country must be an ISO 3166-1 alpha-2 code.', 'gemtranslate' ), 422 );
+			return $this->fail( 'gemml_invalid_country', __( 'country must be an ISO 3166-1 alpha-2 code.', 'gem-multilingual' ), 422 );
 		}
 		$ok = CountryContext::write_cookie( $country );
 		if ( ! $ok ) {
-			return $this->fail( 'gtrans_cookie_failed', __( 'Could not set country cookie.', 'gemtranslate' ), 500 );
+			return $this->fail( 'gemml_cookie_failed', __( 'Could not set country cookie.', 'gem-multilingual' ), 500 );
 		}
 		$response = $this->ok( [ 'country' => $country ] );
 		if ( $response instanceof \WP_REST_Response ) {
@@ -173,8 +177,8 @@ class Geo extends Controller {
 	 * unlimited write path.
 	 */
 	private function rate_limited() {
-		$ip  = \GemTranslate\Geo\TrustedProxy::client_ip();
-		$key = 'gtrans_geo_rl_' . md5( '' !== $ip ? $ip : 'unknown' );
+		$ip  = \GemMultilingual\Geo\TrustedProxy::client_ip();
+		$key = 'gemml_geo_rl_' . md5( '' !== $ip ? $ip : 'unknown' );
 		$n   = (int) get_transient( $key );
 		if ( $n >= self::COOKIE_RATE_LIMIT ) {
 			return true;

@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -39,9 +39,28 @@ class BlockParser {
 		'core/file'         => [ 'fileName' ],
 
 		// Site-wide layout blocks (headers, footers, navigation).
-		'core/navigation-link'    => [ 'label' ],
-		'core/navigation-submenu' => [ 'label' ],
+		'core/navigation-link'    => [ 'label', 'title', 'description' ],
+		'core/navigation-submenu' => [ 'label', 'title', 'description' ],
 		'core/search'             => [ 'label', 'placeholder', 'buttonText' ],
+		'core/home-link'          => [ 'label' ],
+		'core/social-link'        => [ 'label' ],
+		'core/categories'         => [ 'label' ],
+
+		// Text printed from the block comment by dynamic core blocks: read-more
+		// links, pagination labels, post-terms prefix/suffix and similar.
+		'core/more'                         => [ 'customText' ],
+		'core/read-more'                    => [ 'content' ],
+		'core/post-excerpt'                 => [ 'moreText' ],
+		'core/post-terms'                   => [ 'prefix', 'suffix' ],
+		'core/post-navigation-link'         => [ 'label' ],
+		'core/query-pagination-next'        => [ 'label' ],
+		'core/query-pagination-previous'    => [ 'label' ],
+		'core/comments-pagination-next'     => [ 'label' ],
+		'core/comments-pagination-previous' => [ 'label' ],
+		'core/navigation-overlay-close'     => [ 'text' ],
+		'core/tab-panel'                    => [ 'label' ],
+		'core/playlist'                     => [ 'caption' ],
+		'core/playlist-track'               => [ 'title', 'imageAlt' ],
 
 		// aBlocks (https://ablocks.pro). Most aBlocks are static, so their text also
 		// lives in the saved markup and is picked up through `innerHTML`. These are
@@ -122,13 +141,13 @@ class BlockParser {
 
 	/**
 	 * Attribute fields translated for a block. Filterable so third-party and
-	 * custom blocks can opt in via `gemtranslate_block_attr_fields`.
+	 * custom blocks can opt in via `gem_multilingual_block_attr_fields`.
 	 *
 	 * @return string[]
 	 */
 	public static function attr_fields( $block_name ) {
 		$fields = self::ATTR_FIELDS[ $block_name ] ?? [];
-		return (array) apply_filters( 'gemtranslate_block_attr_fields', $fields, $block_name );
+		return (array) apply_filters( 'gem_multilingual_block_attr_fields', $fields, $block_name );
 	}
 
 	/**

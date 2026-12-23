@@ -29,7 +29,7 @@ A layout item is one of:
 - `navigation` — a `wp_navigation` post
 - `template` — page template, `theme//single` (phase 3, optional)
 
-Storage: reuse `strings` / `string_translations`. New domain `gtrans:layout`, context = the item id
+Storage: reuse `strings` / `string_translations`. New domain `gemml:layout`, context = the item id
 (for example `template_part:twentytwentyfive//footer`). No new table needed. Because the key is
 source text, one translated footer serves every page.
 
@@ -52,7 +52,7 @@ request; fall back to the source text when a string has no translation.
   `post-translations.php` so the React editors can reuse it. Enumerate items with
   `get_block_templates( [], 'wp_template_part' )` plus `wp_block` and `wp_navigation` posts.
   Respect the existing capability checks (`CAP_TRANSLATE`).
-- UI: add a "Layout" tab (Header/Footer, Patterns, Navigation) beside Posts in `dev_gemtranslate`.
+- UI: add a "Layout" tab (Header/Footer, Patterns, Navigation) beside Posts in `dev_gem_multilingual`.
   The list calls `usePostTypes`-style hooks; the editor reuses the Simple and Advanced editors by
   passing units from `BlockUnits`-style enumeration for a layout item.
 - Status per item per language (untranslated / partial / done) from the string tables.
@@ -72,14 +72,14 @@ filters above. Reuse `ElementorTranslator` on those posts and hook the Elementor
 1. **Spike (0.5 day):** confirm the hooks on current WP for template parts, `core/block`, `core/navigation`; confirm nested cases (pattern inside template part).
 2. **Render path + storage (1-2 days):** the `LayoutTranslator` class, memoisation, tests with a block theme (Twenty Twenty-Five).
 3. **REST + editor UI (2-3 days):** controller, Layout tab, reuse of the editors, status badges.
-4. **Cache purge, AI bulk translate hookup, WP-CLI (`gemtranslate layout translate`), docs (1 day).**
+4. **Cache purge, AI bulk translate hookup, WP-CLI (`gem-multilingual layout translate`), docs (1 day).**
 5. **Optional:** page templates (`wp_template`), then Elementor Theme Builder.
 
 ## Risks and open questions
 - Hook behaviour differs across WP 6.x versions; the spike sets the minimum supported WP version.
 - Unsynced patterns are copied into the post when inserted, so they are already covered by post translation. Only synced patterns need this feature.
 - Dynamic blocks (query loop, site title, tagline): their text comes from options, not block markup. Site title and tagline would need separate option-level handling; decide whether to include.
-- Free vs Pro: Polylang puts block-theme support in its paid tier. Decide what goes in `gemtranslate` vs `gemtranslate-pro`.
+- Free vs Pro: Polylang puts block-theme support in its paid tier. Decide what goes in `gem-multilingual` vs `gem-multilingual-pro`.
 - Classic themes: header/footer text there goes through gettext, already covered.
 
 ## Done when

@@ -1,5 +1,5 @@
 <?php
-namespace GemTranslate\Geo;
+namespace GemMultilingual\Geo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -21,7 +21,7 @@ class CloudflareDetector implements Detector {
 		if ( ! TrustedProxy::is_trusted_peer() ) {
 			return '';
 		}
-		$iso = strtoupper( trim( (string) ( $_SERVER['HTTP_CF_IPCOUNTRY'] ?? '' ) ) );
+		$iso = strtoupper( isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) : '' );
 		if ( '' === $iso || 'XX' === $iso || 'T1' === $iso ) {
 			return '';
 		}

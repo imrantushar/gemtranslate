@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\SEO;
+namespace GemMultilingual\SEO;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Language\Context;
-use GemTranslate\Routing\UrlRewriter;
+use GemMultilingual\Language\Context;
+use GemMultilingual\Routing\UrlRewriter;
 
 /**
  * Adds language-suffixed URLs to WordPress's core XML sitemap.
@@ -52,7 +52,7 @@ class SitemapProvider {
 				'href'     => $rewriter->prepend_language( $original_url, $code === $default ? '' : $code ),
 			];
 		}
-		$entry['gtrans_alternates'] = $alternates;
+		$entry['gemml_alternates'] = $alternates;
 		return $entry;
 	}
 }

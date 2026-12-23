@@ -1,12 +1,12 @@
 <?php
-namespace GemTranslate\Translation;
+namespace GemMultilingual\Translation;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use GemTranslate\Helper;
-use GemTranslate\Language\Context;
+use GemMultilingual\Helper;
+use GemMultilingual\Language\Context;
 
 /**
  * Runtime gettext override. Translates __() / _e() / esc_html__() etc.
@@ -27,6 +27,7 @@ class StringTranslator {
 		add_filter( 'gettext', [ $self, 'filter_gettext' ], 10, 3 );
 		add_filter( 'gettext_with_context', [ $self, 'filter_gettext_with_context' ], 10, 4 );
 		add_filter( 'ngettext', [ $self, 'filter_ngettext' ], 10, 5 );
+		add_filter( 'ngettext_with_context', [ $self, 'filter_ngettext_with_context' ], 10, 6 );
 		add_filter( 'pre_load_script_translations', [ $self, 'filter_script_translations' ], 10, 4 );
 	}
 
@@ -77,12 +78,12 @@ class StringTranslator {
 		foreach ( $entries as $row ) {
 			// Jed keys a contextual string as "context\u0004source".
 			$key          = '' !== $row['context'] ? $row['context'] . "\x04" . $row['source'] : $row['source'];
-			$data[ $key ] = [ $row['value'] ];
+			$data[ $key ] = [ Helper::kses_output( $row['value'] ) ];
 		}
 
 		return wp_json_encode( [
 			'translation-revision-date' => gmdate( 'Y-m-d H:i:sO' ),
-			'generator'                 => 'gemtranslate',
+			'generator'                 => 'gem-multilingual',
 			'domain'                    => 'messages',
 			'locale_data'               => [ 'messages' => $data ],
 		] );
@@ -95,14 +96,14 @@ class StringTranslator {
 	 */
 	private static function entries_for_domain( $domain, $lang ) {
 		global $wpdb;
-		$st  = Helper::table( 'strings' );
-		$stt = Helper::table( 'string_translations' );
 		return $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT s.source, s.context, t.value
-				 FROM $stt AS t
-				 INNER JOIN $st AS s ON s.string_id = t.string_id
+				 FROM %i AS t
+				 INNER JOIN %i AS s ON s.string_id = t.string_id
 				 WHERE s.domain = %s AND t.language_code = %s AND t.status != 'draft' AND t.value <> ''",
+				Helper::table( 'string_translations' ),
+				Helper::table( 'strings' ),
 				$domain,
 				$lang
 			),
@@ -135,6 +136,15 @@ class StringTranslator {
 		return null !== $value ? $value : $translation;
 	}
 
+	public function filter_ngettext_with_context( $translation, $single, $plural, $number, $context, $domain ) {
+		if ( Context::is_default() ) {
+			return $translation;
+		}
+		$text  = $number == 1 ? $single : $plural;
+		$value = $this->lookup( $text, $context, $domain );
+		return null !== $value ? $value : $translation;
+	}
+
 	private function lookup( $text, $context, $domain ) {
 		if ( ! self::$loaded ) {
 			$this->load();
@@ -151,19 +161,21 @@ class StringTranslator {
 		self::$map    = [];
 		global $wpdb;
 		$lang  = Context::current();
-		$st    = Helper::table( 'strings' );
-		$stt   = Helper::table( 'string_translations' );
-		$query = $wpdb->prepare(
-			"SELECT s.source, s.context, s.domain, t.value
-			 FROM $stt AS t
-			 INNER JOIN $st AS s ON s.string_id = t.string_id
-			 WHERE t.language_code = %s AND t.status != 'draft' AND t.value <> ''",
-			$lang
-		);
-		$rows = $wpdb->get_results( $query, ARRAY_A ) ?: [];
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT s.source, s.context, s.domain, t.value
+				 FROM %i AS t
+				 INNER JOIN %i AS s ON s.string_id = t.string_id
+				 WHERE t.language_code = %s AND t.status != 'draft' AND t.value <> ''",
+				Helper::table( 'string_translations' ),
+				Helper::table( 'strings' ),
+				$lang
+			),
+			ARRAY_A
+		) ?: [];
 		foreach ( $rows as $row ) {
 			$key = self::hash( $row['source'], $row['context'], $row['domain'] );
-			self::$map[ $key ] = $row['value'];
+			self::$map[ $key ] = Helper::kses_output( $row['value'] );
 		}
 	}
 
@@ -209,6 +221,29 @@ class StringTranslator {
 			]
 		);
 		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * One registered string's identity (domain and context), or null.
+	 *
+	 * @param int $string_id
+	 * @return array{domain:string,context:string}|null
+	 */
+	public static function get( $string_id ) {
+		global $wpdb;
+		$row = $wpdb->get_row(
+			$wpdb->prepare( 'SELECT domain, context FROM %i WHERE string_id = %d', Helper::table( 'strings' ), (int) $string_id ),
+			ARRAY_A
+		);
+		return $row ?: null;
+	}
+
+	/** Is there a registered string with this ID? */
+	public static function exists( $string_id ) {
+		global $wpdb;
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare( 'SELECT 1 FROM %i WHERE string_id = %d', Helper::table( 'strings' ), (int) $string_id )
+		);
 	}
 
 	public static function save_translation( $string_id, $language_code, $value, $status = 'translated' ) {
@@ -265,13 +300,27 @@ class StringTranslator {
 			$where        .= ' AND s.domain = %s ';
 			$where_params[] = $domain;
 		}
+		// Post-derived strings are limited to the posts the caller may read.
+		// `null` = no restriction.
+		if ( isset( $args['post_contexts'] ) && is_array( $args['post_contexts'] ) ) {
+			$contexts = array_values( array_map( 'strval', $args['post_contexts'] ) );
+			if ( $contexts ) {
+				$where        .= ' AND ( s.domain <> %s OR s.context IN (' . implode( ',', array_fill( 0, count( $contexts ), '%s' ) ) . ') ) ';
+				$where_params[] = 'gemml:post';
+				$where_params   = array_merge( $where_params, $contexts );
+			} else {
+				$where        .= ' AND s.domain <> %s ';
+				$where_params[] = 'gemml:post';
+			}
+		}
 
 		$select = "SELECT s.string_id, s.domain, s.context, s.source, s.file_ref";
 		$join   = '';
 		$join_params = [];
 		if ( '' !== $lang ) {
 			$select       .= ", t.value AS translation, t.status AS translation_status";
-			$join          = " LEFT JOIN $stt AS t ON t.string_id = s.string_id AND t.language_code = %s ";
+			$join          = ' LEFT JOIN %i AS t ON t.string_id = s.string_id AND t.language_code = %s ';
+			$join_params[] = $stt;
 			$join_params[] = $lang;
 
 			if ( 'untranslated' === $status_filter ) {
@@ -281,15 +330,17 @@ class StringTranslator {
 			}
 		}
 
-		$params  = array_merge( $join_params, $where_params );
-		$sql     = $select . " FROM $st AS s " . $join . $where . " ORDER BY s.string_id DESC LIMIT %d OFFSET %d";
-		$params2 = array_merge( $params, [ $per_page, $offset ] );
-		$prepared = $params2 ? $wpdb->prepare( $sql, $params2 ) : $sql;
-		$rows     = $wpdb->get_results( $prepared, ARRAY_A ) ?: [];
+		// The clauses above are fixed fragments with %s / %i placeholders only;
+		// every dynamic value travels through $params.
+		$params = array_merge( [ $st ], $join_params, $where_params );
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$sql  = $select . ' FROM %i AS s ' . $join . $where . ' ORDER BY s.string_id DESC LIMIT %d OFFSET %d';
+		$rows = $wpdb->get_results( $wpdb->prepare( $sql, array_merge( $params, [ $per_page, $offset ] ) ), ARRAY_A ) ?: [];
 
 		// Apply the same WHERE + JOIN to the COUNT query so total matches filter.
-		$count_sql = "SELECT COUNT(*) FROM $st AS s " . $join . $where;
-		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
+		$count_sql = 'SELECT COUNT(*) FROM %i AS s ' . $join . $where;
+		$total     = (int) $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) );
+		// phpcs:enable
 
 		return [
 			'rows'     => $rows,
@@ -355,10 +406,12 @@ class StringTranslator {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT t.language_code, t.status, COUNT(*) AS n
-				 FROM $st AS s
-				 INNER JOIN $stt AS t ON t.string_id = s.string_id
+				 FROM %i AS s
+				 INNER JOIN %i AS t ON t.string_id = s.string_id
 				 WHERE s.domain = %s AND t.value <> ''
 				 GROUP BY t.language_code, t.status",
+				$st,
+				$stt,
 				(string) $domain
 			),
 			ARRAY_A

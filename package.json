@@ -1,6 +1,6 @@
 {
-	"name": "gemtranslate",
-	"version": "1.0.0",
+	"name": "gem-multilingual",
+	"version": "1.0.1",
 	"description": "AI-first multilingual platform for WordPress.",
 	"private": true,
 	"scripts": {
