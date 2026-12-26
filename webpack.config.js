@@ -1,7 +1,7 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const path = require('path');
 
-const GEMML_VERSION = '1.0.1';
+const GEMML_VERSION = '1.0.2';
 
 module.exports = {
 	...defaultConfig,

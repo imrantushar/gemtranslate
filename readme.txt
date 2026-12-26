@@ -4,7 +4,7 @@ Tags: multilingual, translation, language switcher, i18n, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -79,15 +79,17 @@ Yes. See the "Source code" section below.
 
 == Changelog ==
 
+= 1.0.2 =
+* Security: site totals are limited to administrators, translators only see progress for their assigned languages, and only users who may install languages can trigger a language pack download.
+* Privacy: the WordPress.org plugin and theme lookup no longer includes your site URL.
+* Change: PO/MO export is now a browser download. The plugin no longer writes language files on the server, and the `wp gemml pack` command was removed.
+* Fix: saved translations of plural strings with context are now applied.
+
 = 1.0.1 =
 * Security: translators can only read and save strings, posts and menu items they are allowed to translate; draft, private and password-protected content is no longer exposed through the REST API.
 * Security: translated titles, excerpts, body content, terms, menus, widgets and layout text are filtered again on output.
 * Fix: activating the plugin no longer ends in a fatal error.
 * Fix: single-file plugins are scanned from their own file, not the whole plugins folder.
-* Change: PO/MO export is now a browser download. The plugin no longer writes language files on the server, and the `wp gemml pack` command was removed.
-* Security: site totals are limited to administrators, translators only see progress for their assigned languages, and only users who may install languages can trigger a language pack download.
-* Privacy: the WordPress.org plugin and theme lookup no longer includes your site URL.
-* Fix: saved translations of plural strings with context are now applied.
 * Fix: community translations are read through WordPress's own translation loader instead of including a core file.
 * New: more visible block text can be translated (home and social link labels, read-more and pagination labels, post-terms prefix and suffix).
 
@@ -95,6 +97,9 @@ Yes. See the "Source code" section below.
 * Initial release: language registry, URL routing, post/term/menu/string translation, language switcher, REST API and React admin.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Security and privacy update. Recommended for all sites.
 
 = 1.0.1 =
 Security and stability update. Recommended for all sites.
