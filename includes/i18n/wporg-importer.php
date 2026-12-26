@@ -162,7 +162,7 @@ class WporgImporter {
 		}
 		$response = wp_remote_get(
 			"https://api.wordpress.org/plugins/info/1.0/{$slug}.json",
-			[ 'timeout' => 4 ]
+			self::request_args()
 		);
 		$hosted = ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response );
 		set_transient( self::TRANSIENT_PREFIX . 'plugin_' . $slug, $hosted ? 'yes' : 'no', self::TRANSIENT_TTL );
@@ -179,6 +179,19 @@ class WporgImporter {
 		return (bool) apply_filters( 'gemml_wporg_lookup_enabled', true );
 	}
 
+	/**
+	 * WordPress adds the site URL to its default user agent. The lookup does not
+	 * need it, so send the plugin name and version only.
+	 *
+	 * @return array
+	 */
+	private static function request_args() {
+		return [
+			'timeout'    => 4,
+			'user-agent' => 'GemMultilingual/' . GEMML_VERSION,
+		];
+	}
+
 	public static function is_hosted_theme( $slug ) {
 		$slug = sanitize_key( $slug );
 		if ( '' === $slug || ! self::lookups_enabled() ) {
@@ -190,7 +203,7 @@ class WporgImporter {
 		}
 		$response = wp_remote_get(
 			"https://api.wordpress.org/themes/info/1.1/?action=theme_information&request[slug]={$slug}",
-			[ 'timeout' => 4 ]
+			self::request_args()
 		);
 		$ok = ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response );
 		// The themes endpoint returns 200 with a serialized PHP `false` body when

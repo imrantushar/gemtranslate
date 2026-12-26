@@ -86,6 +86,7 @@ Yes. See the "Source code" section below.
 * Fix: single-file plugins are scanned from their own file, not the whole plugins folder.
 * Change: PO/MO export is now a browser download. The plugin no longer writes language files on the server, and the `wp gemml pack` command was removed.
 * Security: site totals are limited to administrators, translators only see progress for their assigned languages, and only users who may install languages can trigger a language pack download.
+* Privacy: the WordPress.org plugin and theme lookup no longer includes your site URL.
 * Fix: saved translations of plural strings with context are now applied.
 * Fix: community translations are read through WordPress's own translation loader instead of including a core file.
 * New: more visible block text can be translated (home and social link labels, read-more and pagination labels, post-terms prefix and suffix).
@@ -108,17 +109,22 @@ GemMultilingual contacts one external service, WordPress.org (`api.wordpress.org
 = Plugin and theme lookup =
 
 * What it is used for: on the Strings screen, to show whether a plugin or theme is hosted on WordPress.org, so the screen can link to its community translations on translate.wordpress.org.
-* What is sent: the slug (folder name) of each plugin or theme listed on the page you are viewing, as part of the request URL. No other site, user or visitor data is sent. Results are cached for 24 hours, so a package is looked up at most once a day.
+* What is sent: the slug (folder name) of each plugin or theme listed on the page you are viewing, as part of the request URL, and the name and version of this plugin as the user agent. Your site URL and user or visitor data are not included. As with any web request, WordPress.org sees the IP address of your server. Results are cached for 24 hours, so a package is looked up at most once a day.
 * When it is sent: only when an administrator opens the Strings screen or a package on it, or starts a scan or import for a package. Nothing is sent from the front end, on activation, or in the background.
 * How to turn it off: return `false` from the `gemml_wporg_lookup_enabled` filter. The screens keep working without the lookup, but the WordPress.org links are not shown.
 
 = WordPress language packs =
 
 * What it is used for: when you switch your admin language from the admin bar and WordPress does not yet have the language files for it, the plugin asks WordPress to install them (the same installer the Settings and Profile screens use).
-* What is sent: what WordPress itself sends for a language pack, including the requested locale and your WordPress version.
+* What is sent: what WordPress itself sends for a language pack, including the requested locale, your WordPress version and your site URL (part of the WordPress user agent).
 * When it is sent: only at that moment, and only for users allowed to install languages.
 
-The data goes to WordPress.org, which is run by the WordPress Foundation. Privacy policy: https://wordpress.org/about/privacy/
+= Terms and privacy =
+
+Both requests go to WordPress.org.
+
+* Terms and policies: https://wordpress.org/about/ (we are not aware of separate terms of service for the WordPress.org API)
+* Privacy policy: https://wordpress.org/about/privacy/
 
 Community translations of plugins and themes are read from the language files already installed on your site (`wp-content/languages/plugins/`); the plugin does not download them.
 

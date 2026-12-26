@@ -445,8 +445,10 @@ try {
 
 	// ---------- X1: remote lookups are scoped and can be switched off ----------
 	$http = [];
-	$spy  = function ( $pre, $args, $url ) use ( &$http ) {
+	$uas  = [];
+	$spy  = function ( $pre, $args, $url ) use ( &$http, &$uas ) {
 		$http[] = $url;
+		$uas[]  = (string) ( $args['user-agent'] ?? '' );
 		return [ 'headers' => [], 'body' => '', 'response' => [ 'code' => 404, 'message' => 'Not Found' ], 'cookies' => [], 'filename' => null ];
 	};
 	add_filter( 'pre_http_request', $spy, 10, 3 );
@@ -455,6 +457,8 @@ try {
 	$check( 'X1 audit (package resolve) makes no remote request (' . count( $http ) . ')', 200 === $res->get_status() && 0 === count( $http ) );
 	$res = $rest( 'GET', '/strings/packages', [ 'per_page' => 2, 'page' => 1 ] );
 	$check( 'X1 package list only looks up the rows on the page (' . count( $http ) . ' requests, ' . count( $res->get_data()['data'] ?? [] ) . ' rows)', 200 === $res->get_status() && count( $http ) <= 2 && count( $http ) === count( $res->get_data()['data'] ?? [] ) );
+	\GemMultilingual\I18n\WporgImporter::is_hosted_theme( 'tmp-ua-check' );
+	$check( 'X1 lookups do not send the site URL in the user agent', count( $uas ) > 1 && [ 'GemMultilingual/' . GEMML_VERSION ] === array_values( array_unique( $uas ) ) );
 	foreach ( $http as $u ) {
 		$check( 'X1 request goes only to api.wordpress.org: ' . wp_parse_url( $u, PHP_URL_HOST ), 'api.wordpress.org' === wp_parse_url( $u, PHP_URL_HOST ) );
 	}

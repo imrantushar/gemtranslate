@@ -164,4 +164,4 @@ Errors return a `WP_Error` with code, message, and HTTP status.
 |---|---|---|
 | GET | `/settings` | `manage_options` |
 | PUT | `/settings` | `manage_options` |
-| GET | `/stats` | `ztrans_translate_content` |
+| GET | `/stats` | `manage_options` |
